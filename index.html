@@ -7,7 +7,14 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#040812;color:#fff;font-family:Arial,sans-serif}
-.wrap{max-width:980px;margin:auto;padding:20px 14px 45px}
+.wrap{max-width:980px;margin:auto;padding:20px 14px 45px;display:none}
+#gate{position:fixed;inset:0;background:#040812;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
+.gatebox{background:#0b1220;border:1px solid rgba(245,197,66,.4);border-radius:24px;padding:32px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.gatebox h2{color:#f5c542;margin:0 0 10px;font-size:28px}
+.gatebox p{color:#aeb9c9;line-height:1.8}
+#code{width:100%;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#040812;color:#fff;font-size:18px;text-align:center;direction:ltr;margin:14px 0}
+#enter{width:100%;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#000;font-size:19px;font-weight:bold;cursor:pointer}
+#msg{margin-top:14px;min-height:24px;color:#f87171;line-height:1.7}
 h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:0 0 20px rgba(245,197,66,.4)}
 .sub{text-align:center;color:#aeb9c9;margin-bottom:24px}
 .window{border-radius:28px;padding:28px;margin:0 0 30px;box-shadow:0 16px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);position:relative;overflow:hidden}
@@ -33,9 +40,18 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="gate">
+<div class="gatebox">
+<h2>🪙 اشارات الدهب NAS</h2>
+<p>اكتب كود التفعيل بتاعك عشان تدخل</p>
+<input id="code" placeholder="NAS-XXXX-XXXX">
+<button id="enter">دخول</button>
+<div id="msg"></div>
+</div>
+</div>
+<div class="wrap" id="app">
 <h1>🪙 اشارات الدهب NAS 📊</h1>
-<div class="sub">اشارات وتحليلات الدهب، بتتحدث لوحدها كل 5 ثواني</div>
+<div class="sub" id="welcome">اشارات وتحليلات الدهب، بتتحدث لوحدها كل 5 ثواني</div>
 <div class="window chartwin"><div id="chart"></div></div>
 <div class="window blue">
 <h2>📈 الاشارة 📉</h2>
@@ -71,7 +87,39 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 </div>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"15",theme:"dark",style:"1",locale:"ar",autosize:true});
+const SB_URL="https://qbkkaycpwxxpwabwvopr.supabase.co";
+const SB_KEY="sb_publishable_-OBVJlHzrP5UEWGQJUZfhA_EF4HjdgZ";
+let started=false;
+async function checkCode(code){
+let r=await fetch(SB_URL+"/rest/v1/rpc/check_code",{
+method:"POST",
+headers:{"apikey":SB_KEY,"Content-Type":"application/json"},
+body:JSON.stringify({p_code:code.trim().toUpperCase()})
+});
+let d=await r.json();
+return Array.isArray(d)&&d.length?d[0]:null;
+}
+function openApp(user){
+document.getElementById("gate").style.display="none";
+document.getElementById("app").style.display="block";
+document.getElementById("welcome").textContent="اهلا "+user.name+"، اشتراكك شغال لحد "+user.expires_at;
+if(!started){started=true;startApp();}
+}
+async function tryEnter(code){
+let msg=document.getElementById("msg");
+msg.style.color="#f5c542";msg.textContent="جاري التأكد...";
+try{
+let user=await checkCode(code);
+if(!user){msg.style.color="#f87171";msg.textContent="الكود ده غلط، اتأكد منه وحاول تاني";return;}
+if(!user.ok){msg.style.color="#f87171";msg.textContent="اشتراكك خلص يوم "+user.expires_at+"، كلم الادارة للتجديد";return;}
+localStorage.setItem("nas_code",code.trim().toUpperCase());
+openApp(user);
+}catch(e){msg.style.color="#f87171";msg.textContent="حصلت مشكلة في الاتصال، حاول تاني";}
+}
+document.getElementById("enter").onclick=()=>tryEnter(document.getElementById("code").value);
+document.getElementById("code").addEventListener("keydown",e=>{if(e.key==="Enter")tryEnter(e.target.value);});
+let saved=localStorage.getItem("nas_code");
+if(saved){document.getElementById("code").value=saved;tryEnter(saved);}
 async function load(file,prefix){
 try{
 let r=await fetch(file+"?t="+Date.now());
@@ -95,7 +143,10 @@ document.getElementById("gann-daily").textContent=s.daily||"لسه مفيش تح
 }catch(e){}
 }
 function loadAll(){load("signal.json","v17");load("levels.json","levels");loadGann();}
+function startApp(){
+new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"15",theme:"dark",style:"1",locale:"ar",autosize:true});
 loadAll();setInterval(loadAll,5000);
+}
 </script>
 <script data-goatcounter="https://nasser66.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
