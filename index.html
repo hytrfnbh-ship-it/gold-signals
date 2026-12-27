@@ -88,6 +88,10 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 .bubble img{max-width:100%;border-radius:12px;display:block;margin-top:6px}
 .bubble small{display:block;opacity:.65;font-size:12px;margin-top:5px}
 .thread:after{content:"";display:block;clear:both}
+#emoji-bar{display:flex;flex-wrap:wrap;gap:4px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px;margin-bottom:12px;max-height:150px;overflow-y:auto}
+#emoji-bar button{background:none;border:0;font-size:26px;cursor:pointer;padding:5px;border-radius:10px;line-height:1;transition:transform .15s ease,background .15s ease}
+#emoji-bar button:hover{background:rgba(245,197,66,.2);transform:scale(1.25)}
+#emoji-bar button:active{transform:scale(1.05)}
 #chat-text{width:100%;min-height:80px;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(4,8,18,.85);color:#fff;font-size:17px;font-family:Arial,sans-serif;resize:vertical}
 .chatrow{display:flex;gap:10px;margin-top:12px}
 #chat-send{flex:1;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#000;font-size:19px;font-weight:bold;cursor:pointer;transition:transform .18s ease}
@@ -204,6 +208,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 </div>
 <div class="thread" id="thread"></div>
 <div class="label">🛟 رسالة للدعم</div>
+<div id="emoji-bar"></div>
 <textarea id="chat-text" placeholder="اكتب مشكلتك او رسالتك للدعم هنا..."></textarea>
 <input type="file" id="chat-img" accept="image/*" style="display:none">
 <div class="chatrow">
@@ -224,6 +229,19 @@ let isOwner=false;
 let selectedCode="";
 let selectedName="";
 let sigData={};
+let emojis=["😀","😃","😄","😁","😆","😅","🤣","😂","🙂","🙃","😉","😊","😇","🥰","😍","🤩","😘","😗","😚","😙","🥲","😋","😛","😜","🤪","😝","🤑","🤗","🤭","🤫","🤔","🤐","🤨","😐","😑","😶","😏","😒","🙄","😬","🤥","😌","😔","😪","🤤","😴","😷","🤒","🤕","🤢","🤮","🥵","🥶","🥴","😵","🤯","🤠","🥳","🥸","😎","🤓","🧐","😕","🫤","😟","🙁","☹️","😮","😯","😲","😳","🥺","🥹","😦","😧","😨","😰","😥","😢","😭","😱","😖","😣","😞","😓","😩","😫","🥱","😤","😡","😠","🤬","😈","👿","💀","💩","🤡","👹","👺","👻","👽","👾","🤖","😺","😸","😹","😻","😼","😽","🙀","😿","😾","🙈","🙉","🙊","💋","💌","💘","💝","💖","💗","💓","💞","💕","💟","❣️","💔","❤️","🧡","💛","💚","💙","💜","🤎","🖤","🤍","💯","💢","💥","💫","💦","💨","🕳️","💣","💬","👁️‍🗨️","🗨️","🗯️","💭","💤","👋","🤚","🖐️","✋","🖖","🫱","🫲","🫳","🫴","👌","🤌","🤏","✌️","🤞","🫰","🤟","🤘","🤙","👈","👉","👆","🖕","👇","☝️","🫵","👍","👎","✊","👊","🤛","🤜","👏","🙌","🫶","👐","🤲","🤝","🙏","✍️","💅","🤳","💪","🦾","🦿","🦵","🦶","👂","🦻","👃","🧠","🫀","🫁","🦷","🦴","👀","👁️","👅","👄","🫦","🆔","🆗","🆙","🆒","🆕","🆓","🔥","⭐","🌟","✨","⚡","☀️","🌙","💰","💵","💸","🪙","📈","📉","📊","🎯","🏆","🥇","👑","💎","🚀","🎉","🎊","✅","❌","⚠️","🛑","👍","👎","🙏","💪","🤝","👏","🫡","🥳","😎","🤩","🤑","💸","📈","🔥"];
+let emojiBar=document.getElementById("emoji-bar");
+emojis.forEach(e=>{
+let b=document.createElement("button");
+b.type="button";
+b.textContent=e;
+b.onclick=()=>{
+let box=document.getElementById("chat-text");
+box.value+=e;
+box.focus();
+};
+emojiBar.appendChild(b);
+});
 function updateCalc(){
 ["v17","levels"].forEach(p=>{
 let s=sigData[p];
