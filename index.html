@@ -46,3 +46,14 @@ h1{text-align:center;margin:16px 0 4px}
 <div class="label">مستويات قوية</div>
 <div class="text" id="v17-text"></div>
 </div>
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"15",theme:"dark",style:"1",locale:"ar",autosize:true});
+async function load(file,prefix){
+try{
+let r=await fetch(file+"?t="+Date.now());
+let s=await r.json();
+let t=document.getElementById(prefix+"-type");
+if(s.type==="BUY"){t.textContent="🟢 اشارة شراء";t.style.color="#00e676";}
+else if(s.type==="SELL"){t.textContent="🔴 اشارة بيع";t.style.color="#ff5252";}
+else{t.textContent="لا توجد اشارة الان";t.style.color="#fff";}
