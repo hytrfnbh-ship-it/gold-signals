@@ -32,7 +32,6 @@ body{margin:0;background:#040812 url('nas-bg.jpg') center 15%/cover no-repeat fi
 .calcbox b{display:block;text-align:center;color:#fde68a;margin-bottom:4px}
 .calcbox .win{color:#4ade80;font-weight:bold}
 .calcbox .lose{color:#f87171;font-weight:bold}
-#shield{position:fixed;inset:0;background:#000;z-index:999;display:none;align-items:center;justify-content:center;color:#f5c542;font-size:22px;font-weight:bold;text-align:center;padding:20px}
 #wm{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;display:none}
 #wm span{position:absolute;color:rgba(255,255,255,.13);font-size:20px;font-weight:bold;transform:rotate(-25deg);white-space:nowrap}
 h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:0 0 20px rgba(245,197,66,.4)}
@@ -76,7 +75,6 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 </style>
 </head>
 <body>
-<div id="shield">🚫 ممنوع التصوير</div>
 <div id="wm"></div>
 <div id="gate">
 <div class="gatebox">
@@ -335,20 +333,7 @@ cm.style.color="#4ade80";cm.textContent="اتبعتت ✅";
 loadThread();
 }catch(e){cm.style.color="#f87171";cm.textContent="حصلت مشكلة، حاول تاني";}
 };
-let shield=document.getElementById("shield");
-function showShield(){if(currentUser)shield.style.display="flex";}
-function hideShield(){setTimeout(()=>shield.style.display="none",400);}
-document.addEventListener("visibilitychange",()=>{
-if(document.hidden)showShield();else hideShield();
-});
-window.addEventListener("blur",showShield);
-window.addEventListener("focus",hideShield);
 document.addEventListener("keydown",e=>{
-if(e.key==="PrintScreen"){
-showShield();
-navigator.clipboard&&navigator.clipboard.writeText("");
-hideShield();
-}
 if((e.ctrlKey||e.metaKey)&&["s","p","u"].includes(e.key.toLowerCase()))e.preventDefault();
 });
 document.addEventListener("contextmenu",e=>e.preventDefault());
