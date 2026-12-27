@@ -8,32 +8,47 @@
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text}
 body{margin:0;background:#040812 url('nas-bg.jpg') center 15%/cover no-repeat fixed;color:#fff;font-family:Arial,sans-serif}
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.8) translateY(30px)}70%{transform:scale(1.03) translateY(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes slideMenu{from{opacity:0;transform:translateX(-25px)}to{opacity:1;transform:translateX(0)}}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes glowPulse{0%,100%{text-shadow:0 0 14px rgba(245,197,66,.35)}50%{text-shadow:0 0 30px rgba(245,197,66,.75)}}
+@keyframes floatBot{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .wrap{max-width:980px;margin:auto;padding:20px 14px 45px;display:none}
 #gate{position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.25)),url('nas-bg.jpg') center 15%/cover no-repeat;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
-.gatebox{background:rgba(11,18,32,.55);backdrop-filter:blur(6px);border:1px solid rgba(245,197,66,.4);border-radius:24px;padding:32px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.gatebox{background:rgba(11,18,32,.55);backdrop-filter:blur(6px);border:1px solid rgba(245,197,66,.4);border-radius:24px;padding:32px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.6);animation:popIn .55s ease both}
 .gatebox h2{color:#f5c542;margin:0 0 10px;font-size:28px}
 .gatebox p{color:#aeb9c9;line-height:1.8}
 #code{width:100%;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(4,8,18,.85);color:#fff;font-size:18px;text-align:center;direction:ltr;margin:14px 0}
-#enter{width:100%;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#000;font-size:19px;font-weight:bold;cursor:pointer}
+#enter{width:100%;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#000;font-size:19px;font-weight:bold;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+#enter:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(245,197,66,.45)}
+#enter:active{transform:scale(.97)}
 #msg{margin-top:14px;min-height:24px;color:#f87171;line-height:1.7}
 .gatebtns{display:flex;gap:12px;margin-top:16px}
-.gatebtns a{flex:1;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 0;border-radius:14px;text-align:center}
+.gatebtns a{flex:1;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 0;border-radius:14px;text-align:center;transition:transform .18s ease}
+.gatebtns a:hover{transform:translateY(-2px)}
 .gatebtns .reg{background:linear-gradient(180deg,#ffe27a,#d4af37);color:#000;box-shadow:0 4px 18px rgba(212,175,55,.45)}
 .gatebtns .tg{background:#229ED9;color:#fff;box-shadow:0 4px 18px rgba(34,158,217,.45)}
 #welcome-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:200}
-.welcomebox{background:linear-gradient(160deg,#141d33,#0b1220);border:1px solid rgba(245,197,66,.55);border-radius:26px;padding:30px 24px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.7);max-height:90vh;overflow-y:auto}
-.welcomebox .bot{font-size:52px;line-height:1}
+.welcomebox{background:linear-gradient(160deg,#141d33,#0b1220);border:1px solid rgba(245,197,66,.55);border-radius:26px;padding:30px 24px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.7);max-height:90vh;overflow-y:auto;animation:popIn .5s ease both}
+.welcomebox .bot{font-size:52px;line-height:1;animation:floatBot 2.2s ease-in-out infinite}
 .welcomebox h2{color:#f5c542;margin:12px 0 6px;font-size:26px}
 .welcomebox p{color:#dbe4f0;line-height:2;font-size:17px;margin:10px 0}
 .welcomebox .warn{background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.35);border-radius:16px;padding:14px;margin:16px 0;text-align:right;line-height:2;font-size:16px}
 .welcomebox .support{background:rgba(34,158,217,.12);border:1px solid rgba(34,158,217,.45);border-radius:16px;padding:14px;margin:16px 0;line-height:2;font-size:16px;color:#dbe4f0}
-#welcome-ok{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffe27a,#d4af37);color:#000;font-size:19px;font-weight:bold;cursor:pointer;margin-top:8px}
-#dots{position:fixed;top:14px;left:14px;z-index:100;width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,197,66,.5);background:rgba(11,18,32,.85);color:#f5c542;font-size:26px;cursor:pointer;display:none;line-height:1}
+#welcome-ok{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffe27a,#d4af37);color:#000;font-size:19px;font-weight:bold;cursor:pointer;margin-top:8px;transition:transform .18s ease}
+#welcome-ok:hover{transform:translateY(-2px)}
+#welcome-ok:active{transform:scale(.97)}
+#dots{position:fixed;top:14px;left:14px;z-index:100;width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,197,66,.5);background:rgba(11,18,32,.85);color:#f5c542;font-size:26px;cursor:pointer;display:none;line-height:1;transition:transform .2s ease}
+#dots:hover{transform:rotate(90deg) scale(1.08)}
 #menu{position:fixed;top:68px;left:14px;z-index:100;width:270px;max-height:85vh;overflow-y:auto;background:rgba(11,18,32,.95);border:1px solid rgba(245,197,66,.4);border-radius:18px;padding:14px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+#menu.open{display:block;animation:slideMenu .3s ease both}
 #menu .client{color:#f5c542;font-weight:bold;font-size:18px;text-align:center;line-height:1.7;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:10px;margin-bottom:10px}
 #menu .client small{display:block;color:#aeb9c9;font-weight:normal;font-size:14px}
-#menu a{display:block;color:#fff;text-decoration:none;font-size:18px;font-weight:bold;padding:13px 12px;border-radius:12px}
-#menu a:hover{background:rgba(245,197,66,.15)}
+#menu a{display:block;color:#fff;text-decoration:none;font-size:18px;font-weight:bold;padding:13px 12px;border-radius:12px;transition:background .18s ease,transform .18s ease}
+#menu a:hover{background:rgba(245,197,66,.15);transform:translateX(-4px)}
+#logout{width:100%;text-align:right;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:#f87171;font-size:18px;font-weight:bold;padding:13px 12px;border-radius:12px;cursor:pointer;margin-top:12px;font-family:Arial,sans-serif;transition:background .18s ease,transform .18s ease}
+#logout:hover{background:rgba(248,113,113,.22);transform:translateX(-4px)}
 .calc{border-top:1px solid rgba(255,255,255,.15);margin-top:10px;padding-top:12px}
 .calc h3{margin:0 0 10px;color:#f5c542;font-size:17px;text-align:center}
 .calcbox{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px;margin-bottom:10px;line-height:2;font-size:16px}
@@ -42,9 +57,10 @@ body{margin:0;background:#040812 url('nas-bg.jpg') center 15%/cover no-repeat fi
 .calcbox .lose{color:#f87171;font-weight:bold}
 #wm{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;display:none}
 #wm span{position:absolute;color:rgba(255,255,255,.13);font-size:20px;font-weight:bold;transform:rotate(-25deg);white-space:nowrap}
-h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:0 0 20px rgba(245,197,66,.4)}
-.sub{text-align:center;color:#aeb9c9;margin-bottom:24px}
-.window{border-radius:28px;padding:28px;margin:0 0 30px;box-shadow:0 16px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);position:relative;overflow:hidden;scroll-margin-top:80px}
+h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:glowPulse 2.6s ease-in-out infinite,fadeUp .6s ease both}
+.sub{text-align:center;color:#aeb9c9;margin-bottom:24px;animation:fadeUp .6s .1s ease both}
+.window{border-radius:28px;padding:28px;margin:0 0 30px;box-shadow:0 16px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);position:relative;overflow:hidden;scroll-margin-top:80px;opacity:0;transform:translateY(35px);transition:opacity .65s ease,transform .65s ease}
+.window.show{opacity:1;transform:translateY(0)}
 .window:before{content:"📈 📉 🕯️ 💹";position:absolute;top:12px;left:18px;opacity:.16;font-size:24px;letter-spacing:8px}
 .chartwin{background:#0b1220;padding:14px}
 .chartwin:before{content:""}
@@ -55,9 +71,10 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 .chatwin{background:linear-gradient(145deg,#3a2a06,#8a6d1f)}
 .window h2{margin:0 0 8px;font-size:30px;text-align:center}
 .desc{text-align:center;color:rgba(255,255,255,.85);margin-bottom:18px;line-height:1.8}
-.type{font-size:38px;font-weight:bold;text-align:center;margin:16px 0;background:rgba(0,0,0,.25);border-radius:18px;padding:16px}
+.type{font-size:38px;font-weight:bold;text-align:center;margin:16px 0;background:rgba(0,0,0,.25);border-radius:18px;padding:16px;transition:color .3s ease}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:16px 0}
-.item{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);border-radius:17px;padding:16px 6px;text-align:center}
+.item{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);border-radius:17px;padding:16px 6px;text-align:center;transition:transform .2s ease}
+.item:hover{transform:translateY(-4px)}
 .item small{display:block;color:rgba(255,255,255,.78);margin-bottom:8px;font-size:15px}
 .item b{font-size:23px}
 .tp b{color:#4ade80}
@@ -65,7 +82,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 .label{font-weight:bold;font-size:20px;margin:18px 0 9px;color:#fde68a}
 .text{white-space:pre-wrap;line-height:1.95;font-size:17px;background:rgba(0,0,0,.24);border-radius:17px;padding:17px;min-height:62px}
 .thread{max-height:380px;overflow-y:auto;background:rgba(0,0,0,.3);border-radius:17px;padding:14px;margin-bottom:14px}
-.bubble{max-width:82%;padding:11px 14px;border-radius:16px;margin:8px 0;line-height:1.7;font-size:16px;clear:both;white-space:pre-wrap;word-break:break-word}
+.bubble{max-width:82%;padding:11px 14px;border-radius:16px;margin:8px 0;line-height:1.7;font-size:16px;clear:both;white-space:pre-wrap;word-break:break-word;animation:bubbleIn .35s ease both}
 .bubble.me{background:#f5c542;color:#000;float:left;border-bottom-left-radius:4px}
 .bubble.them{background:rgba(255,255,255,.16);color:#fff;float:right;border-bottom-right-radius:4px}
 .bubble img{max-width:100%;border-radius:12px;display:block;margin-top:6px}
@@ -73,11 +90,15 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 .thread:after{content:"";display:block;clear:both}
 #chat-text{width:100%;min-height:80px;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(4,8,18,.85);color:#fff;font-size:17px;font-family:Arial,sans-serif;resize:vertical}
 .chatrow{display:flex;gap:10px;margin-top:12px}
-#chat-send{flex:1;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#000;font-size:19px;font-weight:bold;cursor:pointer}
-#chat-img-btn{padding:15px 20px;border:1px solid rgba(245,197,66,.6);border-radius:14px;background:rgba(4,8,18,.85);color:#f5c542;font-size:19px;cursor:pointer}
+#chat-send{flex:1;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#000;font-size:19px;font-weight:bold;cursor:pointer;transition:transform .18s ease}
+#chat-send:hover{transform:translateY(-2px)}
+#chat-send:active{transform:scale(.97)}
+#chat-img-btn{padding:15px 20px;border:1px solid rgba(245,197,66,.6);border-radius:14px;background:rgba(4,8,18,.85);color:#f5c542;font-size:19px;cursor:pointer;transition:transform .18s ease}
+#chat-img-btn:hover{transform:translateY(-2px)}
 #chat-msg{margin-top:12px;min-height:24px;text-align:center;line-height:1.7}
 #owner-panel{display:none;margin-bottom:16px}
-#owner-list button{display:block;width:100%;text-align:right;padding:13px 14px;margin:8px 0;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(4,8,18,.7);color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+#owner-list button{display:block;width:100%;text-align:right;padding:13px 14px;margin:8px 0;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(4,8,18,.7);color:#fff;font-size:17px;font-weight:bold;cursor:pointer;transition:transform .18s ease,border-color .18s ease}
+#owner-list button:hover{transform:translateX(-4px)}
 #owner-list button.active{border-color:#f5c542;color:#f5c542}
 @media(max-width:600px){.row{grid-template-columns:1fr}.type{font-size:31px}h1{font-size:30px}.window{padding:22px 17px}}
 </style>
@@ -137,6 +158,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 🛑 خسارة الستوب: <span class="lose" id="calc-levels-lose">--</span>
 </div>
 </div>
+<button id="logout">🚪 تسجيل الخروج</button>
 </div>
 <div class="wrap" id="app">
 <h1>🪙 اشارات الدهب NAS 📊</h1>
@@ -237,6 +259,12 @@ wm.appendChild(s);
 }
 wm.style.display="block";
 }
+function startMotion(){
+let io=new IntersectionObserver(es=>{
+es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show");});
+},{threshold:.12});
+document.querySelectorAll(".window").forEach(w=>io.observe(w));
+}
 function openApp(user){
 currentUser=user;
 isOwner=user.name.trim()==="المالك";
@@ -247,6 +275,7 @@ document.getElementById("welcome").textContent="اهلا "+user.name+"، اشت�
 document.getElementById("menu-name").textContent="👤 "+user.name;
 document.getElementById("menu-exp").textContent="الاشتراك شغال لحد "+user.expires_at;
 makeWatermark(user.name);
+startMotion();
 if(!isOwner){
 document.getElementById("welcome-title").textContent="اهلا بيك يا "+user.name+" 👋";
 document.getElementById("welcome-modal").style.display="flex";
@@ -263,6 +292,10 @@ if(!started){started=true;startApp();}
 }
 document.getElementById("welcome-ok").onclick=()=>{
 document.getElementById("welcome-modal").style.display="none";
+};
+document.getElementById("logout").onclick=()=>{
+localStorage.removeItem("nas_code");
+location.reload();
 };
 async function tryEnter(code){
 let msg=document.getElementById("msg");
@@ -283,12 +316,12 @@ if(saved){document.getElementById("code").value=saved;tryEnter(saved);}
 let menu=document.getElementById("menu");
 document.getElementById("dots").onclick=e=>{
 e.stopPropagation();
-menu.style.display=menu.style.display==="block"?"none":"block";
+menu.classList.toggle("open");
 };
 document.addEventListener("click",e=>{
-if(!menu.contains(e.target))menu.style.display="none";
+if(!menu.contains(e.target))menu.classList.remove("open");
 });
-menu.querySelectorAll("a").forEach(a=>a.onclick=()=>menu.style.display="none");
+menu.querySelectorAll("a").forEach(a=>a.onclick=()=>menu.classList.remove("open"));
 async function loadOwnerList(){
 let list=await rpc("owner_list",{p_owner:currentCode});
 let box=document.getElementById("owner-list");
