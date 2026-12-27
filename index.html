@@ -73,12 +73,14 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 .desc{text-align:center;color:rgba(255,255,255,.85);margin-bottom:18px;line-height:1.8}
 .type{font-size:38px;font-weight:bold;text-align:center;margin:16px 0;background:rgba(0,0,0,.25);border-radius:18px;padding:16px;transition:color .3s ease}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:16px 0}
+.row4{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:16px 0}
 .item{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);border-radius:17px;padding:16px 6px;text-align:center;transition:transform .2s ease}
 .item:hover{transform:translateY(-4px)}
 .item small{display:block;color:rgba(255,255,255,.78);margin-bottom:8px;font-size:15px}
-.item b{font-size:23px}
+.item b{font-size:21px;line-height:1.6}
 .tp b{color:#4ade80}
 .sl b{color:#f87171}
+.sec b{color:#f5c542;font-size:18px}
 .label{font-weight:bold;font-size:20px;margin:18px 0 9px;color:#fde68a}
 .text{white-space:pre-wrap;line-height:1.95;font-size:17px;background:rgba(0,0,0,.24);border-radius:17px;padding:17px;min-height:62px}
 .thread{max-height:380px;overflow-y:auto;background:rgba(0,0,0,.3);border-radius:17px;padding:14px;margin-bottom:14px}
@@ -153,7 +155,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 <h3>💰 المكسب والخسارة بالنقط</h3>
 <div class="calcbox">
 <b>📈 الاشارة</b>
-✅ مكسب الهدف: <span class="win" id="calc-v17-win">--</span><br>
+✅ مكسب هدف 1: <span class="win" id="calc-v17-win">--</span><br>
 🛑 خسارة الستوب: <span class="lose" id="calc-v17-lose">--</span>
 </div>
 <div class="calcbox">
@@ -170,12 +172,16 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 <div class="window chartwin"><div id="chart"></div></div>
 <div class="window blue" id="sec-signal">
 <h2>📈 الاشارة 📉</h2>
-<div class="desc">اشارة بيع او شراء، وتحتها ارقام الدخول والهدف والستوب</div>
+<div class="desc">اشارة بيع او شراء، وتحتها الدخول والستوب و3 اهداف والتأمين</div>
 <div class="type" id="v17-type">جاري التحميل...</div>
-<div class="row">
+<div class="row4">
 <div class="item"><small>🎯 الدخول</small><b id="v17-entry">--</b></div>
-<div class="item tp"><small>✅ الهدف</small><b id="v17-tp">--</b></div>
 <div class="item sl"><small>🛑 الستوب</small><b id="v17-sl">--</b></div>
+<div class="item tp"><small>✅ هدف 1</small><b id="v17-tp1">--</b></div>
+<div class="item tp"><small>✅ هدف 2</small><b id="v17-tp2">--</b></div>
+<div class="item tp"><small>✅ هدف 3</small><b id="v17-tp3">--</b></div>
+<div class="item sec"><small>🔒 تأمين 1</small><b id="v17-sec1">--</b></div>
+<div class="item sec"><small>🔒 تأمين 2</small><b id="v17-sec2">--</b></div>
 </div>
 <div class="text" id="v17-text"></div>
 </div>
@@ -228,7 +234,7 @@ let currentCode="";
 let isOwner=false;
 let selectedCode="";
 let selectedName="";
-let sigData={};
+let sigData=Object();
 let emojis=["😀","😃","😄","😁","😆","😅","🤣","😂","🙂","🙃","😉","😊","😇","🥰","😍","🤩","😘","😗","😚","😙","🥲","😋","😛","😜","🤪","😝","🤑","🤗","🤭","🤫","🤔","🤐","🤨","😐","😑","😶","😏","😒","🙄","😬","🤥","😌","😔","😪","🤤","😴","😷","🤒","🤕","🤢","🤮","🥵","🥶","🥴","😵","🤯","🤠","🥳","🥸","😎","🤓","🧐","😕","🫤","😟","🙁","☹️","😮","😯","😲","😳","🥺","🥹","😦","😧","😨","😰","😥","😢","😭","😱","😖","😣","😞","😓","😩","😫","🥱","😤","😡","😠","🤬","😈","👿","💀","💩","🤡","👹","👺","👻","👽","👾","🤖","😺","😸","😹","😻","😼","😽","🙀","😿","😾","🙈","🙉","🙊","💋","💌","💘","💝","💖","💗","💓","💞","💕","💟","❣️","💔","❤️","🧡","💛","💚","💙","💜","🤎","🖤","🤍","💯","💢","💥","💫","💦","💨","🕳️","💣","💬","👁️‍🗨️","🗨️","🗯️","💭","💤","👋","🤚","🖐️","✋","🖖","🫱","🫲","🫳","🫴","👌","🤌","🤏","✌️","🤞","🫰","🤟","🤘","🤙","👈","👉","👆","🖕","👇","☝️","🫵","👍","👎","✊","👊","🤛","🤜","👏","🙌","🫶","👐","🤲","🤝","🙏","✍️","💅","🤳","💪","🦾","🦿","🦵","🦶","👂","🦻","👃","🧠","🫀","🫁","🦷","🦴","👀","👁️","👅","👄","🫦","🆔","🆗","🆙","🆒","🆕","🆓","🔥","⭐","🌟","✨","⚡","☀️","🌙","💰","💵","💸","🪙","📈","📉","📊","🎯","🏆","🥇","👑","💎","🚀","🎉","🎊","✅","❌","⚠️","🛑","👍","👎","🙏","💪","🤝","👏","🫡","🥳","😎","🤩","🤑","💸","📈","🔥"];
 let emojiBar=document.getElementById("emoji-bar");
 emojis.forEach(e=>{
@@ -247,10 +253,10 @@ function updateCalc(){
 let s=sigData[p];
 let win=document.getElementById("calc-"+p+"-win");
 let lose=document.getElementById("calc-"+p+"-lose");
-let entry=parseFloat(s&&s.entry),tp=parseFloat(s&&s.tp),sl=parseFloat(s&&s.sl);
-if(isNaN(entry)||isNaN(tp)||isNaN(sl)){win.textContent="--";lose.textContent="--";return;}
-win.textContent="+"+Math.round(Math.abs(tp-entry)*10)+" نقطة";
-lose.textContent="-"+Math.round(Math.abs(entry-sl)*10)+" نقطة";
+let entry=parseFloat(s&&s.entry),tp=parseFloat(s&&(s.tp1||s.tp)),sl=parseFloat(s&&s.sl);
+if(isNaN(entry)||isNaN(tp)||isNaN(sl)||!entry){win.textContent="--";lose.textContent="--";return;}
+win.textContent="+"+Math.round(Math.abs(tp-entry)*100)+" نقطة";
+lose.textContent="-"+Math.round(Math.abs(entry-sl)*100)+" نقطة";
 });
 }
 async function rpc(name,body){
@@ -429,7 +435,7 @@ async function load(key,prefix){
 try{
 let r=await fetch(SB_URL+"/rest/v1/site_data?key=eq."+key+"&select=data",{headers:{"apikey":SB_KEY}});
 let rows=await r.json();
-let s=rows.length?rows[0].data:{};
+let s=rows.length?rows[0].data:Object();
 sigData[prefix]=s;
 updateCalc();
 let t=document.getElementById(prefix+"-type");
@@ -437,8 +443,27 @@ if(s.type==="BUY"){t.textContent="🟢 اشارة شراء 📈";t.style.color="
 else if(s.type==="SELL"){t.textContent="🔴 اشارة بيع 📉";t.style.color="#f87171";}
 else{t.textContent="لا توجد اشارة الان";t.style.color="#fff";}
 document.getElementById(prefix+"-entry").textContent=s.entry||"--";
-document.getElementById(prefix+"-tp").textContent=s.tp||"--";
 document.getElementById(prefix+"-sl").textContent=s.sl||"--";
+if(prefix==="v17"){
+document.getElementById("v17-tp1").textContent=s.tp1||"--";
+document.getElementById("v17-tp2").textContent=s.tp2||"--";
+document.getElementById("v17-tp3").textContent=s.tp3||"--";
+let e=parseFloat(s.entry);
+let dir=s.type==="BUY"?1:(s.type==="SELL"?-1:0);
+if(e&&dir){
+let sec1=s.sec1||(e+dir*7).toFixed(2);
+let sec1sl=s.sec1sl||(e+dir*1).toFixed(2);
+let sec2=s.sec2||(e+dir*11).toFixed(2);
+let sec2sl=s.sec2sl||(e+dir*5).toFixed(2);
+document.getElementById("v17-sec1").textContent="عند "+sec1+" ← ستوب "+sec1sl;
+document.getElementById("v17-sec2").textContent="عند "+sec2+" ← ستوب "+sec2sl;
+}else{
+document.getElementById("v17-sec1").textContent="--";
+document.getElementById("v17-sec2").textContent="--";
+}
+}else{
+document.getElementById(prefix+"-tp").textContent=s.tp||"--";
+}
 document.getElementById(prefix+"-text").textContent=s.text||"";
 }catch(e){}
 }
@@ -446,7 +471,7 @@ async function loadGann(){
 try{
 let r=await fetch(SB_URL+"/rest/v1/site_data?key=eq.gann&select=data",{headers:{"apikey":SB_KEY}});
 let rows=await r.json();
-let s=rows.length?rows[0].data:{};
+let s=rows.length?rows[0].data:Object();
 document.getElementById("gann-hourly").textContent=s.hourly||"لسه مفيش تحليل ساعة دلوقتي";
 document.getElementById("gann-daily").textContent=s.daily||"لسه مفيش تحليل يومي دلوقتي";
 }catch(e){}
