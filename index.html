@@ -51,9 +51,21 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 .sl b{color:#f87171}
 .label{font-weight:bold;font-size:20px;margin:18px 0 9px;color:#fde68a}
 .text{white-space:pre-wrap;line-height:1.95;font-size:17px;background:rgba(0,0,0,.24);border-radius:17px;padding:17px;min-height:62px}
-#chat-text{width:100%;min-height:110px;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(4,8,18,.85);color:#fff;font-size:17px;font-family:Arial,sans-serif;resize:vertical}
-#chat-send{width:100%;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#000;font-size:19px;font-weight:bold;cursor:pointer;margin-top:12px}
+.thread{max-height:380px;overflow-y:auto;background:rgba(0,0,0,.3);border-radius:17px;padding:14px;margin-bottom:14px}
+.bubble{max-width:82%;padding:11px 14px;border-radius:16px;margin:8px 0;line-height:1.7;font-size:16px;clear:both;white-space:pre-wrap;word-break:break-word}
+.bubble.me{background:#f5c542;color:#000;float:left;border-bottom-left-radius:4px}
+.bubble.them{background:rgba(255,255,255,.16);color:#fff;float:right;border-bottom-right-radius:4px}
+.bubble img{max-width:100%;border-radius:12px;display:block;margin-top:6px}
+.bubble small{display:block;opacity:.65;font-size:12px;margin-top:5px}
+.thread:after{content:"";display:block;clear:both}
+#chat-text{width:100%;min-height:80px;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(4,8,18,.85);color:#fff;font-size:17px;font-family:Arial,sans-serif;resize:vertical}
+.chatrow{display:flex;gap:10px;margin-top:12px}
+#chat-send{flex:1;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#000;font-size:19px;font-weight:bold;cursor:pointer}
+#chat-img-btn{padding:15px 20px;border:1px solid rgba(245,197,66,.6);border-radius:14px;background:rgba(4,8,18,.85);color:#f5c542;font-size:19px;cursor:pointer}
 #chat-msg{margin-top:12px;min-height:24px;text-align:center;line-height:1.7}
+#owner-panel{display:none;margin-bottom:16px}
+#owner-list button{display:block;width:100%;text-align:right;padding:13px 14px;margin:8px 0;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(4,8,18,.7);color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+#owner-list button.active{border-color:#f5c542;color:#f5c542}
 @media(max-width:600px){.row{grid-template-columns:1fr}.type{font-size:31px}h1{font-size:30px}.window{padding:22px 17px}}
 </style>
 </head>
@@ -118,9 +130,18 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 </div>
 <div class="window chatwin" id="sec-chat">
 <h2>💬 الدردشة</h2>
-<div class="desc">اكتب رسالتك وهتوصل للادارة بس، محدش من العملاء هيشوفها</div>
+<div class="desc" id="chat-desc">اكتب رسالتك وهتوصل للادارة بس، محدش من العملاء هيشوفها</div>
+<div id="owner-panel">
+<div class="label">👥 العملاء اللي كلموك</div>
+<div id="owner-list"></div>
+</div>
+<div class="thread" id="thread"></div>
 <textarea id="chat-text" placeholder="اكتب رسالتك هنا..."></textarea>
+<input type="file" id="chat-img" accept="image/*" style="display:none">
+<div class="chatrow">
+<button id="chat-img-btn">📷 صورة</button>
 <button id="chat-send">ارسال</button>
+</div>
 <div id="chat-msg"></div>
 </div>
 </div>
@@ -131,31 +152,36 @@ const SB_KEY="sb_publishable_-OBVJlHzrP5UEWGQJUZfhA_EF4HjdgZ";
 let started=false;
 let currentUser=null;
 let currentCode="";
-async function checkCode(code){
-let r=await fetch(SB_URL+"/rest/v1/rpc/check_code",{
+let isOwner=false;
+let selectedCode="";
+let selectedName="";
+async function rpc(name,body){
+let r=await fetch(SB_URL+"/rest/v1/rpc/"+name,{
 method:"POST",
 headers:{"apikey":SB_KEY,"Content-Type":"application/json"},
-body:JSON.stringify({p_code:code.trim().toUpperCase()})
+body:JSON.stringify(body)
 });
-let d=await r.json();
+return r.ok?await r.json():null;
+}
+async function checkCode(code){
+let d=await rpc("check_code",{p_code:code.trim().toUpperCase()});
 return Array.isArray(d)&&d.length?d[0]:null;
 }
 function makeWatermark(name){
 let wm=document.getElementById("wm");
 wm.innerHTML="";
-for(let y=0;y<6;y++){
-for(let x=0;x<3;x++){
+for(let y=0;y<6;y++)for(let x=0;x<3;x++){
 let s=document.createElement("span");
 s.textContent=name+" • NAS";
 s.style.top=(y*18+4)+"%";
 s.style.left=(x*38+2)+"%";
 wm.appendChild(s);
 }
-}
 wm.style.display="block";
 }
 function openApp(user){
 currentUser=user;
+isOwner=user.name.trim()==="المالك";
 document.getElementById("gate").style.display="none";
 document.getElementById("app").style.display="block";
 document.getElementById("dots").style.display="block";
@@ -163,6 +189,14 @@ document.getElementById("welcome").textContent="اهلا "+user.name+"، اشت�
 document.getElementById("menu-name").textContent="👤 "+user.name;
 document.getElementById("menu-exp").textContent="الاشتراك شغال لحد "+user.expires_at;
 makeWatermark(user.name);
+if(isOwner){
+document.getElementById("owner-panel").style.display="block";
+document.getElementById("chat-desc").textContent="اختار عميل من القايمة ورد عليه، ردك هيوصله هو بس";
+loadOwnerList();
+setInterval(loadOwnerList,10000);
+}
+loadThread();
+setInterval(loadThread,5000);
 if(!started){started=true;startApp();}
 }
 async function tryEnter(code){
@@ -190,21 +224,84 @@ document.addEventListener("click",e=>{
 if(!menu.contains(e.target))menu.style.display="none";
 });
 menu.querySelectorAll("a").forEach(a=>a.onclick=()=>menu.style.display="none");
+async function loadOwnerList(){
+let list=await rpc("owner_list",{p_owner:currentCode});
+let box=document.getElementById("owner-list");
+if(!Array.isArray(list)||!list.length){box.innerHTML="<div class='desc'>لسه مفيش عميل بعت رسايل</div>";return;}
+box.innerHTML="";
+list.forEach(c=>{
+let b=document.createElement("button");
+b.textContent="👤 "+c.client_name;
+if(c.code===selectedCode)b.className="active";
+b.onclick=()=>{selectedCode=c.code;selectedName=c.client_name;loadOwnerList();loadThread();};
+box.appendChild(b);
+});
+}
+async function loadThread(){
+let code=isOwner?selectedCode:currentCode;
+let box=document.getElementById("thread");
+if(!code){box.innerHTML="<div class='desc'>اختار عميل الاول</div>";return;}
+let msgs=await rpc("get_thread",{p_code:code});
+if(!Array.isArray(msgs))return;
+box.innerHTML="";
+msgs.forEach(m=>{
+let mine=isOwner?(m.sender==="owner"):(m.sender!=="owner");
+let d=document.createElement("div");
+d.className="bubble "+(mine?"me":"them");
+if(m.message)d.appendChild(document.createTextNode(m.message));
+if(m.image_url){
+let img=document.createElement("img");
+img.src=m.image_url;
+d.appendChild(img);
+}
+let t=document.createElement("small");
+t.textContent=new Date(m.created_at).toLocaleString("ar-EG");
+d.appendChild(t);
+box.appendChild(d);
+});
+box.scrollTop=box.scrollHeight;
+}
+async function uploadImage(file){
+let ext=(file.name.split(".").pop()||"jpg").toLowerCase();
+let path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+let r=await fetch(SB_URL+"/storage/v1/object/chat-images/"+path,{
+method:"POST",
+headers:{"apikey":SB_KEY,"Content-Type":file.type||"image/jpeg"},
+body:file
+});
+if(!r.ok)throw new Error();
+return SB_URL+"/storage/v1/object/public/chat-images/"+path;
+}
+let imgInput=document.getElementById("chat-img");
+document.getElementById("chat-img-btn").onclick=()=>imgInput.click();
+imgInput.onchange=()=>{
+if(imgInput.files.length)
+document.getElementById("chat-msg").textContent="📷 الصورة جاهزة، دوس ارسال";
+};
 document.getElementById("chat-send").onclick=async()=>{
 let box=document.getElementById("chat-text");
 let cm=document.getElementById("chat-msg");
 let text=box.value.trim();
-if(!text){cm.style.color="#f87171";cm.textContent="اكتب رسالة الاول";return;}
+let file=imgInput.files[0];
+if(isOwner&&!selectedCode){cm.style.color="#f87171";cm.textContent="اختار عميل من القايمة الاول";return;}
+if(!text&&!file){cm.style.color="#f87171";cm.textContent="اكتب رسالة او اختار صورة الاول";return;}
 cm.style.color="#f5c542";cm.textContent="جاري الارسال...";
 try{
+let imageUrl=null;
+if(file)imageUrl=await uploadImage(file);
+if(isOwner){
+await rpc("owner_send",{p_owner:currentCode,p_code:selectedCode,p_message:text,p_image:imageUrl});
+}else{
 let r=await fetch(SB_URL+"/rest/v1/chat_messages",{
 method:"POST",
 headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
-body:JSON.stringify({client_name:currentUser?currentUser.name:"",code:currentCode,message:text})
+body:JSON.stringify({client_name:currentUser.name,code:currentCode,message:text,image_url:imageUrl,sender:"client"})
 });
 if(!r.ok)throw new Error();
-box.value="";
-cm.style.color="#4ade80";cm.textContent="وصلت رسالتك للادارة ✅";
+}
+box.value="";imgInput.value="";
+cm.style.color="#4ade80";cm.textContent="اتبعتت ✅";
+loadThread();
 }catch(e){cm.style.color="#f87171";cm.textContent="حصلت مشكلة، حاول تاني";}
 };
 let shield=document.getElementById("shield");
@@ -261,23 +358,7 @@ allow_symbol_change:true,
 details:true,
 hotlist:true,
 calendar:false,
-watchlist:[
-"OANDA:XAUUSD",
-"OANDA:XAGUSD",
-"OANDA:EURUSD",
-"OANDA:GBPUSD",
-"OANDA:USDJPY",
-"OANDA:AUDUSD",
-"OANDA:USDCAD",
-"OANDA:USDCHF",
-"OANDA:NZDUSD",
-"OANDA:EURGBP",
-"OANDA:GBPJPY",
-"OANDA:XTIUSD",
-"OANDA:NAS100USD",
-"OANDA:US30USD",
-"BITSTAMP:BTCUSD"
-]
+watchlist:["OANDA:XAUUSD","OANDA:XAGUSD","OANDA:EURUSD","OANDA:GBPUSD","OANDA:USDJPY","OANDA:AUDUSD","OANDA:USDCAD","OANDA:USDCHF","OANDA:NZDUSD","OANDA:EURGBP","OANDA:GBPJPY","OANDA:XTIUSD","OANDA:NAS100USD","OANDA:US30USD","BITSTAMP:BTCUSD"]
 });
 loadAll();setInterval(loadAll,5000);
 }
