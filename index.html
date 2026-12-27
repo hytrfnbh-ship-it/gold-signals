@@ -20,6 +20,13 @@ body{margin:0;background:#040812 url('nas-bg.jpg') center 15%/cover no-repeat fi
 .gatebtns a{flex:1;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 0;border-radius:14px;text-align:center}
 .gatebtns .reg{background:linear-gradient(180deg,#ffe27a,#d4af37);color:#000;box-shadow:0 4px 18px rgba(212,175,55,.45)}
 .gatebtns .tg{background:#229ED9;color:#fff;box-shadow:0 4px 18px rgba(34,158,217,.45)}
+#welcome-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:200}
+.welcomebox{background:linear-gradient(160deg,#141d33,#0b1220);border:1px solid rgba(245,197,66,.55);border-radius:26px;padding:30px 24px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.7);max-height:90vh;overflow-y:auto}
+.welcomebox .bot{font-size:52px;line-height:1}
+.welcomebox h2{color:#f5c542;margin:12px 0 6px;font-size:26px}
+.welcomebox p{color:#dbe4f0;line-height:2;font-size:17px;margin:10px 0}
+.welcomebox .warn{background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.35);border-radius:16px;padding:14px;margin:16px 0;text-align:right;line-height:2;font-size:16px}
+#welcome-ok{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffe27a,#d4af37);color:#000;font-size:19px;font-weight:bold;cursor:pointer;margin-top:8px}
 #dots{position:fixed;top:14px;left:14px;z-index:100;width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,197,66,.5);background:rgba(11,18,32,.85);color:#f5c542;font-size:26px;cursor:pointer;display:none;line-height:1}
 #menu{position:fixed;top:68px;left:14px;z-index:100;width:270px;max-height:85vh;overflow-y:auto;background:rgba(11,18,32,.95);border:1px solid rgba(245,197,66,.4);border-radius:18px;padding:14px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.6)}
 #menu .client{color:#f5c542;font-weight:bold;font-size:18px;text-align:center;line-height:1.7;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:10px;margin-bottom:10px}
@@ -76,6 +83,22 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 </head>
 <body>
 <div id="wm"></div>
+<div id="welcome-modal">
+<div class="welcomebox">
+<div class="bot">🤖🪙</div>
+<h2 id="welcome-title">اهلا بيك في اشارات الدهب NAS</h2>
+<p>نورتنا، وان شاء الله تكون سعيد معانا وتكسب معانا على طول 💛</p>
+<div class="warn">
+⚠️ <b>خلي بالك قبل ما تبدأ:</b><br>
+• ادارة المخاطر مسؤوليتك انت لوحدك.<br>
+• التزم بالخطوات زي ما هي، من غير ما تزود او تنقص.<br>
+• حط الستوب دايما، هو اللي بيحمي حسابك.<br>
+• الالتزام هو سر اكبر عدد مكاسب، والطمع بيضيع كل حاجة.
+</div>
+<p>امشي معانا خطوة بخطوة، وان شاء الله الخير جاي 📈</p>
+<button id="welcome-ok">فهمت وهلتزم ✅</button>
+</div>
+</div>
 <div id="gate">
 <div class="gatebox">
 <h2>🪙 اشارات الدهب NAS</h2>
@@ -218,6 +241,10 @@ document.getElementById("welcome").textContent="اهلا "+user.name+"، اشت�
 document.getElementById("menu-name").textContent="👤 "+user.name;
 document.getElementById("menu-exp").textContent="الاشتراك شغال لحد "+user.expires_at;
 makeWatermark(user.name);
+if(!isOwner){
+document.getElementById("welcome-title").textContent="اهلا بيك يا "+user.name+" 👋";
+document.getElementById("welcome-modal").style.display="flex";
+}
 if(isOwner){
 document.getElementById("owner-panel").style.display="block";
 document.getElementById("chat-desc").textContent="اختار عميل من القايمة ورد عليه، ردك هيوصله هو بس";
@@ -228,6 +255,9 @@ loadThread();
 setInterval(loadThread,5000);
 if(!started){started=true;startApp();}
 }
+document.getElementById("welcome-ok").onclick=()=>{
+document.getElementById("welcome-modal").style.display="none";
+};
 async function tryEnter(code){
 let msg=document.getElementById("msg");
 msg.style.color="#f5c542";msg.textContent="جاري التأكد...";
