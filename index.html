@@ -425,10 +425,11 @@ if((e.ctrlKey||e.metaKey)&&["s","p","u"].includes(e.key.toLowerCase()))e.prevent
 });
 document.addEventListener("contextmenu",e=>e.preventDefault());
 document.addEventListener("copy",e=>e.preventDefault());
-async function load(file,prefix){
+async function load(key,prefix){
 try{
-let r=await fetch(file+"?t="+Date.now());
-let s=await r.json();
+let r=await fetch(SB_URL+"/rest/v1/site_data?key=eq."+key+"&select=data",{headers:{"apikey":SB_KEY}});
+let rows=await r.json();
+let s=rows.length?rows[0].data:{};
 sigData[prefix]=s;
 updateCalc();
 let t=document.getElementById(prefix+"-type");
@@ -443,13 +444,14 @@ document.getElementById(prefix+"-text").textContent=s.text||"";
 }
 async function loadGann(){
 try{
-let r=await fetch("gann.json?t="+Date.now());
-let s=await r.json();
+let r=await fetch(SB_URL+"/rest/v1/site_data?key=eq.gann&select=data",{headers:{"apikey":SB_KEY}});
+let rows=await r.json();
+let s=rows.length?rows[0].data:{};
 document.getElementById("gann-hourly").textContent=s.hourly||"لسه مفيش تحليل ساعة دلوقتي";
 document.getElementById("gann-daily").textContent=s.daily||"لسه مفيش تحليل يومي دلوقتي";
 }catch(e){}
 }
-function loadAll(){load("signal.json","v17");load("levels.json","levels");loadGann();}
+function loadAll(){load("signal","v17");load("levels","levels");loadGann();}
 function startApp(){
 new TradingView.widget({
 container_id:"chart",
