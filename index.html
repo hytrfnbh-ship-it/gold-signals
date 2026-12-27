@@ -26,6 +26,7 @@ body{margin:0;background:#040812 url('nas-bg.jpg') center 15%/cover no-repeat fi
 .welcomebox h2{color:#f5c542;margin:12px 0 6px;font-size:26px}
 .welcomebox p{color:#dbe4f0;line-height:2;font-size:17px;margin:10px 0}
 .welcomebox .warn{background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.35);border-radius:16px;padding:14px;margin:16px 0;text-align:right;line-height:2;font-size:16px}
+.welcomebox .support{background:rgba(34,158,217,.12);border:1px solid rgba(34,158,217,.45);border-radius:16px;padding:14px;margin:16px 0;line-height:2;font-size:16px;color:#dbe4f0}
 #welcome-ok{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffe27a,#d4af37);color:#000;font-size:19px;font-weight:bold;cursor:pointer;margin-top:8px}
 #dots{position:fixed;top:14px;left:14px;z-index:100;width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,197,66,.5);background:rgba(11,18,32,.85);color:#f5c542;font-size:26px;cursor:pointer;display:none;line-height:1}
 #menu{position:fixed;top:68px;left:14px;z-index:100;width:270px;max-height:85vh;overflow-y:auto;background:rgba(11,18,32,.95);border:1px solid rgba(245,197,66,.4);border-radius:18px;padding:14px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.6)}
@@ -90,10 +91,14 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 <p>نورتنا، وان شاء الله تكون سعيد معانا وتكسب معانا على طول 💛</p>
 <div class="warn">
 ⚠️ <b>خلي بالك قبل ما تبدأ:</b><br>
-• ادارة المخاطر مسؤوليتك انت لوحدك.<br>
-• التزم بالخطوات زي ما هي، من غير ما تزود او تنقص.<br>
-• حط الستوب دايما، هو اللي بيحمي حسابك.<br>
-• الالتزام هو سر اكبر عدد مكاسب، والطمع بيضيع كل حاجة.
+- ادارة المخاطر مسؤوليتك انت لوحدك.<br>
+- التزم بالخطوات زي ما هي، من غير ما تزود او تنقص.<br>
+- حط الستوب دايما، هو اللي بيحمي حسابك.<br>
+- الالتزام هو سر اكبر عدد مكاسب، والطمع بيضيع كل حاجة.
+</div>
+<div class="support">
+🛟 <b>لو حصلت معاك اي مشكلة</b><br>
+ابعت رسالة للدعم من الدردشة اللي تحت في الموقع، وهنرد عليك هنا على طول.
 </div>
 <p>امشي معانا خطوة بخطوة، وان شاء الله الخير جاي 📈</p>
 <button id="welcome-ok">فهمت وهلتزم ✅</button>
@@ -170,13 +175,14 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 </div>
 <div class="window chatwin" id="sec-chat">
 <h2>💬 الدردشة</h2>
-<div class="desc" id="chat-desc">اكتب رسالتك وهتوصل للادارة بس، محدش من العملاء هيشوفها</div>
+<div class="desc" id="chat-desc">لو حصلت معاك اي مشكلة ابعت رسالة للدعم هنا، وهتوصل للادارة بس، محدش من العملاء هيشوفها</div>
 <div id="owner-panel">
 <div class="label">👥 العملاء اللي كلموك</div>
 <div id="owner-list"></div>
 </div>
 <div class="thread" id="thread"></div>
-<textarea id="chat-text" placeholder="اكتب رسالتك هنا..."></textarea>
+<div class="label">🛟 رسالة للدعم</div>
+<textarea id="chat-text" placeholder="اكتب مشكلتك او رسالتك للدعم هنا..."></textarea>
 <input type="file" id="chat-img" accept="image/*" style="display:none">
 <div class="chatrow">
 <button id="chat-img-btn">📷 صورة</button>
