@@ -5,46 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>اشارات الدهب NAS</title>
 <style>
-body{margin:0;background:#0b0e14;color:#fff;font-family:Arial,sans-serif}
-h1{text-align:center;margin:16px 0 4px}
-.sub{text-align:center;color:#9aa4b2;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;padding:0 12px}
-.card{background:#121722;border:1px solid #2a3245;border-radius:16px;padding:16px}
-.card h2{margin:0 0 8px;font-size:20px;color:#f5c542}
-.type{font-size:28px;font-weight:bold;margin:8px 0}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.item{background:#161b26;border:1px solid #2a3245;border-radius:12px;padding:10px;flex:1;text-align:center;min-width:70px}
-.item small{display:block;color:#9aa4b2;margin-bottom:5px}
-.item b{font-size:18px}
-.label{color:#f5c542;font-weight:bold;margin-top:12px}
-.text{white-space:pre-wrap;color:#d6dce6;line-height:1.7;font-size:15px}
-#chart{height:65vh;margin-top:14px}
+*{box-sizing:border-box}
+body{margin:0;background:#040812;color:#fff;font-family:Arial,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:20px 14px 45px}
+h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:0 0 20px rgba(245,197,66,.4)}
+.sub{text-align:center;color:#aeb9c9;margin-bottom:24px}
+.window{border-radius:28px;padding:28px;margin:0 0 30px;box-shadow:0 16px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);position:relative;overflow:hidden}
+.window:before{content:"📈 📉 🕯️ 💹";position:absolute;top:12px;left:18px;opacity:.16;font-size:24px;letter-spacing:8px}
+.chartwin{background:#0b1220;padding:14px}
+.chartwin:before{content:""}
+#chart{height:64vh;border-radius:20px;overflow:hidden}
+.blue{background:linear-gradient(145deg,#063a5e,#087f8c)}
+.green{background:linear-gradient(145deg,#064e3b,#0d9488)}
+.purple{background:linear-gradient(145deg,#35136e,#7c3aed)}
+.window h2{margin:0 0 8px;font-size:30px;text-align:center}
+.desc{text-align:center;color:rgba(255,255,255,.85);margin-bottom:18px;line-height:1.8}
+.type{font-size:38px;font-weight:bold;text-align:center;margin:16px 0;background:rgba(0,0,0,.25);border-radius:18px;padding:16px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:16px 0}
+.item{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);border-radius:17px;padding:16px 6px;text-align:center}
+.item small{display:block;color:rgba(255,255,255,.78);margin-bottom:8px;font-size:15px}
+.item b{font-size:23px}
+.tp b{color:#4ade80}
+.sl b{color:#f87171}
+.label{font-weight:bold;font-size:20px;margin:18px 0 9px;color:#fde68a}
+.text{white-space:pre-wrap;line-height:1.95;font-size:17px;background:rgba(0,0,0,.24);border-radius:17px;padding:17px;min-height:62px}
+@media(max-width:600px){.row{grid-template-columns:1fr}.type{font-size:31px}h1{font-size:30px}.window{padding:22px 17px}}
 </style>
 </head>
 <body>
-<h1>✨ اشارات الدهب NAS ✨</h1>
-<div class="sub">الاشارات بتتحدث لوحدها كل 5 ثواني</div>
-<div class="grid">  
-<div class="card">
-<h2>اشارة 1</h2>
+<div class="wrap">
+<h1>🪙 اشارات الدهب NAS 📊</h1>
+<div class="sub">اشارات وتحليلات الدهب، بتتحدث لوحدها كل 5 ثواني</div>
+<div class="window chartwin"><div id="chart"></div></div>
+<div class="window blue">
+<h2>📈 الاشارة 📉</h2>
+<div class="desc">اشارة بيع او شراء، وتحتها ارقام الدخول والهدف والستوب</div>
 <div class="type" id="v17-type">جاري التحميل...</div>
 <div class="row">
-<div class="item"><small>الدخول</small><b id="v17-entry">--</b></div>
-<div class="item"><small>الهدف</small><b id="v17-tp">--</b></div><div class="card">
-<h2>اشارة 2</h2>
-<div class="type" id="gann-type">جاري التحميل...</div>
-<div class="row">
-<div class="item"><small>الدخول</small><b id="gann-entry">--</b></div>
-<div class="item"><small>الهدف</small><b id="gann-tp">--</b></div>
-<div class="item"><small>الستوب</small><b id="gann-sl">--</b></div>
+<div class="item"><small>🎯 الدخول</small><b id="v17-entry">--</b></div>
+<div class="item tp"><small>✅ الهدف</small><b id="v17-tp">--</b></div>
+<div class="item sl"><small>🛑 الستوب</small><b id="v17-sl">--</b></div>
 </div>
-<div class="label">مستويات قوية</div>
-<div class="text" id="gann-text"></div>
-</div>
-<div class="item"><small>الستوب</small><b id="v17-sl">--</b></div>
-</div>
-<div class="label">مستويات قوية</div>
 <div class="text" id="v17-text"></div>
+</div>
+<div class="window green">
+<h2>🎯 ارقام قوية هندخل منها</h2>
+<div class="desc">مستويات قوية، الدخول منها بيدي صفقة اقوى</div>
+<div class="type" id="levels-type">جاري التحميل...</div>
+<div class="row">
+<div class="item"><small>🎯 الدخول</small><b id="levels-entry">--</b></div>
+<div class="item tp"><small>✅ الهدف</small><b id="levels-tp">--</b></div>
+<div class="item sl"><small>🛑 الستوب</small><b id="levels-sl">--</b></div>
+</div>
+<div class="label">المستويات القوية</div>
+<div class="text" id="levels-text"></div>
+</div>
+<div class="window purple">
+<h2>🏆 تحليل وصفقات قوية</h2>
+<div class="desc">تحليل حركة الدهب والصفقات القوية</div>
+<div class="label">⏰ تحليل كل ساعة</div>
+<div class="text" id="gann-hourly">لسه مفيش تحليل ساعة دلوقتي</div>
+<div class="label">📅 التحليل اليومي</div>
+<div class="text" id="gann-daily">لسه مفيش تحليل يومي دلوقتي</div>
+</div>
 </div>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
@@ -54,8 +77,8 @@ try{
 let r=await fetch(file+"?t="+Date.now());
 let s=await r.json();
 let t=document.getElementById(prefix+"-type");
-if(s.type==="BUY"){t.textContent="🟢 اشارة شراء";t.style.color="#00e676";}
-else if(s.type==="SELL"){t.textContent="🔴 اشارة بيع";t.style.color="#ff5252";}
+if(s.type==="BUY"){t.textContent="🟢 اشارة شراء 📈";t.style.color="#4ade80";}
+else if(s.type==="SELL"){t.textContent="🔴 اشارة بيع 📉";t.style.color="#f87171";}
 else{t.textContent="لا توجد اشارة الان";t.style.color="#fff";}
 document.getElementById(prefix+"-entry").textContent=s.entry||"--";
 document.getElementById(prefix+"-tp").textContent=s.tp||"--";
@@ -63,7 +86,15 @@ document.getElementById(prefix+"-sl").textContent=s.sl||"--";
 document.getElementById(prefix+"-text").textContent=s.text||"";
 }catch(e){}
 }
-function loadAll(){load("signal.json","v17");load("gann.json","gann");load("levels.json","levels");}
+async function loadGann(){
+try{
+let r=await fetch("gann.json?t="+Date.now());
+let s=await r.json();
+document.getElementById("gann-hourly").textContent=s.hourly||"لسه مفيش تحليل ساعة دلوقتي";
+document.getElementById("gann-daily").textContent=s.daily||"لسه مفيش تحليل يومي دلوقتي";
+}catch(e){}
+}
+function loadAll(){load("signal.json","v17");load("levels.json","levels");loadGann();}
 loadAll();setInterval(loadAll,5000);
 </script>
 </body>
