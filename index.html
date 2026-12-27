@@ -6,15 +6,19 @@
 <title>اشارات الدهب NAS</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#040812;color:#fff;font-family:Arial,sans-serif}
+body{margin:0;background:#040812 url('nas-bg.jpg') center/cover no-repeat fixed;color:#fff;font-family:Arial,sans-serif}
 .wrap{max-width:980px;margin:auto;padding:20px 14px 45px;display:none}
-#gate{position:fixed;inset:0;background:#040812;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
-.gatebox{background:#0b1220;border:1px solid rgba(245,197,66,.4);border-radius:24px;padding:32px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+#gate{position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.65)),url('nas-bg.jpg') center/cover no-repeat;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
+.gatebox{background:rgba(11,18,32,.82);backdrop-filter:blur(6px);border:1px solid rgba(245,197,66,.4);border-radius:24px;padding:32px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.6)}
 .gatebox h2{color:#f5c542;margin:0 0 10px;font-size:28px}
 .gatebox p{color:#aeb9c9;line-height:1.8}
-#code{width:100%;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:#040812;color:#fff;font-size:18px;text-align:center;direction:ltr;margin:14px 0}
+#code{width:100%;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(4,8,18,.85);color:#fff;font-size:18px;text-align:center;direction:ltr;margin:14px 0}
 #enter{width:100%;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#000;font-size:19px;font-weight:bold;cursor:pointer}
 #msg{margin-top:14px;min-height:24px;color:#f87171;line-height:1.7}
+.gatebtns{display:flex;gap:12px;margin-top:16px}
+.gatebtns a{flex:1;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 0;border-radius:14px;text-align:center}
+.gatebtns .reg{background:linear-gradient(180deg,#ffe27a,#d4af37);color:#000;box-shadow:0 4px 18px rgba(212,175,55,.45)}
+.gatebtns .tg{background:#229ED9;color:#fff;box-shadow:0 4px 18px rgba(34,158,217,.45)}
 h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:0 0 20px rgba(245,197,66,.4)}
 .sub{text-align:center;color:#aeb9c9;margin-bottom:24px}
 .window{border-radius:28px;padding:28px;margin:0 0 30px;box-shadow:0 16px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);position:relative;overflow:hidden}
@@ -46,6 +50,10 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 <p>اكتب كود التفعيل بتاعك عشان تدخل</p>
 <input id="code" placeholder="NAS-XXXX-XXXX">
 <button id="enter">دخول</button>
+<div class="gatebtns">
+<a class="reg" href="https://www.startrader.com/live-account/?affid=MzQ0OTEyMDk=&ibpRebateCode=MzQ0OTEyMDlTVDEwNDc3" target="_blank">تسجيل</a>
+<a class="tg" href="https://t.me/NasserRadarBot" target="_blank">تلجرام</a>
+</div>
 <div id="msg"></div>
 </div>
 </div>
