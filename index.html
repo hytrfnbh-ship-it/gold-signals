@@ -57,3 +57,14 @@ let t=document.getElementById(prefix+"-type");
 if(s.type==="BUY"){t.textContent="🟢 اشارة شراء";t.style.color="#00e676";}
 else if(s.type==="SELL"){t.textContent="🔴 اشارة بيع";t.style.color="#ff5252";}
 else{t.textContent="لا توجد اشارة الان";t.style.color="#fff";}
+document.getElementById(prefix+"-entry").textContent=s.entry||"--";
+document.getElementById(prefix+"-tp").textContent=s.tp||"--";
+document.getElementById(prefix+"-sl").textContent=s.sl||"--";
+document.getElementById(prefix+"-text").textContent=s.text||"";
+}catch(e){}
+}
+function loadAll(){load("signal.json","v17");load("gann.json","gann");load("levels.json","levels");}
+loadAll();setInterval(loadAll,5000);
+</script>
+</body>
+</html>
