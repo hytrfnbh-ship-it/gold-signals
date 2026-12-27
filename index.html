@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>اشارات الدهب NAS</title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
 body{margin:0;background:#040812 url('nas-bg.jpg') center 15%/cover no-repeat fixed;color:#fff;font-family:Arial,sans-serif}
 .wrap{max-width:980px;margin:auto;padding:20px 14px 45px;display:none}
 #gate{position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.25)),url('nas-bg.jpg') center 15%/cover no-repeat;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
@@ -19,9 +20,18 @@ body{margin:0;background:#040812 url('nas-bg.jpg') center 15%/cover no-repeat fi
 .gatebtns a{flex:1;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 0;border-radius:14px;text-align:center}
 .gatebtns .reg{background:linear-gradient(180deg,#ffe27a,#d4af37);color:#000;box-shadow:0 4px 18px rgba(212,175,55,.45)}
 .gatebtns .tg{background:#229ED9;color:#fff;box-shadow:0 4px 18px rgba(34,158,217,.45)}
+#dots{position:fixed;top:14px;left:14px;z-index:100;width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,197,66,.5);background:rgba(11,18,32,.85);color:#f5c542;font-size:26px;cursor:pointer;display:none;line-height:1}
+#menu{position:fixed;top:68px;left:14px;z-index:100;width:250px;background:rgba(11,18,32,.95);border:1px solid rgba(245,197,66,.4);border-radius:18px;padding:14px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+#menu .client{color:#f5c542;font-weight:bold;font-size:18px;text-align:center;line-height:1.7;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:10px;margin-bottom:10px}
+#menu .client small{display:block;color:#aeb9c9;font-weight:normal;font-size:14px}
+#menu a{display:block;color:#fff;text-decoration:none;font-size:18px;font-weight:bold;padding:13px 12px;border-radius:12px}
+#menu a:hover{background:rgba(245,197,66,.15)}
+#shield{position:fixed;inset:0;background:#000;z-index:999;display:none;align-items:center;justify-content:center;color:#f5c542;font-size:22px;font-weight:bold;text-align:center;padding:20px}
+#wm{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;display:none}
+#wm span{position:absolute;color:rgba(255,255,255,.13);font-size:20px;font-weight:bold;transform:rotate(-25deg);white-space:nowrap}
 h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:0 0 20px rgba(245,197,66,.4)}
 .sub{text-align:center;color:#aeb9c9;margin-bottom:24px}
-.window{border-radius:28px;padding:28px;margin:0 0 30px;box-shadow:0 16px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);position:relative;overflow:hidden}
+.window{border-radius:28px;padding:28px;margin:0 0 30px;box-shadow:0 16px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);position:relative;overflow:hidden;scroll-margin-top:80px}
 .window:before{content:"📈 📉 🕯️ 💹";position:absolute;top:12px;left:18px;opacity:.16;font-size:24px;letter-spacing:8px}
 .chartwin{background:#0b1220;padding:14px}
 .chartwin:before{content:""}
@@ -29,6 +39,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 .blue{background:linear-gradient(145deg,#063a5e,#087f8c)}
 .green{background:linear-gradient(145deg,#064e3b,#0d9488)}
 .purple{background:linear-gradient(145deg,#35136e,#7c3aed)}
+.chatwin{background:linear-gradient(145deg,#3a2a06,#8a6d1f)}
 .window h2{margin:0 0 8px;font-size:30px;text-align:center}
 .desc{text-align:center;color:rgba(255,255,255,.85);margin-bottom:18px;line-height:1.8}
 .type{font-size:38px;font-weight:bold;text-align:center;margin:16px 0;background:rgba(0,0,0,.25);border-radius:18px;padding:16px}
@@ -40,10 +51,15 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 .sl b{color:#f87171}
 .label{font-weight:bold;font-size:20px;margin:18px 0 9px;color:#fde68a}
 .text{white-space:pre-wrap;line-height:1.95;font-size:17px;background:rgba(0,0,0,.24);border-radius:17px;padding:17px;min-height:62px}
+#chat-text{width:100%;min-height:110px;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(4,8,18,.85);color:#fff;font-size:17px;font-family:Arial,sans-serif;resize:vertical}
+#chat-send{width:100%;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#000;font-size:19px;font-weight:bold;cursor:pointer;margin-top:12px}
+#chat-msg{margin-top:12px;min-height:24px;text-align:center;line-height:1.7}
 @media(max-width:600px){.row{grid-template-columns:1fr}.type{font-size:31px}h1{font-size:30px}.window{padding:22px 17px}}
 </style>
 </head>
 <body>
+<div id="shield">🚫 ممنوع التصوير</div>
+<div id="wm"></div>
 <div id="gate">
 <div class="gatebox">
 <h2>🪙 اشارات الدهب NAS</h2>
@@ -57,11 +73,19 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 <div id="msg"></div>
 </div>
 </div>
+<button id="dots">⋮</button>
+<div id="menu">
+<div class="client"><span id="menu-name">العميل</span><small id="menu-exp"></small></div>
+<a href="#sec-signal">📈 الاشارة</a>
+<a href="#sec-levels">🎯 الارقام القوية</a>
+<a href="#sec-gann">🏆 التحليل</a>
+<a href="#sec-chat">💬 الدردشة</a>
+</div>
 <div class="wrap" id="app">
 <h1>🪙 اشارات الدهب NAS 📊</h1>
 <div class="sub" id="welcome">اشارات وتحليلات الدهب، بتتحدث لوحدها كل 5 ثواني</div>
 <div class="window chartwin"><div id="chart"></div></div>
-<div class="window blue">
+<div class="window blue" id="sec-signal">
 <h2>📈 الاشارة 📉</h2>
 <div class="desc">اشارة بيع او شراء، وتحتها ارقام الدخول والهدف والستوب</div>
 <div class="type" id="v17-type">جاري التحميل...</div>
@@ -72,7 +96,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 </div>
 <div class="text" id="v17-text"></div>
 </div>
-<div class="window green">
+<div class="window green" id="sec-levels">
 <h2>🎯 ارقام قوية هندخل منها</h2>
 <div class="desc">مستويات قوية، الدخول منها بيدي صفقة اقوى</div>
 <div class="type" id="levels-type">جاري التحميل...</div>
@@ -84,7 +108,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 <div class="label">المستويات القوية</div>
 <div class="text" id="levels-text"></div>
 </div>
-<div class="window purple">
+<div class="window purple" id="sec-gann">
 <h2>🏆 تحليل وصفقات قوية</h2>
 <div class="desc">تحليل حركة الدهب والصفقات القوية</div>
 <div class="label">⏰ تحليل كل ساعة</div>
@@ -92,12 +116,21 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;text-shadow:
 <div class="label">📅 التحليل اليومي</div>
 <div class="text" id="gann-daily">لسه مفيش تحليل يومي دلوقتي</div>
 </div>
+<div class="window chatwin" id="sec-chat">
+<h2>💬 الدردشة</h2>
+<div class="desc">اكتب رسالتك وهتوصل للادارة بس، محدش من العملاء هيشوفها</div>
+<textarea id="chat-text" placeholder="اكتب رسالتك هنا..."></textarea>
+<button id="chat-send">ارسال</button>
+<div id="chat-msg"></div>
+</div>
 </div>
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
 const SB_URL="https://qbkkaycpwxxpwabwvopr.supabase.co";
 const SB_KEY="sb_publishable_-OBVJlHzrP5UEWGQJUZfhA_EF4HjdgZ";
 let started=false;
+let currentUser=null;
+let currentCode="";
 async function checkCode(code){
 let r=await fetch(SB_URL+"/rest/v1/rpc/check_code",{
 method:"POST",
@@ -107,10 +140,29 @@ body:JSON.stringify({p_code:code.trim().toUpperCase()})
 let d=await r.json();
 return Array.isArray(d)&&d.length?d[0]:null;
 }
+function makeWatermark(name){
+let wm=document.getElementById("wm");
+wm.innerHTML="";
+for(let y=0;y<6;y++){
+for(let x=0;x<3;x++){
+let s=document.createElement("span");
+s.textContent=name+" • NAS";
+s.style.top=(y*18+4)+"%";
+s.style.left=(x*38+2)+"%";
+wm.appendChild(s);
+}
+}
+wm.style.display="block";
+}
 function openApp(user){
+currentUser=user;
 document.getElementById("gate").style.display="none";
 document.getElementById("app").style.display="block";
+document.getElementById("dots").style.display="block";
 document.getElementById("welcome").textContent="اهلا "+user.name+"، اشتراكك شغال لحد "+user.expires_at;
+document.getElementById("menu-name").textContent="👤 "+user.name;
+document.getElementById("menu-exp").textContent="الاشتراك شغال لحد "+user.expires_at;
+makeWatermark(user.name);
 if(!started){started=true;startApp();}
 }
 async function tryEnter(code){
@@ -120,7 +172,8 @@ try{
 let user=await checkCode(code);
 if(!user){msg.style.color="#f87171";msg.textContent="الكود ده غلط، اتأكد منه وحاول تاني";return;}
 if(!user.ok){msg.style.color="#f87171";msg.textContent="اشتراكك خلص يوم "+user.expires_at+"، كلم الادارة للتجديد";return;}
-localStorage.setItem("nas_code",code.trim().toUpperCase());
+currentCode=code.trim().toUpperCase();
+localStorage.setItem("nas_code",currentCode);
 openApp(user);
 }catch(e){msg.style.color="#f87171";msg.textContent="حصلت مشكلة في الاتصال، حاول تاني";}
 }
@@ -128,6 +181,50 @@ document.getElementById("enter").onclick=()=>tryEnter(document.getElementById("c
 document.getElementById("code").addEventListener("keydown",e=>{if(e.key==="Enter")tryEnter(e.target.value);});
 let saved=localStorage.getItem("nas_code");
 if(saved){document.getElementById("code").value=saved;tryEnter(saved);}
+let menu=document.getElementById("menu");
+document.getElementById("dots").onclick=e=>{
+e.stopPropagation();
+menu.style.display=menu.style.display==="block"?"none":"block";
+};
+document.addEventListener("click",e=>{
+if(!menu.contains(e.target))menu.style.display="none";
+});
+menu.querySelectorAll("a").forEach(a=>a.onclick=()=>menu.style.display="none");
+document.getElementById("chat-send").onclick=async()=>{
+let box=document.getElementById("chat-text");
+let cm=document.getElementById("chat-msg");
+let text=box.value.trim();
+if(!text){cm.style.color="#f87171";cm.textContent="اكتب رسالة الاول";return;}
+cm.style.color="#f5c542";cm.textContent="جاري الارسال...";
+try{
+let r=await fetch(SB_URL+"/rest/v1/chat_messages",{
+method:"POST",
+headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+body:JSON.stringify({client_name:currentUser?currentUser.name:"",code:currentCode,message:text})
+});
+if(!r.ok)throw new Error();
+box.value="";
+cm.style.color="#4ade80";cm.textContent="وصلت رسالتك للادارة ✅";
+}catch(e){cm.style.color="#f87171";cm.textContent="حصلت مشكلة، حاول تاني";}
+};
+let shield=document.getElementById("shield");
+function showShield(){if(currentUser)shield.style.display="flex";}
+function hideShield(){setTimeout(()=>shield.style.display="none",400);}
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden)showShield();else hideShield();
+});
+window.addEventListener("blur",showShield);
+window.addEventListener("focus",hideShield);
+document.addEventListener("keydown",e=>{
+if(e.key==="PrintScreen"){
+showShield();
+navigator.clipboard&&navigator.clipboard.writeText("");
+hideShield();
+}
+if((e.ctrlKey||e.metaKey)&&["s","p","u"].includes(e.key.toLowerCase()))e.preventDefault();
+});
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("copy",e=>e.preventDefault());
 async function load(file,prefix){
 try{
 let r=await fetch(file+"?t="+Date.now());
@@ -152,7 +249,36 @@ document.getElementById("gann-daily").textContent=s.daily||"لسه مفيش تح
 }
 function loadAll(){load("signal.json","v17");load("levels.json","levels");loadGann();}
 function startApp(){
-new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"15",theme:"dark",style:"1",locale:"ar",autosize:true});
+new TradingView.widget({
+container_id:"chart",
+symbol:"OANDA:XAUUSD",
+interval:"15",
+theme:"dark",
+style:"1",
+locale:"ar",
+autosize:true,
+allow_symbol_change:true,
+details:true,
+hotlist:true,
+calendar:false,
+watchlist:[
+"OANDA:XAUUSD",
+"OANDA:XAGUSD",
+"OANDA:EURUSD",
+"OANDA:GBPUSD",
+"OANDA:USDJPY",
+"OANDA:AUDUSD",
+"OANDA:USDCAD",
+"OANDA:USDCHF",
+"OANDA:NZDUSD",
+"OANDA:EURGBP",
+"OANDA:GBPJPY",
+"OANDA:XTIUSD",
+"OANDA:NAS100USD",
+"OANDA:US30USD",
+"BITSTAMP:BTCUSD"
+]
+});
 loadAll();setInterval(loadAll,5000);
 }
 </script>
