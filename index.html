@@ -139,7 +139,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 <button id="enter">دخول</button>
 <div class="gatebtns">
 <a class="reg" href="https://www.startrader.com/live-account/?affid=MzQ0OTEyMDk=&ibpRebateCode=MzQ0OTEyMDlTVDEwNDc3" target="_blank">تسجيل</a>
-<a class="tg" href="https://t.me/NasserRadarBot" target="_blank">تلجرام</a>
+<a class="tg" href="https://t.me/NasGoldRadar2026Bot" target="_blank">تلجرام</a>
 </div>
 <div id="msg"></div>
 </div>
@@ -150,6 +150,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 <a href="#sec-signal">📈 الاشارة</a>
 <a href="#sec-levels">🎯 الارقام القوية</a>
 <a href="#sec-gann">🏆 التحليل</a>
+<a href="#sec-news">📰 الخبر اليوم</a>
 <a href="#sec-chat">💬 الدردشة</a>
 <div class="calc">
 <h3>💰 المكسب والخسارة بالنقط</h3>
@@ -204,6 +205,8 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 <div class="text" id="gann-hourly">لسه مفيش تحليل ساعة دلوقتي</div>
 <div class="label">📅 التحليل اليومي</div>
 <div class="text" id="gann-daily">لسه مفيش تحليل يومي دلوقتي</div>
+<div class="label" id="sec-news">📰 الخبر اليوم</div>
+<div class="text" id="daily-news">لسه مفيش خبر النهاردة</div>
 </div>
 <div class="window chatwin" id="sec-chat">
 <h2>💬 الدردشة</h2>
@@ -235,6 +238,31 @@ let isOwner=false;
 let selectedCode="";
 let selectedName="";
 let sigData=Object();
+let lastSignalKey=null;
+function beep(){
+try{
+let ctx=new (window.AudioContext||window.webkitAudioContext)();
+[0,0.35,0.7].forEach(function(delay){
+let o=ctx.createOscillator(),g=ctx.createGain();
+o.connect(g);g.connect(ctx.destination);
+o.frequency.value=880;g.gain.value=0.25;
+o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+delay+0.3);
+});
+}catch(e){}
+}
+function signalAlert(s){
+let key=s.type+"|"+s.entry+"|"+s.sl;
+if(lastSignalKey===null){lastSignalKey=key;return;}
+if(key!==lastSignalKey){
+lastSignalKey=key;
+if(s.type==="BUY"||s.type==="SELL"){
+beep();
+if("Notification" in window&&Notification.permission==="granted"){
+new Notification("🪙 اشارة جديدة NAS",{body:(s.type==="BUY"?"🟢 شراء":"🔴 بيع")+" من "+(s.entry||"")});
+}
+}
+}
+}
 let emojis=["😀","😃","😄","😁","😆","😅","🤣","😂","🙂","🙃","😉","😊","😇","🥰","😍","🤩","😘","😗","😚","😙","🥲","😋","😛","😜","🤪","😝","🤑","🤗","🤭","🤫","🤔","🤐","🤨","😐","😑","😶","😏","😒","🙄","😬","🤥","😌","😔","😪","🤤","😴","😷","🤒","🤕","🤢","🤮","🥵","🥶","🥴","😵","🤯","🤠","🥳","🥸","😎","🤓","🧐","😕","🫤","😟","🙁","☹️","😮","😯","😲","😳","🥺","🥹","😦","😧","😨","😰","😥","😢","😭","😱","😖","😣","😞","😓","😩","😫","🥱","😤","😡","😠","🤬","😈","👿","💀","💩","🤡","👹","👺","👻","👽","👾","🤖","😺","😸","😹","😻","😼","😽","🙀","😿","😾","🙈","🙉","🙊","💋","💌","💘","💝","💖","💗","💓","💞","💕","💟","❣️","💔","❤️","🧡","💛","💚","💙","💜","🤎","🖤","🤍","💯","💢","💥","💫","💦","💨","🕳️","💣","💬","👁️‍🗨️","🗨️","🗯️","💭","💤","👋","🤚","🖐️","✋","🖖","🫱","🫲","🫳","🫴","👌","🤌","🤏","✌️","🤞","🫰","🤟","🤘","🤙","👈","👉","👆","🖕","👇","☝️","🫵","👍","👎","✊","👊","🤛","🤜","👏","🙌","🫶","👐","🤲","🤝","🙏","✍️","💅","🤳","💪","🦾","🦿","🦵","🦶","👂","🦻","👃","🧠","🫀","🫁","🦷","🦴","👀","👁️","👅","👄","🫦","🆔","🆗","🆙","🆒","🆕","🆓","🔥","⭐","🌟","✨","⚡","☀️","🌙","💰","💵","💸","🪙","📈","📉","📊","🎯","🏆","🥇","👑","💎","🚀","🎉","🎊","✅","❌","⚠️","🛑","👍","👎","🙏","💪","🤝","👏","🫡","🥳","😎","🤩","🤑","💸","📈","🔥"];
 let emojiBar=document.getElementById("emoji-bar");
 emojis.forEach(e=>{
@@ -316,6 +344,8 @@ if(!started){started=true;startApp();}
 }
 document.getElementById("welcome-ok").onclick=()=>{
 document.getElementById("welcome-modal").style.display="none";
+if("Notification" in window)Notification.requestPermission();
+beep();
 };
 document.getElementById("logout").onclick=()=>{
 localStorage.removeItem("nas_code");
@@ -437,6 +467,7 @@ let r=await fetch(SB_URL+"/rest/v1/site_data?key=eq."+key+"&select=data",{header
 let rows=await r.json();
 let s=rows.length?rows[0].data:Object();
 sigData[prefix]=s;
+if(prefix==="v17")signalAlert(s);
 updateCalc();
 let t=document.getElementById(prefix+"-type");
 if(s.type==="BUY"){t.textContent="🟢 اشارة شراء 📈";t.style.color="#4ade80";}
@@ -474,6 +505,7 @@ let rows=await r.json();
 let s=rows.length?rows[0].data:Object();
 document.getElementById("gann-hourly").textContent=s.hourly||"لسه مفيش تحليل ساعة دلوقتي";
 document.getElementById("gann-daily").textContent=s.daily||"لسه مفيش تحليل يومي دلوقتي";
+document.getElementById("daily-news").textContent=s.news||"لسه مفيش خبر النهاردة";
 }catch(e){}
 }
 function loadAll(){load("signal","v17");load("levels","levels");loadGann();}
