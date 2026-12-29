@@ -728,6 +728,11 @@ if(count>lastChatCount&&lastChatCount>0&&!chat.classList.contains("open")&&badge
 lastChatCount=count;
 },3000);
 </script>
+<script>
+let chartWin2=document.querySelector(".chartwin");
+let navBtn2=document.querySelector("button[onclick*='sec-levels']");
+if(chartWin2&&navBtn2)chartWin2.after(navBtn2.parentElement);
+</script>
 <script data-goatcounter="https://nasser66.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
