@@ -743,5 +743,14 @@ nav3.style.order=parseInt(getComputedStyle(chartWin3).order||0)+1;
 }
 </script>
 <script data-goatcounter="https://nasser66.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+let chartWin4=document.querySelector(".chartwin");
+if(chartWin4){
+let chartOrder=parseInt(getComputedStyle(chartWin4).order||0);
+document.querySelectorAll(".window:not(.chartwin)").forEach(w=>{
+w.style.order=chartOrder+2;
+});
+}
+</script>
 </body>
 </html>
