@@ -74,16 +74,6 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 .sec b{color:#f5c542;font-size:18px}
 .label{font-weight:bold;font-size:20px;margin:18px 0 9px;color:#fde68a}
 .text{white-space:pre-wrap;line-height:1.95;font-size:17px;background:rgba(0,0,0,.24);border-radius:17px;padding:17px;min-height:62px}
-#tracker{display:none;background:rgba(0,0,0,.24);border-radius:17px;padding:20px 17px;margin-top:16px}
-#tracker h3{margin:0 0 6px;text-align:center;color:#fde68a;font-size:21px}
-#live-price{text-align:center;font-size:19px;font-weight:bold;line-height:2}
-.track-wrap{display:flex;gap:22px;align-items:stretch;justify-content:center;margin-top:14px}
-.track{width:34px;height:280px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:20px;position:relative;overflow:hidden;flex:none}
-#track-fill{position:absolute;bottom:0;left:0;right:0;height:0%;background:linear-gradient(0deg,#16a34a,#4ade80,#f5c542);border-radius:20px;transition:height 1s ease}
-.track-labels{display:flex;flex-direction:column;justify-content:space-between;padding:2px 0;font-size:18px;font-weight:bold;line-height:1.5}
-.track-labels div{opacity:.45;transition:opacity .4s,color .4s}
-.track-labels div.hit{opacity:1;color:#4ade80}
-#track-status{text-align:center;font-size:20px;font-weight:bold;margin-top:16px;color:#fde68a;line-height:1.9}
 .thread{max-height:380px;overflow-y:auto;background:rgba(0,0,0,.3);border-radius:17px;padding:14px;margin-bottom:14px}
 .bubble{max-width:82%;padding:11px 14px;border-radius:16px;margin:8px 0;line-height:1.7;clear:both;white-space:pre-wrap;word-break:break-word;animation:bubbleIn .35s ease both}
 .bubble.me{background:#f5c542;color:#000;float:left;border-bottom-left-radius:4px}
@@ -157,22 +147,6 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 <div class="item sec"><small>🔒 تأمين 2</small><b id="v17-sec2">--</b></div>
 </div>
 <div class="text" id="v17-text"></div>
-<div id="tracker">
-<h3>📊 متابعة الصفقة</h3>
-<div id="live-price">السعر الحالي: --</div>
-<div class="track-wrap">
-<div class="track"><div id="track-fill"></div></div>
-<div class="track-labels">
-<div id="mark-tp3">🏆 الهدف 3</div>
-<div id="mark-tp2">🎯 الهدف 2</div>
-<div id="mark-tp1">🎯 الهدف 1</div>
-<div id="mark-sec2">🔒 تأمين 2</div>
-<div id="mark-sec1">🔒 تأمين 1</div>
-<div id="mark-entry" class="hit">📌 الدخول</div>
-</div>
-</div>
-<div id="track-status"></div>
-</div>
 </div>
 <div class="window green" id="sec-levels">
 <h2>🎯 ارقام قوية هندخل منها</h2>
@@ -214,28 +188,11 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 const SB_URL="https://qbkkaycpwxxpwabwvopr.supabase.co";
 const SB_KEY="sb_publishable_-OBVJlHzrP5UEWGQJUZfhA_EF4HjdgZ";
 let started=false,currentUser=null,currentCode="",isOwner=false,selectedCode="",selectedName="";
-let sigData={},livePrice=null,lastMark="";
+let sigData={};
 function fmt(v){let n=parseFloat(v);return isNaN(n)||!n?"--":String(parseFloat(n.toFixed(2)));}
 let lastSignalKey=null;
-function beep(){
-try{
-let ctx=new (window.AudioContext||window.webkitAudioContext)();
-let notes=[659.25,783.99,987.77,1318.51];
-[0,1.1].forEach(function(rep){
-notes.forEach(function(f,i){
-let o=ctx.createOscillator(),g=ctx.createGain();
-o.type="sine";o.frequency.value=f;
-o.connect(g);g.connect(ctx.destination);
-let t=ctx.currentTime+rep+i*0.18;
-g.gain.setValueAtTime(0,t);
-g.gain.linearRampToValueAtTime(0.3,t+0.03);
-g.gain.exponentialRampToValueAtTime(0.001,t+0.55);
-o.start(t);o.stop(t+0.6);
-});
-});
-}catch(e){}
-}
-function signalAlert(s){let key=s.type+"|"+s.entry+"|"+s.sl;if(lastSignalKey===null){lastSignalKey=key;return;}if(key!==lastSignalKey){lastSignalKey=key;lastMark="";if(s.type==="BUY"||s.type==="SELL"){beep();if("Notification" in window&&Notification.permission==="granted")new Notification("🪙 اشارة جديدة NAS",{body:(s.type==="BUY"?"🟢 شراء":"🔴 بيع")+" من "+fmt(s.entry)});}}}
+function beep(){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();[0,0.35,0.7].forEach(function(d){let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=0.25;o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+0.3);});}catch(e){}}
+function signalAlert(s){let key=s.type+"|"+s.entry+"|"+s.sl;if(lastSignalKey===null){lastSignalKey=key;return;}if(key!==lastSignalKey){lastSignalKey=key;if(s.type==="BUY"||s.type==="SELL"){beep();if("Notification" in window&&Notification.permission==="granted")new Notification("🪙 اشارة جديدة NAS",{body:(s.type==="BUY"?"🟢 شراء":"🔴 بيع")+" من "+fmt(s.entry)});}}}
 let emojis=["😀","😂","🥰","😍","🤩","😎","🤑","🤔","😴","🥳","😡","😭","❤️","💔","💯","🔥","⭐","✨","⚡","💰","💵","🪙","📈","📉","🎯","🏆","👑","💎","🚀","🎉","✅","❌","⚠️","🛑","👍","👎","🙏","💪","🤝","👏"];
 let emojiBar=document.getElementById("emoji-bar");
 emojis.forEach(e=>{let b=document.createElement("button");b.type="button";b.textContent=e;b.onclick=()=>{let box=document.getElementById("chat-text");box.value+=e;box.focus();};emojiBar.appendChild(b);});
@@ -281,44 +238,6 @@ loadThread();
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["s","p","u"].includes(e.key.toLowerCase()))e.preventDefault();});
 document.addEventListener("contextmenu",e=>e.preventDefault());
 document.addEventListener("copy",e=>e.preventDefault());
-function updateTracker(){
-let s=sigData.v17,box=document.getElementById("tracker");
-if(!s||(s.type!=="BUY"&&s.type!=="SELL")||!parseFloat(s.entry)){box.style.display="none";return;}
-box.style.display="block";
-let dir=s.type==="BUY"?1:-1,en=parseFloat(s.entry);
-let marks=[
-["sec1","🔒 وصل التأمين 1، حرك الستوب",parseFloat(s.sec1||en+dir*7)],
-["sec2","🔒 وصل التأمين 2",parseFloat(s.sec2||en+dir*11)],
-["tp1","🎯 وصل الهدف 1 ✅",parseFloat(s.tp1)],
-["tp2","🎯 وصل الهدف 2 ✅",parseFloat(s.tp2)],
-["tp3","🏆 وصل الهدف 3، مبروك 🎉",parseFloat(s.tp3)]
-];
-if(!livePrice){document.getElementById("live-price").textContent="جاري جلب السعر الحالي...";return;}
-let profit=Math.round((livePrice-en)*dir*100);
-document.getElementById("live-price").innerHTML="السعر الحالي: "+fmt(livePrice)+"<br>"+(profit>=0?"<span style='color:#4ade80'>المكسب دلوقتي: +"+profit+" نقطة</span>":"<span style='color:#f87171'>الخسارة دلوقتي: "+profit+" نقطة</span>");
-let end=parseFloat(s.tp3)||parseFloat(s.tp1);
-let pct=end?((livePrice-en)*dir)/Math.abs(end-en)*100:0;
-pct=Math.max(0,Math.min(100,pct));
-document.getElementById("track-fill").style.height=pct+"%";
-let status="⏳ الصفقة شغالة، لسه موصلتش التأمين";
-marks.forEach(function(m){
-let hit=(livePrice-m[2])*dir>=0;
-document.getElementById("mark-"+m[0]).className=hit?"hit":"";
-if(hit)status=m[1];
-});
-if((livePrice-parseFloat(s.sl))*dir<=0)status="🛑 السعر وصل الستوب";
-document.getElementById("track-status").textContent=status;
-if(status!==lastMark&&lastMark!==""&&status.indexOf("⏳")!==0)beep();
-lastMark=status;
-}
-async function loadPrice(){
-try{
-let r=await fetch("https://api.gold-api.com/price/XAU");
-let d=await r.json();
-if(d&&d.price)livePrice=parseFloat(d.price);
-}catch(e){}
-updateTracker();
-}
 async function load(key,prefix){
 try{
 let r=await fetch(SB_URL+"/rest/v1/site_data?key=eq."+key+"&select=data",{headers:{"apikey":SB_KEY}});
@@ -343,28 +262,7 @@ document.getElementById("v17-sec1").textContent="عند "+fmt(s.sec1||e+dir*7)+"
 document.getElementById("v17-sec2").textContent="عند "+fmt(s.sec2||e+dir*11)+" ← ستوب "+fmt(s.sec2sl||e+dir*5);
 }else{document.getElementById("v17-sec1").textContent="--";document.getElementById("v17-sec2").textContent="--";}
 }else{document.getElementById(prefix+"-tp").textContent=fmt(s.tp);}
-let txtBox=document.getElementById(prefix+"-text");
-if(prefix==="v17"&&(s.type==="BUY"||s.type==="SELL")){
-let en=parseFloat(s.entry);
-let pts=function(v){return Math.round(Math.abs(parseFloat(v)-en)*100);};
-txtBox.style.fontWeight="bold";
-txtBox.style.fontSize="22px";
-txtBox.style.lineHeight="2.2";
-txtBox.textContent=
-(s.type==="BUY"?"🟢 شراء":"🔴 بيع")+"\n"+
-"📌 نقطة الدخول: "+fmt(s.entry)+"\n"+
-"🛑 الاستوب: "+fmt(s.sl)+" ("+pts(s.sl)+")\n\n"+
-"🎯 الهدف 1: "+fmt(s.tp1)+" ("+pts(s.tp1)+")\n"+
-"🎯 الهدف 2: "+fmt(s.tp2)+" ("+pts(s.tp2)+")\n"+
-"🎯 الهدف 3: "+fmt(s.tp3)+" ("+pts(s.tp3)+")\n\n"+
-"🤲 بالتوفيق للجميع";
-}else{
-txtBox.style.fontWeight="normal";
-txtBox.style.fontSize="17px";
-txtBox.style.lineHeight="1.95";
-txtBox.textContent=s.text||"";
-}
-if(prefix==="v17")updateTracker();
+document.getElementById(prefix+"-text").textContent=s.text||"";
 }catch(e){}
 }
 async function loadGann(){
@@ -377,7 +275,7 @@ document.getElementById("gann-daily").textContent=s.daily||"لسه مفيش تح
 document.getElementById("daily-news").textContent=s.news||"لسه مفيش خبر النهاردة";
 }catch(e){}
 }
-function loadAll(){load("signal","v17");load("levels","levels");loadGann();loadPrice();}
+function loadAll(){load("signal","v17");load("levels","levels");loadGann();}
 function startApp(){
 new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"15",theme:"dark",style:"1",locale:"ar",autosize:true,allow_symbol_change:true,details:true,hotlist:true,calendar:false,watchlist:["OANDA:XAUUSD","OANDA:XAGUSD","OANDA:EURUSD","OANDA:GBPUSD","OANDA:USDJPY","OANDA:AUDUSD","OANDA:USDCAD","OANDA:USDCHF","OANDA:NZDUSD","OANDA:EURGBP","OANDA:GBPJPY","OANDA:XTIUSD","OANDA:NAS100USD","OANDA:US30USD","BITSTAMP:BTCUSD"]});
 loadAll();setInterval(loadAll,5000);
