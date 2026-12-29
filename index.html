@@ -52,39 +52,28 @@ body{margin:0;background:#040812 url('nas-bg.jpg') center 15%/cover no-repeat fi
 h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:glowPulse 2.6s ease-in-out infinite}
 .sub{text-align:center;color:#aeb9c9;margin-bottom:24px}
 #greeting{display:none;text-align:center;background:linear-gradient(90deg,#8a6d1f,#f5c542,#8a6d1f);color:#000;font-weight:bold;font-size:20px;padding:13px;border-radius:16px;margin-bottom:16px}
-.window{border-radius:28px;padding:28px;margin:0 0 30px;box-shadow:0 16px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);position:relative;overflow:hidden;scroll-margin-top:80px;display:none}
-.window.open{display:block;animation:popIn .45s ease both}
-.window:before{content:"📈 📉 🕯️ 💹";position:absolute;top:12px;left:18px;opacity:.16;font-size:24px;letter-spacing:8px}
+.window{border-radius:28px;padding:28px;margin:0 0 30px;box-shadow:0 16px 40px rgba(0,0,0,.55);position:relative;overflow:hidden;scroll-margin-top:80px;display:none;background:linear-gradient(180deg,#071426,#0a1f3d);border:1px solid rgba(0,191,255,.35)}
+.window.open{display:flex;flex-direction:column;animation:popIn .45s ease both}
 .chartwin{background:#0b1220;padding:14px;display:block}
-.chartwin:before{content:""}
 #chart{height:64vh;border-radius:20px;overflow:hidden}
-.blue{background:linear-gradient(145deg,#063a5e,#087f8c)}
-.green{background:linear-gradient(145deg,#064e3b,#0d9488)}
-.purple{background:linear-gradient(145deg,#35136e,#7c3aed)}
-.chatwin{background:linear-gradient(145deg,#3a2a06,#8a6d1f)}
-.orange{background:linear-gradient(145deg,#7c2d12,#ea580c)}
-.pink{background:linear-gradient(145deg,#831843,#db2777)}
-.dark{background:linear-gradient(145deg,#111827,#374151)}
-.wheelwin{background:linear-gradient(145deg,#713f12,#ca8a04)}
-.window h2{margin:0 0 8px;font-size:30px;text-align:center}
+.window h2{margin:0 0 8px;font-size:32px;text-align:center;font-weight:bold}
 .desc{display:none}
-.cmdbar{display:flex;gap:10px;margin:14px 0 8px}
-.cmdbar button{flex:1;padding:12px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;font-family:Arial;font-size:17px;font-weight:bold;cursor:pointer}
+.cmdbar{order:99;position:sticky;bottom:10px;display:flex;gap:10px;background:rgba(4,12,24,.96);border:1px solid rgba(0,191,255,.4);border-radius:22px;padding:8px;margin-top:18px}
+.cmdbar button{flex:1;padding:12px 4px;border-radius:16px;border:1px solid rgba(255,255,255,.25);background:#0a1f3d;color:#fff;font-family:Arial;font-size:18px;font-weight:bold;cursor:pointer}
 .cmdbar button small{display:block;font-size:13px;opacity:.75;direction:ltr;margin-top:3px}
 .cmdbar button.on{border-color:#4ade80;color:#4ade80}
-.cmdstatus{text-align:center;min-height:26px;margin-bottom:10px;font-weight:bold;color:#fde68a}
-.type{font-size:38px;font-weight:bold;text-align:center;margin:16px 0;background:rgba(0,0,0,.25);border-radius:18px;padding:16px}
+.cmdstatus{order:98;text-align:center;min-height:26px;margin-top:12px;font-weight:bold;font-size:19px;color:#fde68a}
+.type{font-size:42px;font-weight:bold;text-align:center;margin:16px 0;padding:8px}
 .type.new{animation:signalIn .6s ease both}
-.row{display:grid;grid-template-columns:1fr;gap:13px;margin:16px 0}
-.row4{display:grid;grid-template-columns:1fr;gap:13px;margin:16px 0}
-.item{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);border-radius:17px;padding:16px 6px;text-align:center}
-.item small{display:block;color:rgba(255,255,255,.78);margin-bottom:8px;font-size:15px}
-.item b{font-size:21px;line-height:1.6}
+.row,.row4{display:grid;grid-template-columns:1fr;gap:4px;margin:16px 0}
+.item{border-bottom:1px solid rgba(255,255,255,.14);padding:14px 6px;display:flex;justify-content:space-between;align-items:center}
+.item small{font-size:20px;font-weight:bold;color:#fff}
+.item b{font-size:26px;font-weight:bold;color:#00cfff}
 .tp b{color:#4ade80}
 .sl b{color:#f87171}
-.sec b{color:#f5c542;font-size:18px}
-.label{font-weight:bold;font-size:20px;margin:18px 0 9px;color:#fde68a}
-.text{white-space:pre-wrap;line-height:1.95;font-size:17px;background:rgba(0,0,0,.24);border-radius:17px;padding:17px;min-height:62px}
+.sec b{color:#f5c542}
+.label{font-weight:bold;font-size:22px;margin:18px 0 9px;color:#fde68a}
+.text{white-space:pre-wrap;line-height:2;font-size:20px;font-weight:bold;padding:10px 4px;min-height:50px}
 .bigbtn{width:100%;padding:17px;border:0;border-radius:16px;background:linear-gradient(180deg,#ffe27a,#d4af37);color:#000;font-size:21px;font-weight:bold;cursor:pointer;font-family:Arial}
 .bigbtn:disabled{opacity:.5}
 #wheel-wrap{text-align:center;position:relative;width:300px;max-width:85vw;margin:10px auto}
@@ -92,7 +81,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 #wheel-pointer{font-size:38px;line-height:1;text-align:center}
 #wheel-result{text-align:center;font-size:22px;font-weight:bold;min-height:34px;margin:14px 0;color:#fff}
 .thread{max-height:380px;overflow-y:auto;background:rgba(0,0,0,.3);border-radius:17px;padding:14px;margin-bottom:14px}
-.bubble{max-width:82%;padding:11px 14px;border-radius:16px;margin:8px 0;line-height:1.7;clear:both;white-space:pre-wrap;word-break:break-word;animation:bubbleIn .35s ease both}
+.bubble{max-width:82%;padding:11px 14px;border-radius:16px;margin:8px 0;line-height:1.7;clear:both;white-space:pre-wrap;word-break:break-word;animation:bubbleIn .35s ease both;font-size:18px;font-weight:bold}
 .bubble.me{background:#f5c542;color:#000;float:left;border-bottom-left-radius:4px}
 .bubble.them{background:rgba(255,255,255,.16);color:#fff;float:right;border-bottom-right-radius:4px}
 .bubble img{max-width:100%;border-radius:12px;display:block;margin-top:6px}
@@ -108,7 +97,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 #owner-panel{display:none;margin-bottom:16px}
 #owner-list button{display:block;width:100%;text-align:right;padding:13px 14px;margin:8px 0;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(4,8,18,.7);color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
 #owner-list button.active{border-color:#f5c542;color:#f5c542}
-@media(max-width:600px){.type{font-size:31px}h1{font-size:30px}.window{padding:22px 17px}}
+@media(max-width:600px){.type{font-size:36px}h1{font-size:30px}.window{padding:22px 17px}.item b{font-size:23px}}
 </style>
 </head><body>
 <div id="wm"></div>
@@ -153,7 +142,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 <h1>🪙 اشارات الدهب NAS 📊</h1>
 <div class="sub" id="welcome">اشارات وتحليلات الدهب، بتتحدث لوحدها كل 5 ثواني</div>
 <div class="window chartwin"><div id="chart"></div></div>
-<div class="window dark" id="sec-demo">
+<div class="window" id="sec-demo">
 <h2>🧪 الحساب التجريبي</h2>
 <div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
 <div class="cmdstatus"></div>
@@ -165,7 +154,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 <div class="label">الصفقات</div>
 <div class="text" id="demo-list">لسه مفيش صفقات</div>
 </div>
-<div class="window blue" id="sec-signal">
+<div class="window" id="sec-signal">
 <h2>📈 الاشارات 📉</h2>
 <div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
 <div class="cmdstatus"></div>
@@ -182,7 +171,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 </div>
 <div class="text" id="v17-text"></div>
 </div>
-<div class="window green" id="sec-levels">
+<div class="window" id="sec-levels">
 <h2>🌊 صفقات الترند</h2>
 <div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
 <div class="cmdstatus"></div>
@@ -198,7 +187,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 <div class="label">المستويات القوية</div>
 <div class="text" id="levels-text"></div>
 </div>
-<div class="window pink" id="sec-mine">
+<div class="window" id="sec-mine">
 <h2>🛠️ اعمل صفقتك بنفسك</h2>
 <div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
 <div class="cmdstatus"></div>
@@ -213,7 +202,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 </div>
 <div class="text" id="mine-text" style="display:none"></div>
 </div>
-<div class="window orange" id="sec-scalp">
+<div class="window" id="sec-scalp">
 <h2>⚡ اسكالبنج</h2>
 <div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
 <div class="cmdstatus"></div>
@@ -229,7 +218,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 <div class="item"><small>💹 النقط دلوقتي</small><b id="scalp-points">--</b></div>
 </div>
 </div>
-<div class="window wheelwin" id="sec-wheel">
+<div class="window" id="sec-wheel">
 <h2>🎡 جرب حظك</h2>
 <div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
 <div class="cmdstatus"></div>
@@ -242,7 +231,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 </div>
 <button class="bigbtn" id="wheel-btn">لف العجلة 🎡</button>
 </div>
-<div class="window purple" id="sec-gann">
+<div class="window" id="sec-gann">
 <h2>🏆 تحليل وصفقات قوية</h2>
 <div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
 <div class="cmdstatus"></div>
@@ -253,7 +242,7 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 <div class="label" id="sec-news">📰 الخبر اليوم</div>
 <div class="text" id="daily-news">لسه مفيش خبر النهاردة</div>
 </div>
-<div class="window chatwin" id="sec-chat">
+<div class="window" id="sec-chat">
 <h2>💬 الدردشة</h2>
 <div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
 <div class="cmdstatus"></div>
@@ -336,7 +325,8 @@ async function rpc(name,body){let r=await fetch(SB_URL+"/rest/v1/rpc/"+name,{met
 async function checkCode(code){let d=await rpc("check_code",{p_code:code.trim().toUpperCase()});return Array.isArray(d)&&d.length?d[0]:null;}
 function makeWatermark(name){let wm=document.getElementById("wm");wm.innerHTML="";for(let y=0;y<6;y++)for(let x=0;x<3;x++){let s=document.createElement("span");s.textContent=name+" • NAS";s.style.top=(y*18+4)+"%";s.style.left=(x*38+2)+"%";wm.appendChild(s);}wm.style.display="block";}
 function openApp(user){
-currentUser=user;isOwner=user.name.trim()==="المالك";
+currentUser=user;
+isOwner=user.name.includes("مالك")||user.name.toLowerCase().includes("owner");
 document.getElementById("gate").style.display="none";
 document.getElementById("app").style.display="block";
 document.getElementById("dots").style.display="block";
@@ -372,7 +362,7 @@ let menu=document.getElementById("menu");
 document.getElementById("dots").onclick=e=>{e.stopPropagation();menu.classList.toggle("open");};
 document.addEventListener("click",e=>{if(!menu.contains(e.target))menu.classList.remove("open");});
 menu.querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();menu.classList.remove("open");openWindow(a.getAttribute("href").slice(1));});
-async function loadOwnerList(){let list=await rpc("owner_list",{p_owner:currentCode});let box=document.getElementById("owner-list");if(!Array.isArray(list)||!list.length){box.innerHTML="<div class='desc' style='display:block'>لسه مفيش عميل بعت رسايل</div>";return;}box.innerHTML="";list.forEach(c=>{let b=document.createElement("button");b.textContent="👤 "+c.client_name;if(c.code===selectedCode)b.className="active";b.onclick=()=>{selectedCode=c.code;selectedName=c.client_name;loadOwnerList();loadThread();};box.appendChild(b);});}
+async function loadOwnerList(){let list=await rpc("owner_list",{p_owner:currentCode});let box=document.getElementById("owner-list");if(!Array.isArray(list)||!list.length){box.innerHTML="";return;}box.innerHTML="";list.forEach(c=>{let b=document.createElement("button");b.textContent="👤 "+c.client_name;if(c.code===selectedCode)b.className="active";b.onclick=()=>{selectedCode=c.code;selectedName=c.client_name;loadOwnerList();loadThread();};box.appendChild(b);});}
 async function loadThread(){let code=isOwner?selectedCode:currentCode;let box=document.getElementById("thread");if(!code){box.innerHTML="";return;}let msgs=await rpc("get_thread",{p_code:code});if(!Array.isArray(msgs))return;box.innerHTML="";msgs.forEach(m=>{let mine=isOwner?(m.sender==="owner"):(m.sender!=="owner");let d=document.createElement("div");d.className="bubble "+(mine?"me":"them");if(m.message)d.appendChild(document.createTextNode(m.message));if(m.image_url){let img=document.createElement("img");img.src=m.image_url;d.appendChild(img);}let t=document.createElement("small");t.textContent=new Date(m.created_at).toLocaleString("ar-EG");d.appendChild(t);box.appendChild(d);});box.scrollTop=box.scrollHeight;}
 async function uploadImage(file){let ext=(file.name.split(".").pop()||"jpg").toLowerCase();let path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;let r=await fetch(SB_URL+"/storage/v1/object/chat-images/"+path,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":file.type||"image/jpeg"},body:file});if(!r.ok)throw new Error();return SB_URL+"/storage/v1/object/public/chat-images/"+path;}
 let imgInput=document.getElementById("chat-img");
@@ -401,7 +391,7 @@ async function load(key,prefix){
 try{
 let r=await fetch(SB_URL+"/rest/v1/site_data?key=eq."+key+"&select=data",{headers:{"apikey":SB_KEY}});
 let rows=await r.json();
-let s=Array.isArray(rows)&&rows.length?rows[0].data:{};
+let s=Array.isArray(rows)&&rows.length?rows[0].data:[STRIPPED]
 sigData[prefix]=s;
 if(prefix==="v17")signalAlert(s);
 updateCalc();
@@ -434,7 +424,7 @@ async function loadGann(){
 try{
 let r=await fetch(SB_URL+"/rest/v1/site_data?key=eq.gann&select=data",{headers:{"apikey":SB_KEY}});
 let rows=await r.json();
-let s=Array.isArray(rows)&&rows.length?rows[0].data:{};
+let s=Array.isArray(rows)&&rows.length?rows[0].data:[STRIPPED]
 document.getElementById("gann-hourly").textContent=s.hourly||"لسه مفيش تحليل ساعة دلوقتي";
 document.getElementById("gann-daily").textContent=s.daily||"لسه مفيش تحليل يومي دلوقتي";
 document.getElementById("daily-news").textContent=s.news||"لسه مفيش خبر النهاردة";
