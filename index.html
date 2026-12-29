@@ -698,6 +698,36 @@ let nav=navBtn?navBtn.parentElement:null;
 if(chartWin&&mtBar)chartWin.before(mtBar);
 if(chartWin&&nav)chartWin.before(nav);
 </script>
+<script>
+document.getElementById("wm").style.pointerEvents="none";
+function myOpen(id){
+document.querySelectorAll(".window:not(.chartwin)").forEach(w=>w.classList.remove("open"));
+let w=document.getElementById(id);
+if(w){w.classList.add("open");w.scrollIntoView({behavior:"smooth"});}
+}
+let badges={};
+document.querySelectorAll("button[onclick*='openWindow']").forEach(b=>{
+let id=b.getAttribute("onclick").match(/'([^']+)'/)[1];
+b.style.position="relative";
+let dot=document.createElement("span");
+dot.textContent="●";
+dot.style.cssText="display:none;position:absolute;top:-8px;left:-4px;color:#ff2222;font-size:18px";
+b.appendChild(dot);
+badges[id]=dot;
+b.onclick=()=>{dot.style.display="none";myOpen(id);};
+});
+let lastChatCount=0;
+setInterval(()=>{
+[["sec-levels","levels-type"],["sec-scalp","scalp-type"]].forEach(x=>{
+let t=document.getElementById(x[1]);
+if(t&&badges[x[0]])badges[x[0]].style.display=(t.textContent.includes("شراء")||t.textContent.includes("بيع"))?"block":"none";
+});
+let chat=document.getElementById("sec-chat");
+let count=document.getElementById("thread").children.length;
+if(count>lastChatCount&&lastChatCount>0&&!chat.classList.contains("open")&&badges["sec-chat"])badges["sec-chat"].style.display="block";
+lastChatCount=count;
+},3000);
+</script>
 <script data-goatcounter="https://nasser66.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
