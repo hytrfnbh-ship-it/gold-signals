@@ -752,5 +752,12 @@ w.style.order=chartOrder+2;
 });
 }
 </script>
+<script>
+document.querySelectorAll("*").forEach(e=>{
+if(e.children.length===0&&(e.textContent.includes("ليست توصية")||e.textContent.includes("اشارات لحظية"))){
+e.textContent="احنا مش بتوع شو وهيصة، بنشتغل بصمت، بنكسب بصمت وبنخسر بصمت. تابع الاهداف والاستوب وادخل بحجم يناسب حسابك، وربنا يوفق الجميع";
+}
+});
+</script>
 </body>
 </html>
