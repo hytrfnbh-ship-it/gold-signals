@@ -1,424 +1,109 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اشارات الدهب NAS</title>
-<style>
-*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
-input,textarea{-webkit-user-select:text;user-select:text}
-body{margin:0;background:#040812 url('nas-bg.jpg') center 15%/cover no-repeat fixed;color:#fff;font-family:Arial,sans-serif}
-@keyframes popIn{0%{opacity:0;transform:scale(.8) translateY(30px)}70%{transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
-@keyframes slideMenu{from{opacity:0;transform:translateX(-25px)}to{opacity:1;transform:translateX(0)}}
-@keyframes bubbleIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes glowPulse{0%,100%{text-shadow:0 0 14px rgba(245,197,66,.35)}50%{text-shadow:0 0 30px rgba(245,197,66,.75)}}
-@keyframes floatBot{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.wrap{max-width:980px;margin:auto;padding:20px 14px 45px;display:none}
-#gate{position:fixed;inset:0;background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.25)),url('nas-bg.jpg') center 15%/cover no-repeat;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99}
-.gatebox{background:rgba(11,18,32,.55);backdrop-filter:blur(6px);border:1px solid rgba(245,197,66,.4);border-radius:24px;padding:32px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.6);animation:popIn .55s ease both}
-.gatebox h2{color:#f5c542;margin:0 0 10px;font-size:28px}
-.gatebox p{color:#aeb9c9;line-height:1.8}
-#code{width:100%;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(4,8,18,.85);color:#fff;font-size:18px;text-align:center;direction:ltr;margin:14px 0}
-#enter{width:100%;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#000;font-size:19px;font-weight:bold;cursor:pointer}
-#msg{margin-top:14px;min-height:24px;color:#f87171;line-height:1.7}
-.gatebtns{display:flex;gap:12px;margin-top:16px}
-.gatebtns a{flex:1;text-decoration:none;font-weight:bold;font-size:17px;padding:14px 0;border-radius:14px;text-align:center}
-.gatebtns .reg{background:linear-gradient(180deg,#ffe27a,#d4af37);color:#000}
-.gatebtns .tg{background:#229ED9;color:#fff}
-#welcome-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px;z-index:200}
-.welcomebox{background:linear-gradient(160deg,#141d33,#0b1220);border:1px solid rgba(245,197,66,.55);border-radius:26px;padding:30px 24px;max-width:460px;width:100%;text-align:center;max-height:90vh;overflow-y:auto;animation:popIn .5s ease both}
-.welcomebox .bot{font-size:52px;animation:floatBot 2.2s ease-in-out infinite}
-.welcomebox h2{color:#f5c542;margin:12px 0 6px;font-size:26px}
-.welcomebox p{color:#dbe4f0;line-height:2;font-size:17px}
-.welcomebox .warn{background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.35);border-radius:16px;padding:14px;margin:16px 0;text-align:right;line-height:2}
-.welcomebox .support{background:rgba(34,158,217,.12);border:1px solid rgba(34,158,217,.45);border-radius:16px;padding:14px;margin:16px 0;line-height:2;color:#dbe4f0}
-#welcome-ok{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffe27a,#d4af37);color:#000;font-size:19px;font-weight:bold;cursor:pointer}
-#dots{position:fixed;top:14px;left:14px;z-index:100;width:46px;height:46px;border-radius:50%;border:1px solid rgba(245,197,66,.5);background:rgba(11,18,32,.85);color:#f5c542;font-size:26px;cursor:pointer;display:none}
-#menu{position:fixed;top:68px;left:14px;z-index:100;width:270px;max-height:85vh;overflow-y:auto;background:rgba(11,18,32,.95);border:1px solid rgba(245,197,66,.4);border-radius:18px;padding:14px;display:none}
-#menu.open{display:block;animation:slideMenu .3s ease both}
-#menu .client{color:#f5c542;font-weight:bold;font-size:18px;text-align:center;line-height:1.7;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:10px;margin-bottom:10px}
-#menu .client small{display:block;color:#aeb9c9;font-weight:normal;font-size:14px}
-#menu a{display:block;color:#fff;text-decoration:none;font-size:18px;font-weight:bold;padding:13px 12px;border-radius:12px}
-#logout{width:100%;text-align:right;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:#f87171;font-size:18px;font-weight:bold;padding:13px 12px;border-radius:12px;cursor:pointer;margin-top:12px;font-family:Arial}
-.calc{border-top:1px solid rgba(255,255,255,.15);margin-top:10px;padding-top:12px}
-.calc h3{margin:0 0 10px;color:#f5c542;font-size:17px;text-align:center}
-.calcbox{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px;margin-bottom:10px;line-height:2}
-.calcbox b{display:block;text-align:center;color:#fde68a}
-.calcbox .win{color:#4ade80;font-weight:bold}
-.calcbox .lose{color:#f87171;font-weight:bold}
-#wm{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;display:none}
-#wm span{position:absolute;color:rgba(255,255,255,.13);font-size:20px;font-weight:bold;transform:rotate(-25deg);white-space:nowrap}
-h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:glowPulse 2.6s ease-in-out infinite}
-.sub{text-align:center;color:#aeb9c9;margin-bottom:24px}
-.window{border-radius:28px;padding:28px;margin:0 0 30px;box-shadow:0 16px 40px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);position:relative;overflow:hidden;scroll-margin-top:80px;opacity:0;transform:translateY(35px);transition:opacity .65s,transform .65s}
-.window.show{opacity:1;transform:translateY(0)}
-.window:before{content:"📈 📉 🕯️ 💹";position:absolute;top:12px;left:18px;opacity:.16;font-size:24px;letter-spacing:8px}
-.chartwin{background:#0b1220;padding:14px}
-.chartwin:before{content:""}
-#chart{height:64vh;border-radius:20px;overflow:hidden}
-.blue{background:linear-gradient(145deg,#063a5e,#087f8c)}
-.green{background:linear-gradient(145deg,#064e3b,#0d9488)}
-.purple{background:linear-gradient(145deg,#35136e,#7c3aed)}
-.chatwin{background:linear-gradient(145deg,#3a2a06,#8a6d1f)}
-.orange{background:linear-gradient(145deg,#7c2d12,#ea580c)}
-.pink{background:linear-gradient(145deg,#831843,#db2777)}
-.dark{background:linear-gradient(145deg,#111827,#374151)}
-.wheelwin{background:linear-gradient(145deg,#713f12,#ca8a04)}
-.window h2{margin:0 0 8px;font-size:30px;text-align:center}
-.desc{text-align:center;color:rgba(255,255,255,.85);margin-bottom:18px;line-height:1.8}
-.type{font-size:38px;font-weight:bold;text-align:center;margin:16px 0;background:rgba(0,0,0,.25);border-radius:18px;padding:16px}
-.row{display:grid;grid-template-columns:1fr;gap:13px;margin:16px 0}
-.row4{display:grid;grid-template-columns:1fr;gap:13px;margin:16px 0}
-.item{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);border-radius:17px;padding:16px 6px;text-align:center}
-.item small{display:block;color:rgba(255,255,255,.78);margin-bottom:8px;font-size:15px}
-.item b{font-size:21px;line-height:1.6}
-.tp b{color:#4ade80}
-.sl b{color:#f87171}
-.sec b{color:#f5c542;font-size:18px}
-.label{font-weight:bold;font-size:20px;margin:18px 0 9px;color:#fde68a}
-.text{white-space:pre-wrap;line-height:1.95;font-size:17px;background:rgba(0,0,0,.24);border-radius:17px;padding:17px;min-height:62px}
-.bigbtn{width:100%;padding:17px;border:0;border-radius:16px;background:linear-gradient(180deg,#ffe27a,#d4af37);color:#000;font-size:21px;font-weight:bold;cursor:pointer;font-family:Arial}
-.bigbtn:disabled{opacity:.5}
-#wheel-wrap{text-align:center;position:relative;width:300px;max-width:85vw;margin:10px auto}
-#wheel{width:300px;height:300px;max-width:85vw;max-height:85vw;border-radius:50%;border:8px solid #f5c542;transition:transform 5s cubic-bezier(.12,.8,.08,1);background:conic-gradient(#dc2626 0 45deg,#f59e0b 45deg 90deg,#16a34a 90deg 135deg,#2563eb 135deg 180deg,#9333ea 180deg 225deg,#db2777 225deg 270deg,#0891b2 270deg 315deg,#65a30d 315deg 360deg);display:flex;align-items:center;justify-content:center;font-size:44px}
-#wheel-pointer{font-size:38px;line-height:1}
-#wheel-result{text-align:center;font-size:22px;font-weight:bold;min-height:34px;margin:14px 0;color:#fff}
-.thread{max-height:380px;overflow-y:auto;background:rgba(0,0,0,.3);border-radius:17px;padding:14px;margin-bottom:14px}
-.bubble{max-width:82%;padding:11px 14px;border-radius:16px;margin:8px 0;line-height:1.7;clear:both;white-space:pre-wrap;word-break:break-word;animation:bubbleIn .35s ease both}
-.bubble.me{background:#f5c542;color:#000;float:left;border-bottom-left-radius:4px}
-.bubble.them{background:rgba(255,255,255,.16);color:#fff;float:right;border-bottom-right-radius:4px}
-.bubble img{max-width:100%;border-radius:12px;display:block;margin-top:6px}
-.bubble small{display:block;opacity:.65;font-size:12px;margin-top:5px}
-.thread:after{content:"";display:block;clear:both}
-#emoji-bar{display:flex;flex-wrap:wrap;gap:4px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:10px;margin-bottom:12px;max-height:150px;overflow-y:auto}
-#emoji-bar button{background:none;border:0;font-size:26px;cursor:pointer;padding:5px}
-#chat-text{width:100%;min-height:80px;padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(4,8,18,.85);color:#fff;font-size:17px;font-family:Arial;resize:vertical}
-.chatrow{display:flex;gap:10px;margin-top:12px}
-#chat-send{flex:1;padding:15px;border:0;border-radius:14px;background:#f5c542;color:#000;font-size:19px;font-weight:bold;cursor:pointer}
-#chat-img-btn{padding:15px 20px;border:1px solid rgba(245,197,66,.6);border-radius:14px;background:rgba(4,8,18,.85);color:#f5c542;font-size:19px;cursor:pointer}
-#chat-msg{margin-top:12px;min-height:24px;text-align:center}
-#owner-panel{display:none;margin-bottom:16px}
-#owner-list button{display:block;width:100%;text-align:right;padding:13px 14px;margin:8px 0;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(4,8,18,.7);color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
-#owner-list button.active{border-color:#f5c542;color:#f5c542}
-@media(max-width:600px){.type{font-size:31px}h1{font-size:30px}.window{padding:22px 17px}}
-</style>
-</head><body>
-<div id="wm"></div>
-<div id="welcome-modal"><div class="welcomebox">
-<div class="bot">🤖🪙</div>
-<h2 id="welcome-title">اهلا بيك في اشارات الدهب NAS</h2>
-<p>نورتنا، وان شاء الله تكون سعيد معانا وتكسب معانا على طول 💛</p>
-<div class="warn">⚠️ <b>خلي بالك قبل ما تبدأ:</b><br>- ادارة المخاطر مسؤوليتك انت لوحدك.<br>- التزم بالخطوات زي ما هي.<br>- حط الستوب دايما.<br>- الالتزام هو سر المكسب.</div>
-<div class="support">🛟 <b>لو حصلت معاك اي مشكلة</b><br>ابعت رسالة للدعم من الدردشة اللي تحت.</div>
-<button id="welcome-ok">فهمت وهلتزم ✅</button>
-</div></div>
-<div id="gate"><div class="gatebox">
-<h2>🪙 اشارات الدهب NAS</h2>
-<p>اكتب كود التفعيل بتاعك عشان تدخل</p>
-<input id="code" placeholder="NAS-XXXX-XXXX">
-<button id="enter">دخول</button>
-<div class="gatebtns">
-<a class="reg" href="https://www.startrader.com/live-account/?affid=MzQ0OTEyMDk=&ibpRebateCode=MzQ0OTEyMDlTVDEwNDc3" target="_blank">تسجيل</a>
-<a class="tg" href="https://t.me/NasGoldRadar2026Bot" target="_blank">تلجرام</a>
-</div>
-<div id="msg"></div>
-</div></div>
-<button id="dots">⋮</button>
-<div id="menu">
-<div class="client"><span id="menu-name">العميل</span><small id="menu-exp"></small></div>
-<a href="#sec-signal">📈 الاشارات</a>
-<a href="#sec-levels">🌊 صفقات الترند</a>
-<a href="#sec-mine">🛠️ اعمل صفقتك بنفسك</a>
-<a href="#sec-scalp">⚡ اسكالبنج</a>
-<a href="#sec-wheel">🎡 جرب حظك</a>
-<a href="#sec-gann">🏆 التحليل</a>
-<a href="#sec-news">📰 الخبر اليوم</a>
-<a href="#sec-chat">💬 الدردشة</a>
-<div class="calc"><h3>💰 المكسب والخسارة بالنقط</h3>
-<div class="calcbox"><b>📈 الاشارات</b>✅ مكسب هدف 1: <span class="win" id="calc-v17-win">--</span><br>🛑 خسارة الستوب: <span class="lose" id="calc-v17-lose">--</span></div>
-<div class="calcbox"><b>🌊 صفقات الترند</b>✅ مكسب الهدف: <span class="win" id="calc-levels-win">--</span><br>🛑 خسارة الستوب: <span class="lose" id="calc-levels-lose">--</span></div>
-</div>
-<button id="logout">🚪 تسجيل الخروج</button>
-</div>
-<div class="wrap" id="app">
-<h1>🪙 اشارات الدهب NAS 📊</h1>
-<div class="sub" id="welcome">اشارات وتحليلات الدهب، بتتحدث لوحدها كل 5 ثواني</div>
-<div class="window chartwin"><div id="chart"></div></div>
-<div class="window dark" id="sec-demo" style="display:none">
-<h2>🧪 الحساب التجريبي</h2>
-<div class="desc">بيفتح الصفقات العامة تلقائي، وانت بس اللي شايفه</div>
-<div class="row">
-<div class="item"><small>💰 الرصيد</small><b id="demo-balance">10000$</b></div>
-<div class="item"><small>📊 الربح والخسارة</small><b id="demo-profit">--</b></div>
-<div class="item"><small>📌 صفقات مفتوحة</small><b id="demo-open">0</b></div>
-</div>
-<div class="label">الصفقات</div>
-<div class="text" id="demo-list">لسه مفيش صفقات</div>
-</div>
-<div class="window blue" id="sec-signal">
-<h2>📈 الاشارات 📉</h2>
-<div class="desc">اشارة بيع او شراء، وتحتها الدخول والستوب و3 اهداف والتأمين</div>
-<div class="type" id="v17-type">جاري التحميل...</div>
-<div class="row4">
-<div class="item"><small>🎯 الدخول</small><b id="v17-entry">--</b></div>
-<div class="item sl"><small>🛑 الستوب</small><b id="v17-sl">--</b></div>
-<div class="item tp"><small>✅ هدف 1</small><b id="v17-tp1">--</b></div>
-<div class="item tp"><small>✅ هدف 2</small><b id="v17-tp2">--</b></div>
-<div class="item tp"><small>✅ هدف 3</small><b id="v17-tp3">--</b></div>
-<div class="item sec"><small>🔒 تأمين 1</small><b id="v17-sec1">--</b></div>
-<div class="item sec"><small>🔒 تأمين 2</small><b id="v17-sec2">--</b></div>
-<div class="item sec"><small>⭐ نسبة النجاح</small><b id="v17-score">--</b></div>
-</div>
-<div class="text" id="v17-text"></div>
-</div>
-<div class="window green" id="sec-levels">
-<h2>🌊 صفقات الترند</h2>
-<div class="desc">صفقات مع اتجاه الترند، وممكن تبقى من غير هدف</div>
-<div class="type" id="levels-type">جاري التحميل...</div>
-<div class="row">
-<div class="item"><small>🎯 الدخول</small><b id="levels-entry">--</b></div>
-<div class="item tp"><small>✅ الهدف</small><b id="levels-tp">--</b></div>
-<div class="item sl"><small>🛑 الستوب</small><b id="levels-sl">--</b></div>
-<div class="item sec"><small>⭐ نسبة النجاح</small><b id="levels-score">--</b></div>
-<div class="item sec"><small>📊 الحالة</small><b id="levels-status">--</b></div>
-<div class="item"><small>💹 النقط دلوقتي</small><b id="levels-points">--</b></div>
-</div>
-<div class="label">المستويات القوية</div>
-<div class="text" id="levels-text"></div>
-</div>
-<div class="window pink" id="sec-mine">
-<h2>🛠️ اعمل صفقتك بنفسك</h2>
-<div class="desc">دوس على الزرار، هتجيلك صفقة باستوب 500 نقطة وهدف 1000 وهدف 1500</div>
-<button class="bigbtn" id="mine-btn">اعمل صفقتي 🎯</button>
-<div class="type" id="mine-type" style="display:none">جاري التحميل...</div>
-<div class="row" id="mine-box" style="display:none">
-<div class="item"><small>🎯 الدخول</small><b id="mine-entry">--</b></div>
-<div class="item sl"><small>🛑 الستوب</small><b id="mine-sl">--</b></div>
-<div class="item tp"><small>✅ هدف 1</small><b id="mine-tp1">--</b></div>
-<div class="item tp"><small>✅ هدف 2</small><b id="mine-tp2">--</b></div>
-<div class="item sec"><small>⭐ نسبة النجاح</small><b id="mine-score">--</b></div>
-</div>
-<div class="text" id="mine-text" style="display:none"></div>
-</div>
-<div class="window orange" id="sec-scalp">
-<h2>⚡ اسكالبنج</h2>
-<div class="desc">صفقات قصيرة سريعة، خد هدفين تلاتة وما تطمعش</div>
-<div class="type" id="scalp-type">جاري التحميل...</div>
-<div class="row4">
-<div class="item"><small>🎯 الدخول</small><b id="scalp-entry">--</b></div>
-<div class="item sl"><small>🛑 الستوب</small><b id="scalp-sl">--</b></div>
-<div class="item tp"><small>✅ هدف 1</small><b id="scalp-tp1">--</b></div>
-<div class="item tp"><small>✅ هدف 2</small><b id="scalp-tp2">--</b></div>
-<div class="item tp"><small>✅ هدف 3</small><b id="scalp-tp3">--</b></div>
-<div class="item sec"><small>⭐ نسبة النجاح</small><b id="scalp-score">--</b></div>
-<div class="item sec"><small>📊 الحالة</small><b id="scalp-status">--</b></div>
-<div class="item"><small>💹 النقط دلوقتي</small><b id="scalp-points">--</b></div>
-</div>
-</div>
-<div class="window wheelwin" id="sec-wheel">
-<h2>🎡 جرب حظك</h2>
-<div class="desc">ليك محاولة واحدة كل يوم، اجمع 500 نقطة واكسب 3 ايام مجانا</div>
-<div id="wheel-pointer">🔻</div>
-<div id="wheel-wrap"><div id="wheel">🪙</div></div>
-<div id="wheel-result"></div>
-<div class="row">
-<div class="item"><small>⭐ نقطك</small><b id="wheel-points">--</b></div>
-<div class="item"><small>🎯 فاضلك على 500</small><b id="wheel-left">--</b></div>
-</div>
-<button class="bigbtn" id="wheel-btn">لف العجلة 🎡</button>
-</div> 
-<div class="window purple" id="sec-gann">
-<h2>🏆 تحليل وصفقات قوية</h2>
-<div class="desc">تحليل حركة الدهب والصفقات القوية</div>
-<div class="label">⏰ تحليل كل ساعة</div>
-<div class="text" id="gann-hourly">لسه مفيش تحليل ساعة دلوقتي</div>
-<div class="label">📅 التحليل اليومي</div>
-<div class="text" id="gann-daily">لسه مفيش تحليل يومي دلوقتي</div>
-<div class="label" id="sec-news">📰 الخبر اليوم</div>
-<div class="text" id="daily-news">لسه مفيش خبر النهاردة</div>
-</div>
-<div class="window chatwin" id="sec-chat">
-<h2>💬 الدردشة</h2>
-<div class="desc" id="chat-desc">لو حصلت معاك اي مشكلة ابعت رسالة للدعم هنا</div>
-<div id="owner-panel"><div class="label">👥 العملاء اللي كلموك</div><div id="owner-list"></div></div>
-<div class="thread" id="thread"></div>
-<div class="label">🛟 رسالة للدعم</div>
-<div id="emoji-bar"></div>
-<textarea id="chat-text" placeholder="اكتب مشكلتك او رسالتك للدعم هنا..."></textarea>
-<input type="file" id="chat-img" accept="image/*" style="display:none">
-<div class="chatrow"><button id="chat-img-btn">📷 صورة</button><button id="chat-send">ارسال</button></div>
-<div id="chat-msg"></div>
-</div>
-</div>
-<script src="https://s3.tradingview.com/tv.js"></script>
-<script>
-const SB_URL="https://qbkkaycpwxxpwabwvopr.supabase.co";
-const SB_KEY="sb_publishable_-OBVJlHzrP5UEWGQJUZfhA_EF4HjdgZ";
-let started=false,currentUser=null,currentCode="",isOwner=false,selectedCode="",selectedName="";
-let sigData={},wheelDeg=0;
-function fmt(v){let n=parseFloat(v);return isNaN(n)||!n?"--":String(parseFloat(n.toFixed(2)));}
-function statusAr(s){return {open:"مفتوحة 📌",secured:"اتأمنت 🔒",tp1:"جابت هدف 1 ✅",tp2:"جابت هدف 2 ✅",tp3:"جابت هدف 3 🏆",sl:"ضربت ستوب 🛑",closed:"اتقفلت"}[s]||s||"--";}
-let lastSignalKey=null;
-function beep(){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();[0,0.35,0.7].forEach(function(d){let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=0.25;o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+0.3);});}catch(e){}}
-function signalAlert(s){let key=s.type+"|"+s.entry+"|"+s.sl;if(lastSignalKey===null){lastSignalKey=key;return;}if(key!==lastSignalKey){lastSignalKey=key;if(s.type==="BUY"||s.type==="SELL"){beep();if("Notification" in window&&Notification.permission==="granted")new Notification("🪙 اشارة جديدة NAS",{body:(s.type==="BUY"?"🟢 شراء":"🔴 بيع")+" من "+fmt(s.entry)});}}}
-let emojis=["😀","😂","🥰","😍","🤩","😎","🤑","🤔","😴","🥳","😡","😭","❤️","💔","💯","🔥","⭐","✨","⚡","💰","💵","🪙","📈","📉","🎯","🏆","👑","💎","🚀","🎉","✅","❌","⚠️","🛑","👍","👎","🙏","💪","🤝","👏"];
-let emojiBar=document.getElementById("emoji-bar");
-emojis.forEach(e=>{let b=document.createElement("button");b.type="button";b.textContent=e;b.onclick=()=>{let box=document.getElementById("chat-text");box.value+=e;box.focus();};emojiBar.appendChild(b);});
-function updateCalc(){["v17","levels"].forEach(p=>{let s=sigData[p];let win=document.getElementById("calc-"+p+"-win"),lose=document.getElementById("calc-"+p+"-lose");let entry=parseFloat(s&&s.entry),tp=parseFloat(s&&(s.tp1||s.tp)),sl=parseFloat(s&&s.sl);if(isNaN(entry)||isNaN(tp)||isNaN(sl)||!entry){win.textContent="--";lose.textContent="--";return;}win.textContent="+"+Math.round(Math.abs(tp-entry)*100)+" نقطة";lose.textContent="-"+Math.round(Math.abs(entry-sl)*100)+" نقطة";});}
-async function rpc(name,body){let r=await fetch(SB_URL+"/rest/v1/rpc/"+name,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});return r.ok?await r.json():null;}
-async function checkCode(code){let d=await rpc("check_code",{p_code:code.trim().toUpperCase()});return Array.isArray(d)&&d.length?d[0]:null;}
-function makeWatermark(name){let wm=document.getElementById("wm");wm.innerHTML="";for(let y=0;y<6;y++)for(let x=0;x<3;x++){let s=document.createElement("span");s.textContent=name+" • NAS";s.style.top=(y*18+4)+"%";s.style.left=(x*38+2)+"%";wm.appendChild(s);}wm.style.display="block";}
-function startMotion(){let io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show");});},{threshold:.12});document.querySelectorAll(".window").forEach(w=>io.observe(w));}
-function openApp(user){currentUser=user;isOwner=user.name.trim()==="المالك";document.getElementById("gate").style.display="none";document.getElementById("app").style.display="block";document.getElementById("dots").style.display="block";document.getElementById("welcome").textContent="اهلا "+user.name+"، اشتراكك شغال لحد "+user.expires_at;document.getElementById("menu-name").textContent="👤 "+user.name;document.getElementById("menu-exp").textContent="الاشتراك شغال لحد "+user.expires_at;makeWatermark(user.name);startMotion();if(!isOwner){document.getElementById("welcome-title").textContent="اهلا بيك يا "+user.name+" 👋";document.getElementById("welcome-modal").style.display="flex";}if(isOwner){document.getElementById("sec-demo").style.display="block";document.getElementById("owner-panel").style.display="block";document.getElementById("chat-desc").textContent="اختار عميل من القايمة ورد عليه";loadOwnerList();setInterval(loadOwnerList,10000);}loadThread();setInterval(loadThread,5000);loadWheel();if(!started){started=true;startApp();}}
-document.getElementById("welcome-ok").onclick=()=>{document.getElementById("welcome-modal").style.display="none";if("Notification" in window)Notification.requestPermission();beep();};
-document.getElementById("logout").onclick=()=>{localStorage.removeItem("nas_code");location.reload();};
-async function tryEnter(code){let msg=document.getElementById("msg");msg.style.color="#f5c542";msg.textContent="جاري التأكد...";try{let user=await checkCode(code);if(!user){msg.style.color="#f87171";msg.textContent="الكود ده غلط";return;}if(!user.ok){msg.style.color="#f87171";msg.textContent="اشتراكك خلص يوم "+user.expires_at;return;}currentCode=code.trim().toUpperCase();localStorage.setItem("nas_code",currentCode);openApp(user);}catch(e){msg.style.color="#f87171";msg.textContent="حصلت مشكلة في الاتصال";}}
-document.getElementById("enter").onclick=()=>tryEnter(document.getElementById("code").value);
-document.getElementById("code").addEventListener("keydown",e=>{if(e.key==="Enter")tryEnter(e.target.value);});
-let saved=localStorage.getItem("nas_code");
-if(saved){document.getElementById("code").value=saved;tryEnter(saved);}
-let menu=document.getElementById("menu");
-document.getElementById("dots").onclick=e=>{e.stopPropagation();menu.classList.toggle("open");};
-document.addEventListener("click",e=>{if(!menu.contains(e.target))menu.classList.remove("open");});
-menu.querySelectorAll("a").forEach(a=>a.onclick=()=>menu.classList.remove("open"));
-async function loadOwnerList(){let list=await rpc("owner_list",{p_owner:currentCode});let box=document.getElementById("owner-list");if(!Array.isArray(list)||!list.length){box.innerHTML="<div class='desc'>لسه مفيش عميل بعت رسايل</div>";return;}box.innerHTML="";list.forEach(c=>{let b=document.createElement("button");b.textContent="👤 "+c.client_name;if(c.code===selectedCode)b.className="active";b.onclick=()=>{selectedCode=c.code;selectedName=c.client_name;loadOwnerList();loadThread();};box.appendChild(b);});}
-async function loadThread(){let code=isOwner?selectedCode:currentCode;let box=document.getElementById("thread");if(!code){box.innerHTML="<div class='desc'>اختار عميل الاول</div>";return;}let msgs=await rpc("get_thread",{p_code:code});if(!Array.isArray(msgs))return;box.innerHTML="";msgs.forEach(m=>{let mine=isOwner?(m.sender==="owner"):(m.sender!=="owner");let d=document.createElement("div");d.className="bubble "+(mine?"me":"them");if(m.message)d.appendChild(document.createTextNode(m.message));if(m.image_url){let img=document.createElement("img");img.src=m.image_url;d.appendChild(img);}let t=document.createElement("small");t.textContent=new Date(m.created_at).toLocaleString("ar-EG");d.appendChild(t);box.appendChild(d);});box.scrollTop=box.scrollHeight;}
-  async function uploadImage(file){let ext=(file.name.split(".").pop()||"jpg").toLowerCase();let path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;let r=await fetch(SB_URL+"/storage/v1/object/chat-images/"+path,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":file.type||"image/jpeg"},body:file});if(!r.ok)throw new Error();return SB_URL+"/storage/v1/object/public/chat-images/"+path;}
-let imgInput=document.getElementById("chat-img");
-document.getElementById("chat-img-btn").onclick=()=>imgInput.click();
-imgInput.onchange=()=>{if(imgInput.files.length)document.getElementById("chat-msg").textContent="📷 الصورة جاهزة، دوس ارسال";};
-document.getElementById("chat-send").onclick=async()=>{
-let box=document.getElementById("chat-text"),cm=document.getElementById("chat-msg");
-let text=box.value.trim(),file=imgInput.files[0];
-if(isOwner&&!selectedCode){cm.style.color="#f87171";cm.textContent="اختار عميل الاول";return;}
-if(!text&&!file){cm.style.color="#f87171";cm.textContent="اكتب رسالة او اختار صورة الاول";return;}
-cm.style.color="#f5c542";cm.textContent="جاري الارسال...";
-box.value="";imgInput.value="";
-try{
-let imageUrl=null;
-if(file)imageUrl=await uploadImage(file);
-if(isOwner){let res=await rpc("owner_send",{p_owner:currentCode,p_code:selectedCode,p_message:text,p_image:imageUrl});if(res===null)throw new Error();}
-else{let r=await fetch(SB_URL+"/rest/v1/chat_messages",{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({client_name:currentUser.name,code:currentCode,message:text,image_url:imageUrl,sender:"client"})});if(!r.ok)throw new Error();}
-cm.style.color="#4ade80";cm.textContent="اتبعتت ✅";
-loadThread();
-}catch(e){box.value=text;cm.style.color="#f87171";cm.textContent="حصلت مشكلة، حاول تاني";}
+(function(){
+const $=id=>document.getElementById(id);
+const W=".window:not(.chartwin)";
+const css=document.createElement("style");
+css.textContent=`
+#holiday{display:none;text-align:center;padding:16px 68px;font-size:20px;font-weight:bold;color:#2b1d00;background:linear-gradient(90deg,#d4af37,#ffe27a,#d4af37)}
+${W}{display:none!important}
+${W}.on{display:block!important;position:fixed;inset:0;z-index:95;margin:0;border:0;border-radius:0;overflow-y:auto;padding:76px 16px 40px;opacity:1;transform:none}
+${W}:before{content:none}
+${W}>*{max-width:520px;margin-left:auto;margin-right:auto}
+#wm{z-index:96}
+.window>.desc,#sec-signal .text,#sec-levels .text,#sec-levels .label,#sec-mine .text,#sec-chat>.label,#owner-panel>.label,#sec-demo>.label{display:none!important}
+.cmds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 auto 14px}
+.cmds button{padding:10px 4px;border-radius:12px;border:1px solid #f5c542;background:#0b1220;color:#fff;font:bold 16px Arial;cursor:pointer}
+.cmds small{display:block;direction:ltr;color:#f5c542;margin-top:4px}
+.stat{text-align:center;font-weight:bold;color:#fde68a;margin-bottom:10px;min-height:20px}
+${W}.idle>:not(h2):not(.cmds):not(.stat){display:none!important}
+.card{background:#0b1220;border:2px solid #475569;border-radius:22px;overflow:hidden;margin-top:14px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.card .type{margin:0;border-radius:0;font-size:30px}
+.card.buy{border-color:#22c55e}.card.buy .type{background:#064e3b}
+.card.sell{border-color:#ef4444}.card.sell .type{background:#7f1d1d}
+.card:not(.buy):not(.sell) .row,.card:not(.buy):not(.sell) .row4{display:none!important}
+.card .row,.card .row4{gap:0;margin:0;padding:6px 18px 14px}
+.card .item{display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.12);border-radius:0;padding:13px 4px}
+.card .item small{margin:0;font-size:18px}
+.card .item:first-child{flex-direction:column}
+.card .item:first-child b{font-size:40px;color:#f5c542}
+.card.fresh{animation:arrive .8s cubic-bezier(.2,.9,.3,1.3) 3}
+@keyframes arrive{0%{transform:scale(.9)}60%{transform:scale(1.02);box-shadow:0 0 45px 8px #f5c542}100%{transform:scale(1)}}
+#toast{position:fixed;bottom:20px;left:5%;right:5%;max-width:420px;margin:auto;z-index:150;display:none;padding:18px;border-radius:18px;text-align:center;font-size:20px;font-weight:bold;background:#0b1220;border:2px solid #f5c542;cursor:pointer;animation:bubbleIn .4s ease}`;
+document.head.appendChild(css);
+document.body.insertAdjacentHTML("afterbegin",'<div id="holiday"></div><div id="toast"></div>');
+$("wheel").textContent="";
+const support=document.querySelector(".welcomebox .support");
+if(support)support.innerHTML=support.innerHTML.replace("من الدردشة اللي تحت","من الدردشة في قايمة ⋮");
+
+/* الخبر في نافذة لوحده */
+const news=document.createElement("div");news.className="window purple";news.id="sec-news-win";
+news.innerHTML="<h2>📰 الخبر اليوم</h2>";news.appendChild($("daily-news"));$("app").appendChild(news);
+$("sec-news").remove();
+["v17-sec1","v17-sec2","levels-points","scalp-points"].forEach(i=>$(i).closest(".item").style.display="none");
+
+/* النوافذ والازرار */
+const isOn=id=>localStorage.getItem("run_"+id)==="1";
+const close=()=>{document.querySelectorAll(W+".on").forEach(w=>w.classList.remove("on"));document.body.style.overflow="";};
+function open(id){close();const w=$(id);w.classList.add("on");w.classList.toggle("idle",!isOn(id));w.querySelector(".stat").textContent="";document.body.style.overflow="hidden";if(id==="sec-chat")$("thread").scrollTop=$("thread").scrollHeight;}
+document.querySelectorAll(W).forEach(w=>{
+w.querySelector("h2").insertAdjacentHTML("afterend",'<div class="cmds"><button data-c="start">تشغيل<small>/start</small></button><button data-c="status">الحالة<small>/status</small></button><button data-c="exit">خروج<small>/exit</small></button></div><div class="stat"></div>');
+w.querySelector(".cmds").onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=b.dataset.c,st=w.querySelector(".stat");
+if(c==="exit"){close();return;}
+if(c==="start"){localStorage.setItem("run_"+w.id,"1");w.classList.remove("idle");st.textContent="✅ النافذة شغالة";return;}
+if(!isOn(w.id))return;
+const t=w.querySelector(".card .type");st.textContent="✅ شغالة"+(t&&t.offsetParent?" | "+t.textContent:"");};
+});
+const link=document.createElement("a");link.href="#sec-demo";link.textContent="🧪 الحساب التجريبي";link.style.display="none";
+document.querySelector("#menu .client").after(link);
+$("dots").addEventListener("click",()=>link.style.display=isOwner?"block":"none");
+$("menu").querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();$("menu").classList.remove("open");const id=a.getAttribute("href").slice(1);open(id==="sec-news"?"sec-news-win":id);}));
+
+/* كارت الاشارة ووصولها */
+let timer;
+[["v17","sec-signal","الاشارات"],["levels","sec-levels","صفقات الترند"],["mine","sec-mine",""],["scalp","sec-scalp","اسكالبنج"]].forEach(([p,id,name])=>{
+const type=$(p+"-type"),row=$(p+"-entry").closest(".row,.row4"),card=document.createElement("div");
+card.className="card";type.before(card);card.append(type,row);
+if(p==="mine")card.style.display="none";
+let last;
+const update=()=>{
+if(p==="mine")card.style.display=type.style.display==="none"?"none":"block";
+const t=type.textContent,buy=t.includes("شراء"),sell=t.includes("بيع");
+card.classList.toggle("buy",buy);card.classList.toggle("sell",sell);
+const key=t+"|"+$(p+"-entry").textContent+"|"+$(p+"-sl").textContent;
+if(key===last||t.includes("جاري"))return;
+const first=last===undefined;last=key;
+if(!(buy||sell)||(first&&p!=="mine"))return;
+card.classList.remove("fresh");void card.offsetWidth;card.classList.add("fresh");
+if(!name)return;
+const box=$("toast");box.textContent="🔔 اشارة "+(buy?"شراء 🟢":"بيع 🔴")+" جديدة في "+name+"، دوس تشوفها";box.style.display="block";
+box.onclick=()=>{box.style.display="none";open(id);};
+clearTimeout(timer);timer=setTimeout(()=>box.style.display="none",15000);
+if(p!=="v17")beep();
 };
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["s","p","u"].includes(e.key.toLowerCase()))e.preventDefault();});
-document.addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("copy",e=>e.preventDefault());
-async function load(key,prefix){
-try{
-let r=await fetch(SB_URL+"/rest/v1/site_data?key=eq."+key+"&select=data",{headers:{"apikey":SB_KEY}});
-let rows=await r.json();
-let s=Array.isArray(rows)&&rows.length?rows[0].data:{};
-sigData[prefix]=s;
-if(prefix==="v17")signalAlert(s);
-updateCalc();
-let t=document.getElementById(prefix+"-type");
-if(s.type==="BUY"){t.textContent="🟢 شراء 📈";t.style.color="#4ade80";}
-else if(s.type==="SELL"){t.textContent="🔴 بيع 📉";t.style.color="#f87171";}
-else{t.textContent="لا توجد اشارة الان";t.style.color="#fff";}
-document.getElementById(prefix+"-entry").textContent=fmt(s.entry);
-document.getElementById(prefix+"-sl").textContent=fmt(s.sl);
-if(prefix==="v17"){
-document.getElementById("v17-tp1").textContent=fmt(s.tp1);
-document.getElementById("v17-tp2").textContent=fmt(s.tp2);
-document.getElementById("v17-tp3").textContent=fmt(s.tp3);
-document.getElementById("v17-score").textContent=s.score?s.score+"%":"--";
-let e=parseFloat(s.entry),dir=s.type==="BUY"?1:(s.type==="SELL"?-1:0);
-if(e&&dir){
-document.getElementById("v17-sec1").textContent="عند "+fmt(s.sec1||e+dir*7)+" ← ستوب "+fmt(s.sec1sl||e+dir*1);
-document.getElementById("v17-sec2").textContent="عند "+fmt(s.sec2||e+dir*11)+" ← ستوب "+fmt(s.sec2sl||e+dir*5);
-}else{document.getElementById("v17-sec1").textContent="--";document.getElementById("v17-sec2").textContent="--";}
-}else{
-document.getElementById("levels-tp").textContent=s.no_target?"من غير هدف 🌊":fmt(s.tp1||s.tp);
-document.getElementById("levels-score").textContent=s.score?s.score+"%":"--";
-document.getElementById("levels-status").textContent=statusAr(s.status);
-document.getElementById("levels-points").textContent=(s.current_points>0?"+":"")+(s.current_points||0)+" نقطة";
+new MutationObserver(update).observe(card,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["style"]});
+update();
+});
+
+/* التهنئة. للتجربة: ?date=2027-03-01 */
+function greeting(now){
+const [y,m,d]=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(now).split("-").map(Number);
+const noon=Date.UTC(y,m-1,d,12),H={};
+new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{timeZone:"UTC",month:"numeric",day:"numeric"}).formatToParts(noon).forEach(x=>H[x.type]=+x.value);
+const hm=H.month,hd=H.day,hi=t=>"كل سنة وانتو طيبين بمناسبة "+t;
+if((m===12&&d===31)||(m===1&&d===1))return "🎉 "+hi("راس السنة");
+if(m===1&&d===7)return "🎄 "+hi("عيد الميلاد المجيد");
+if(hm===10&&hd<=3)return "🌙 "+hi("عيد الفطر المبارك");
+if(hm===12&&hd===9)return "🕋 "+hi("يوم عرفة");
+if(hm===12&&hd>=10&&hd<=13)return "🐑 "+hi("عيد الاضحى المبارك");
+if(hm===1&&hd===1)return "🌙 "+hi("راس السنة الهجرية");
+if(hm===3&&hd===12)return "🕌 "+hi("المولد النبوي الشريف");
+const a=(19*(y%19)+15)%30,n=a+(2*(y%4)+4*(y%7)-a+34)%7+114;
+const diff=Math.round((noon-Date.UTC(y,Math.floor(n/31)-1,n%31+14,12))/864e5);
+if(diff===0)return "🌷 "+hi("عيد القيامة المجيد");
+if(diff===1)return "🌸 "+hi("شم النسيم");
+const nat={"1-25":"عيد الشرطة وثورة 25 يناير","4-25":"عيد تحرير سيناء","5-1":"عيد العمال","6-30":"ثورة 30 يونيو","7-23":"ثورة 23 يوليو","10-6":"انتصارات اكتوبر"}[m+"-"+d];
+if(nat)return "🇪🇬 "+hi(nat);
+return hm===9?"🏮 رمضان كريم":"";
 }
-document.getElementById(prefix+"-text").textContent=s.text||"";
-}catch(e){}
-}
-async function loadGann(){
-try{
-let r=await fetch(SB_URL+"/rest/v1/site_data?key=eq.gann&select=data",{headers:{"apikey":SB_KEY}});
-let rows=await r.json();
-let s=Array.isArray(rows)&&rows.length?rows[0].data:{};
-document.getElementById("gann-hourly").textContent=s.hourly||"لسه مفيش تحليل ساعة دلوقتي";
-document.getElementById("gann-daily").textContent=s.daily||"لسه مفيش تحليل يومي دلوقتي";
-document.getElementById("daily-news").textContent=s.news||"لسه مفيش خبر النهاردة";
-}catch(e){}
-}
-function fillTrade(p,s){
-let t=document.getElementById(p+"-type");
-if(!s){t.textContent="لا توجد صفقة الان";t.style.color="#fff";return;}
-t.textContent=s.direction==="BUY"?"🟢 شراء 📈":"🔴 بيع 📉";
-t.style.color=s.direction==="BUY"?"#4ade80":"#f87171";
-document.getElementById(p+"-entry").textContent=fmt(s.entry);
-document.getElementById(p+"-sl").textContent=fmt(s.sl);
-document.getElementById(p+"-tp1").textContent=fmt(s.tp1);
-document.getElementById(p+"-tp2").textContent=fmt(s.tp2);
-if(document.getElementById(p+"-tp3"))document.getElementById(p+"-tp3").textContent=fmt(s.tp3);
-document.getElementById(p+"-score").textContent=s.score?s.score+"%":"--";
-if(document.getElementById(p+"-status"))document.getElementById(p+"-status").textContent=statusAr(s.status);
-if(document.getElementById(p+"-points"))document.getElementById(p+"-points").textContent=(s.current_points>0?"+":"")+(s.current_points||0)+" نقطة";
-}
-async function loadTrades(){
-try{
-let r=await fetch(SB_URL+"/rest/v1/public_trades?select=*&order=created_at.desc&limit=50",{headers:{"apikey":SB_KEY}});
-let rows=await r.json();
-if(!Array.isArray(rows))return;
-fillTrade("scalp",rows.find(x=>x.trade_type==="scalping"));
-if(!isOwner)return;
-let open=rows.filter(x=>["open","secured","tp1","tp2"].includes(x.status));
-let profit=0;
-rows.forEach(x=>{profit+=parseFloat(["sl","closed","tp3"].includes(x.status)?(x.result_points||0):(x.current_points||0))||0;});
-document.getElementById("demo-open").textContent=open.length;
-document.getElementById("demo-profit").textContent=(profit>0?"+":"")+(profit/100).toFixed(2)+"$";
-document.getElementById("demo-balance").textContent=(10000+profit/100).toFixed(2)+"$";
-document.getElementById("demo-list").textContent=rows.length?rows.map(x=>(x.trade_type==="scalping"?"⚡ اسكالبنج ":"📈 ")+(x.direction==="BUY"?"شراء":"بيع")+" من "+fmt(x.entry)+" | "+statusAr(x.status)+" | "+((["sl","closed","tp3"].includes(x.status)?x.result_points:x.current_points)||0)+" نقطة").join("\n"):"لسه مفيش صفقات";
-}catch(e){}
-}
-document.getElementById("mine-btn").onclick=async()=>{
-let btn=document.getElementById("mine-btn"),txt=document.getElementById("mine-text");
-btn.disabled=true;btn.textContent="جاري عمل صفقتك...";
-let d=await rpc("client_trade",{p_code:currentCode});
-let s=Array.isArray(d)&&d.length?d[0]:d;
-btn.disabled=false;btn.textContent="اعمل صفقتي 🎯";
-document.getElementById("mine-type").style.display="block";
-txt.style.display="block";
-if(!s||!s.entry){document.getElementById("mine-type").textContent="مفيش صفقة مناسبة دلوقتي";txt.textContent="استنى شوية وجرب تاني، السوق لازم يدي اشارة الاول.";return;}
-document.getElementById("mine-box").style.display="grid";
-fillTrade("mine",s);
-txt.textContent="التزم بالستوب، وخد هدف 1 وامّن صفقتك.";
-};
-function showWheel(d){
-if(!d)return;
-let p=d.points||0;
-document.getElementById("wheel-points").textContent=p+" نقطة";
-document.getElementById("wheel-left").textContent=Math.max(0,500-p)+" نقطة";
-let btn=document.getElementById("wheel-btn");
-btn.disabled=!d.can_spin;
-btn.textContent=d.can_spin?"لف العجلة 🎡":"استنى بكرة 🎡";
-}
-async function loadWheel(){let d=await rpc("wheel_status",{p_code:currentCode});showWheel(Array.isArray(d)?d[0]:d);}
-document.getElementById("wheel-btn").onclick=async()=>{
-let btn=document.getElementById("wheel-btn"),res=document.getElementById("wheel-result");
-btn.disabled=true;res.textContent="العجلة بتلف... 🎡";
-let d=await rpc("wheel_spin",{p_code:currentCode});
-let s=Array.isArray(d)?d[0]:d;
-if(!s){res.textContent="حصلت مشكلة، جرب تاني";btn.disabled=false;return;}
-if(!s.ok){res.textContent=s.message||"محاولتك خلصت النهاردة";showWheel(s);return;}
-wheelDeg+=1800+(360-((s.segment||0)*45+22)-(wheelDeg%360));
-document.getElementById("wheel").style.transform="rotate("+wheelDeg+"deg)";
-setTimeout(()=>{res.textContent=s.prize_label;if(s.won_days)res.textContent+=" 🎉 كسبت 3 ايام مجانا";showWheel(s);beep();},5200);
-};
-function loadAll(){load("signal","v17");load("levels","levels");loadGann();loadTrades();}
-function startApp(){
-new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"15",theme:"dark",style:"1",locale:"ar",autosize:true,allow_symbol_change:true,details:true,hotlist:true,calendar:false,watchlist:["OANDA:XAUUSD","OANDA:XAGUSD","OANDA:EURUSD","OANDA:GBPUSD","OANDA:USDJPY","OANDA:AUDUSD","OANDA:USDCAD","OANDA:USDCHF","OANDA:NZDUSD","OANDA:EURGBP","OANDA:GBPJPY","OANDA:XTIUSD","OANDA:NAS100USD","OANDA:US30USD","BITSTAMP:BTCUSD"]});
-loadAll();setInterval(loadAll,5000);
-}
-</script>
-<script data-goatcounter="https://nasser66.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
-</html>
+const q=new URLSearchParams(location.search).get("date"),text=greeting(q?new Date(q+"T12:00:00Z"):new Date());
+if(text){$("holiday").textContent=text;$("holiday").style.display="block";}
+})();
