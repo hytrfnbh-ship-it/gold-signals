@@ -179,6 +179,37 @@ table.hist td,table.hist th{border-bottom:1px solid rgba(255,255,255,.14);paddin
 <div class="text" id="v17-text"></div>
 <div class="disclaimer">⚠️ التحليلات والاشارات دي اداة مساعدة بس، ومش ضمان للمكسب. ادارة المخاطر مسؤوليتك انت، وحط الستوب دايما.</div>
 </div>
+<div style="display:flex;background:#000;border:1px solid #333;text-align:center;font-weight:bold">
+<div style="flex:1;background:#e53935;color:#fff;padding:8px 2px">
+<div style="font-size:13px;text-align:left">SELL</div>
+<div id="mt-sell" style="font-size:26px">--</div>
+</div>
+<div style="flex:1;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font-size:24px">
+<button onclick="changeLot(-0.01)" style="background:none;border:0;color:#fff;font-size:24px">⌄</button>
+<span id="mt-lot">0.01</span>
+<button onclick="changeLot(0.01)" style="background:none;border:0;color:#fff;font-size:24px">⌃</button>
+</div>
+<div style="flex:1;background:#e53935;color:#fff;padding:8px 2px">
+<div style="font-size:13px;text-align:left">BUY</div>
+<div id="mt-buy" style="font-size:26px">--</div>
+</div>
+</div>
+<script>
+let mtLot=0.01;
+function changeLot(d){mtLot=Math.max(0.01,Math.round((mtLot+d)*100)/100);document.getElementById("mt-lot").textContent=mtLot.toFixed(2);}
+async function loadMtPrice(){
+try{
+let r=await fetch("https://api.gold-api.com/price/XAU");
+let d=await r.json();
+let p=parseFloat(d.price);
+if(p){
+document.getElementById("mt-sell").textContent=p.toFixed(2);
+document.getElementById("mt-buy").textContent=(p+0.10).toFixed(2);
+}
+}catch(e){}
+}
+loadMtPrice();setInterval(loadMtPrice,2000);
+</script>
 <div class="window chartwin"><div id="chart-signal"></div><div id="chart"></div></div>
 <div class="window" id="sec-demo">
 <h2>🧪 الحساب التجريبي</h2>
