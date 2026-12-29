@@ -689,6 +689,15 @@ new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"15"
 loadAll();setInterval(loadAll,5000);
 }
 </script>
+<script>
+document.getElementById("wm").style.pointerEvents="none";
+let chartWin=document.querySelector(".chartwin");
+let mtBar=document.getElementById("mt-sell").parentElement.parentElement;
+let navBtn=document.querySelector("button[onclick*='sec-levels']");
+let nav=navBtn?navBtn.parentElement:null;
+if(chartWin&&mtBar)chartWin.before(mtBar);
+if(chartWin&&nav)chartWin.before(nav);
+</script>
 <script data-goatcounter="https://nasser66.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
