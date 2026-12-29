@@ -733,6 +733,15 @@ let chartWin2=document.querySelector(".chartwin");
 let navBtn2=document.querySelector("button[onclick*='sec-levels']");
 if(chartWin2&&navBtn2)chartWin2.after(navBtn2.parentElement);
 </script>
+<script>
+let chartWin3=document.querySelector(".chartwin");
+let navBtn3=document.querySelector("button[onclick*='sec-levels']");
+if(chartWin3&&navBtn3){
+let nav3=navBtn3.parentElement;
+chartWin3.after(nav3);
+nav3.style.order=parseInt(getComputedStyle(chartWin3).order||0)+1;
+}
+</script>
 <script data-goatcounter="https://nasser66.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
