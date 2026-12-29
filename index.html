@@ -97,409 +97,292 @@ h1{text-align:center;margin:12px 0 5px;font-size:36px;color:#f5c542;animation:gl
 #owner-panel{display:none;margin-bottom:16px}
 #owner-list button{display:block;width:100%;text-align:right;padding:13px 14px;margin:8px 0;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(4,8,18,.7);color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
 #owner-list button.active{border-color:#f5c542;color:#f5c542}
+.window:not(#sec-demo){display:flex!important;flex-direction:column}
+.calcinput{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(4,8,18,.85);color:#fff;font-size:18px;text-align:center;margin:6px 0;font-family:Arial}
+.quickbtn{padding:11px 14px;margin:5px;border-radius:12px;border:1px solid rgba(245,197,66,.6);background:rgba(4,8,18,.85);color:#f5c542;font-size:16px;font-weight:bold;cursor:pointer;font-family:Arial}
 @media(max-width:600px){.type{font-size:36px}h1{font-size:30px}.window{padding:22px 17px}.item b{font-size:23px}}
 </style>
 </head><body>
 <div id="wm"></div>
-<div id="welcome-modal"><div class="welcomebox">
-<div class="bot">🤖🪙</div>
-<h2 id="welcome-title">اهلا بيك في اشارات الدهب NAS</h2>
-<p>نورتنا، وان شاء الله تكون سعيد معانا وتكسب معانا على طول 💛</p>
-<div class="warn">⚠️ <b>خلي بالك قبل ما تبدأ:</b><br>- ادارة المخاطر مسؤوليتك انت لوحدك.<br>- التزم بالخطوات زي ما هي.<br>- حط الستوب دايما.<br>- الالتزام هو سر المكسب.</div>
-<div class="support">🛟 <b>لو حصلت معاك اي مشكلة</b><br>ابعت رسالة للدعم من الدردشة اللي تحت.</div>
-<button id="welcome-ok">فهمت وهلتزم ✅</button>
-</div></div>
-<div id="gate"><div class="gatebox">
-<h2>🪙 اشارات الدهب NAS</h2>
-<p>اكتب كود التفعيل بتاعك عشان تدخل</p>
-<input id="code" placeholder="NAS-XXXX-XXXX">
-<button id="enter">دخول</button>
-<div class="gatebtns">
-<a class="reg" href="https://www.startrader.com/live-account/?affid=MzQ0OTEyMDk=&ibpRebateCode=MzQ0OTEyMDlTVDEwNDc3" target="_blank">تسجيل</a>
-<a class="tg" href="https://t.me/NasGoldRadar2026Bot" target="_blank">تلجرام</a>
-</div>
-<div id="msg"></div>
-</div></div>
 <button id="dots">⋮</button>
 <div id="menu">
-<div class="client"><span id="menu-name">العميل</span><small id="menu-exp"></small></div>
-<a href="#sec-signal">📈 الاشارات</a>
-<a href="#sec-levels">🌊 صفقات الترند</a>
-<a href="#sec-mine">🛠️ اعمل صفقتك بنفسك</a>
-<a href="#sec-scalp">⚡ اسكالبنج</a>
-<a href="#sec-wheel">🎡 جرب حظك</a>
-<a href="#sec-gann">🏆 التحليل</a>
-<a href="#sec-news">📰 الخبر اليوم</a>
-<a href="#sec-chat">💬 الدردشة</a>
-<div class="calc"><h3>💰 المكسب والخسارة بالنقط</h3>
-<div class="calcbox"><b>📈 الاشارات</b>✅ مكسب هدف 1: <span class="win" id="calc-v17-win">--</span><br>🛑 خسارة الستوب: <span class="lose" id="calc-v17-lose">--</span></div>
-<div class="calcbox"><b>🌊 صفقات الترند</b>✅ مكسب الهدف: <span class="win" id="calc-levels-win">--</span><br>🛑 خسارة الستوب: <span class="lose" id="calc-levels-lose">--</span></div>
+<div class="client"><span id="client-name">اهلا بيك</span><small id="client-sub"></small></div>
+<a href="#sec-gold">📊 اشارة الدهب</a>
+<a href="#sec-ea">🤖 اشارة الاكسبرت EA</a>
+<a href="#sec-chart">📈 الشارت المباشر</a>
+<a href="#sec-wheel">🎡 عجلة الحظ</a>
+<a href="#sec-chat">💬 الدعم والشات</a>
+<div class="calc">
+<h3>🧮 حاسبة الربح والخسارة</h3>
+<div class="calcbox" id="calc-gold"><b>الدهب</b>لسه مفيش اشارة</div>
+<div class="calcbox" id="calc-ea"><b>الاكسبرت EA</b>لسه مفيش اشارة</div>
 </div>
 <button id="logout">🚪 تسجيل الخروج</button>
 </div>
-<div class="wrap" id="app">
+
+<div id="welcome-modal">
+<div class="welcomebox">
+<div class="bot">🤖</div>
+<h2>اهلا بيك في NAS</h2>
+<p>هنا هتلاقي اشارات الدهب واشارات الاكسبرت EA اول باول.</p>
+<div class="warn">⚠️ تنبيه مهم:<br>التداول فيه مخاطرة، وادخل دايما بلوت مناسب لحسابك، وحط وقف الخسارة زي ما هو في الاشارة بالظبط.</div>
+<div class="support">💬 لو واجهتك اي مشكلة، كلمنا من قسم الدعم والشات جوه الموقع.</div>
+<button id="welcome-ok">تمام، فهمت ✅</button>
+</div>
+</div>
+
+<div id="gate">
+<div class="gatebox">
+<h2>اشارات الدهب NAS</h2>
+<p>دخل كود الاشتراك بتاعك عشان تدخل</p>
+<input id="code" placeholder="XXXX-XXXX" autocomplete="off">
+<button id="enter">دخول</button>
+<div id="msg"></div>
+<div class="gatebtns">
+<a class="reg" href="#" target="_blank">اشترك دلوقتي</a>
+<a class="tg" href="#" target="_blank">تيليجرام</a>
+</div>
+</div>
+</div>
+<div class="wrap" id="wrap">
 <div id="greeting"></div>
-<h1>🪙 اشارات الدهب NAS 📊</h1>
-<div class="sub" id="welcome">اشارات وتحليلات الدهب، بتتحدث لوحدها كل 5 ثواني</div>
-<div class="window chartwin"><div id="chart"></div></div>
-<div class="window" id="sec-demo">
-<h2>🧪 الحساب التجريبي</h2>
-<div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
-<div class="cmdstatus"></div>
+<h1>اشارات الدهب NAS</h1>
+<div class="sub">اشارات الدهب والاكسبرت EA اول باول</div>
+
+<section class="window" id="sec-gold">
+<h2>📊 اشارة الدهب</h2>
+<div class="type" id="gold-type">لسه مفيش اشارة</div>
 <div class="row">
-<div class="item"><small>💰 الرصيد</small><b id="demo-balance">10000$</b></div>
-<div class="item"><small>📊 الربح والخسارة</small><b id="demo-profit">--</b></div>
-<div class="item"><small>📌 صفقات مفتوحة</small><b id="demo-open">0</b></div>
+<div class="item"><small>سعر الدخول</small><b id="gold-entry">-</b></div>
+<div class="item tp"><small>الهدف الاول TP1</small><b id="gold-tp1">-</b></div>
+<div class="item tp"><small>الهدف التاني TP2</small><b id="gold-tp2">-</b></div>
+<div class="item tp"><small>الهدف التالت TP3</small><b id="gold-tp3">-</b></div>
+<div class="item sl"><small>وقف الخسارة SL</small><b id="gold-sl">-</b></div>
+<div class="item sec"><small>وقت الاشارة</small><b id="gold-time">-</b></div>
 </div>
-<div class="label">الصفقات</div>
-<div class="text" id="demo-list">لسه مفيش صفقات</div>
-</div>
-<div class="window" id="sec-signal">
-<h2>📈 الاشارات 📉</h2>
-<div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
-<div class="cmdstatus"></div>
-<div class="type" id="v17-type">جاري التحميل...</div>
-<div class="row4">
-<div class="item"><small>🎯 الدخول</small><b id="v17-entry">--</b></div>
-<div class="item sl"><small>🛑 الستوب</small><b id="v17-sl">--</b></div>
-<div class="item tp"><small>✅ هدف 1</small><b id="v17-tp1">--</b></div>
-<div class="item tp"><small>✅ هدف 2</small><b id="v17-tp2">--</b></div>
-<div class="item tp"><small>✅ هدف 3</small><b id="v17-tp3">--</b></div>
-<div class="item sec"><small>🔒 تأمين 1</small><b id="v17-sec1">--</b></div>
-<div class="item sec"><small>🔒 تأمين 2</small><b id="v17-sec2">--</b></div>
-<div class="item sec"><small>⭐ نسبة النجاح</small><b id="v17-score">--</b></div>
-</div>
-<div class="text" id="v17-text"></div>
-</div>
-<div class="window" id="sec-levels">
-<h2>🌊 صفقات الترند</h2>
-<div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
-<div class="cmdstatus"></div>
-<div class="type" id="levels-type">جاري التحميل...</div>
+<div class="label">ملحوظة:</div>
+<div class="text" id="gold-note">استنى الاشارة الجاية</div>
+</section>
+
+<section class="window" id="sec-ea">
+<h2>🤖 اشارة الاكسبرت EA</h2>
+<div class="type" id="ea-type">لسه مفيش اشارة</div>
 <div class="row">
-<div class="item"><small>🎯 الدخول</small><b id="levels-entry">--</b></div>
-<div class="item tp"><small>✅ الهدف</small><b id="levels-tp">--</b></div>
-<div class="item sl"><small>🛑 الستوب</small><b id="levels-sl">--</b></div>
-<div class="item sec"><small>⭐ نسبة النجاح</small><b id="levels-score">--</b></div>
-<div class="item sec"><small>📊 الحالة</small><b id="levels-status">--</b></div>
-<div class="item"><small>💹 النقط دلوقتي</small><b id="levels-points">--</b></div>
+<div class="item"><small>سعر الدخول</small><b id="ea-entry">-</b></div>
+<div class="item tp"><small>الهدف الاول TP1</small><b id="ea-tp1">-</b></div>
+<div class="item tp"><small>الهدف التاني TP2</small><b id="ea-tp2">-</b></div>
+<div class="item tp"><small>الهدف التالت TP3</small><b id="ea-tp3">-</b></div>
+<div class="item sl"><small>وقف الخسارة SL</small><b id="ea-sl">-</b></div>
+<div class="item sec"><small>وقت الاشارة</small><b id="ea-time">-</b></div>
 </div>
-<div class="label">المستويات القوية</div>
-<div class="text" id="levels-text"></div>
+<div class="label">حالة الاكسبرت:</div>
+<div class="text" id="ea-status">-</div>
+<div class="label">ملحوظة:</div>
+<div class="text" id="ea-note">استنى الاشارة الجاية</div>
+<div class="cmdstatus" id="ea-cmd-status"></div>
+<div class="cmdbar">
+<button data-cmd="buy">شراء<small>BUY</small></button>
+<button data-cmd="sell">بيع<small>SELL</small></button>
+<button data-cmd="close">قفل الكل<small>CLOSE ALL</small></button>
 </div>
-<div class="window" id="sec-mine">
-<h2>🛠️ اعمل صفقتك بنفسك</h2>
-<div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
-<div class="cmdstatus"></div>
-<button class="bigbtn" id="mine-btn">اعمل صفقتي 🎯</button>
-<div class="type" id="mine-type" style="display:none">جاري التحميل...</div>
-<div class="row" id="mine-box" style="display:none">
-<div class="item"><small>🎯 الدخول</small><b id="mine-entry">--</b></div>
-<div class="item sl"><small>🛑 الستوب</small><b id="mine-sl">--</b></div>
-<div class="item tp"><small>✅ هدف 1</small><b id="mine-tp1">--</b></div>
-<div class="item tp"><small>✅ هدف 2</small><b id="mine-tp2">--</b></div>
-<div class="item sec"><small>⭐ نسبة النجاح</small><b id="mine-score">--</b></div>
-</div>
-<div class="text" id="mine-text" style="display:none"></div>
-</div>
-<div class="window" id="sec-scalp">
-<h2>⚡ اسكالبنج</h2>
-<div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
-<div class="cmdstatus"></div>
-<div class="type" id="scalp-type">جاري التحميل...</div>
-<div class="row4">
-<div class="item"><small>🎯 الدخول</small><b id="scalp-entry">--</b></div>
-<div class="item sl"><small>🛑 الستوب</small><b id="scalp-sl">--</b></div>
-<div class="item tp"><small>✅ هدف 1</small><b id="scalp-tp1">--</b></div>
-<div class="item tp"><small>✅ هدف 2</small><b id="scalp-tp2">--</b></div>
-<div class="item tp"><small>✅ هدف 3</small><b id="scalp-tp3">--</b></div>
-<div class="item sec"><small>⭐ نسبة النجاح</small><b id="scalp-score">--</b></div>
-<div class="item sec"><small>📊 الحالة</small><b id="scalp-status">--</b></div>
-<div class="item"><small>💹 النقط دلوقتي</small><b id="scalp-points">--</b></div>
-</div>
-</div>
-<div class="window" id="sec-wheel">
-<h2>🎡 جرب حظك</h2>
-<div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
-<div class="cmdstatus"></div>
+</section>
+<section class="window chartwin" id="sec-chart">
+<h2>📈 الشارت المباشر</h2>
+<div id="chart"></div>
+</section>
+
+<section class="window" id="sec-wheel">
+<h2>🎡 عجلة الحظ</h2>
 <div id="wheel-pointer">🔻</div>
 <div id="wheel-wrap"><div id="wheel"></div></div>
 <div id="wheel-result"></div>
-<div class="row">
-<div class="item"><small>⭐ نقطك</small><b id="wheel-points">--</b></div>
-<div class="item"><small>🎯 فاضلك على 500</small><b id="wheel-left">--</b></div>
+<button class="bigbtn" id="wheel-btn">لف العجلة</button>
+</section>
+
+<section class="window" id="sec-chat">
+<h2>💬 الدعم والشات</h2>
+<div id="owner-panel">
+<div class="label">اختر العميل:</div>
+<div id="owner-list"></div>
 </div>
-<button class="bigbtn" id="wheel-btn">لف العجلة 🎡</button>
-</div>
-<div class="window" id="sec-gann">
-<h2>🏆 تحليل وصفقات قوية</h2>
-<div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
-<div class="cmdstatus"></div>
-<div class="label">⏰ تحليل كل ساعة</div>
-<div class="text" id="gann-hourly">لسه مفيش تحليل ساعة دلوقتي</div>
-<div class="label">📅 التحليل اليومي</div>
-<div class="text" id="gann-daily">لسه مفيش تحليل يومي دلوقتي</div>
-<div class="label" id="sec-news">📰 الخبر اليوم</div>
-<div class="text" id="daily-news">لسه مفيش خبر النهاردة</div>
-</div>
-<div class="window" id="sec-chat">
-<h2>💬 الدردشة</h2>
-<div class="cmdbar"><button data-cmd="start">تشغيل<small>/start</small></button><button data-cmd="status">الحالة<small>/status</small></button><button data-cmd="exit">خروج<small>/exit</small></button></div>
-<div class="cmdstatus"></div>
-<div id="owner-panel"><div class="label">👥 العملاء اللي كلموك</div><div id="owner-list"></div></div>
 <div class="thread" id="thread"></div>
-<div class="label">🛟 رسالة للدعم</div>
 <div id="emoji-bar"></div>
-<textarea id="chat-text" placeholder="اكتب مشكلتك او رسالتك للدعم هنا..."></textarea>
+<textarea id="chat-text" placeholder="اكتب رسالتك هنا..."></textarea>
+<div class="chatrow">
+<button id="chat-img-btn">📷</button>
+<button id="chat-send">ابعت</button>
+</div>
 <input type="file" id="chat-img" accept="image/*" style="display:none">
-<div class="chatrow"><button id="chat-img-btn">📷 صورة</button><button id="chat-send">ارسال</button></div>
 <div id="chat-msg"></div>
+</section>
+
 </div>
-</div>
-<script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-const SB_URL="https://qbkkaycpwxxpwabwvopr.supabase.co";
-const SB_KEY="sb_publishable_-OBVJlHzrP5UEWGQJUZfhA_EF4HjdgZ";
-let started=false,currentUser=null,currentCode="",isOwner=false,selectedCode="",selectedName="";
-let sigData={},wheelDeg=0;
-function fmt(v){let n=parseFloat(v);return isNaN(n)||!n?"--":String(parseFloat(n.toFixed(2)));}
-function statusAr(s){return {open:"مفتوحة 📌",secured:"اتأمنت 🔒",tp1:"جابت هدف 1 ✅",tp2:"جابت هدف 2 ✅",tp3:"جابت هدف 3 🏆",sl:"ضربت ستوب 🛑",closed:"اتقفلت"}[s]||s||"--";}
-function showGreeting(){
-let now=new Date(),m=now.getMonth()+1,d=now.getDate(),txt="";
-try{
-let parts=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"numeric"}).formatToParts(now);
-let hm=+parts.find(p=>p.type==="month").value,hd=+parts.find(p=>p.type==="day").value;
-if(hm===9)txt="🌙 رمضان كريم، كل سنة وانتو طيبين";
-else if(hm===10&&hd===1)txt="🎉 كل سنة وانتو طيبين بمناسبة عيد الفطر";
-else if(hm===12&&hd===10)txt="🎉 كل سنة وانتو طيبين بمناسبة عيد الاضحى";
-else if(hm===1&&hd===1)txt="🎉 كل سنة وانتو طيبين بمناسبة راس السنة الهجرية";
-}catch(e){}
-if(m===1&&d===1)txt="🎉 كل سنة وانتو طيبين بمناسبة راس السنة";
-if((m===1&&d===7)||(m===12&&d===25))txt="🎄 كل سنة وانتو طيبين بمناسبة عيد الميلاد المجيد";
-let g=document.getElementById("greeting");
-if(txt){g.textContent=txt;g.style.display="block";}
+const $=id=>document.getElementById(id);
+const fmt=v=>(v===undefined||v===null||v==='')?'-':v;
+let myCode=localStorage.getItem('nas_code')||'';
+
+function showApp(){
+  $('gate').style.display='none';
+  $('wrap').style.display='block';
+  $('dots').style.display='block';
+  $('wm').style.display='block';
+  $('client-name').textContent='اهلا بيك 👋';
+  $('client-sub').textContent=myCode;
+  buildWatermark();
+  if(!sessionStorage.getItem('nas_welcome')){
+    $('welcome-modal').style.display='flex';
+  }
 }
-function openWindow(id){
-document.querySelectorAll(".window:not(.chartwin)").forEach(w=>w.classList.remove("open"));
-let w=document.getElementById(id==="sec-news"?"sec-gann":id);
-if(w){w.classList.add("open");w.scrollIntoView({behavior:"smooth"});}
+
+function buildWatermark(){
+  const wm=$('wm'); wm.innerHTML='';
+  for(let i=0;i<24;i++){
+    const s=document.createElement('span');
+    s.textContent=myCode||'NAS';
+    s.style.left=(i%4)*28+'%';
+    s.style.top=Math.floor(i/4)*18+'%';
+    wm.appendChild(s);
+  }
 }
-document.querySelectorAll(".cmdbar button").forEach(b=>{
-b.onclick=()=>{
-let win=b.closest(".window"),st=win.querySelector(".cmdstatus");
-if(b.dataset.cmd==="start"){b.classList.add("on");st.textContent="✅ شغالة";loadAll();}
-else if(b.dataset.cmd==="status"){
-let t=win.querySelector(".type");
-st.textContent=t?("📊 الحالة: "+t.textContent):"📊 الحالة: شغالة";
-}
-else if(b.dataset.cmd==="exit"){
-win.classList.remove("open");
-document.querySelector(".chartwin").scrollIntoView({behavior:"smooth"});
-}
-};
+
+$('dots').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('open');};
+document.addEventListener('click',e=>{
+  if(!$('menu').contains(e.target))$('menu').classList.remove('open');
 });
-let lastSignalKey=null;
-function beep(){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();[0,0.35,0.7].forEach(function(d){let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=0.25;o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+0.3);});}catch(e){}}
-function signalAlert(s){
-let key=s.type+"|"+s.entry+"|"+s.sl;
-if(lastSignalKey===null){lastSignalKey=key;return;}
-if(key!==lastSignalKey){
-lastSignalKey=key;
-if(s.type==="BUY"||s.type==="SELL"){
-beep();if(navigator.vibrate)navigator.vibrate([200,100,200]);
-let t=document.getElementById("v17-type");t.classList.remove("new");void t.offsetWidth;t.classList.add("new");
-let body=(s.type==="BUY"?"🟢 شراء":"🔴 بيع")+" من "+fmt(s.entry)+" | ستوب "+fmt(s.sl)+" | هدف 1 "+fmt(s.tp1);
-if("Notification" in window&&Notification.permission==="granted"){
-if(navigator.serviceWorker&&navigator.serviceWorker.ready){
-navigator.serviceWorker.ready.then(r=>r.showNotification("🪙 اشارة دهب جديدة NAS",{body:body,requireInteraction:true})).catch(()=>new Notification("🪙 اشارة دهب جديدة NAS",{body:body}));
-}else new Notification("🪙 اشارة دهب جديدة NAS",{body:body});
-}
-}
-}
-}
-let emojis=["😀","😂","🥰","😍","🤩","😎","🤑","🤔","😴","🥳","😡","😭","❤️","💔","💯","🔥","⭐","✨","⚡","💰","💵","🪙","📈","📉","🎯","🏆","👑","💎","🚀","🎉","✅","❌","⚠️","🛑","👍","👎","🙏","💪","🤝","👏"];
-let emojiBar=document.getElementById("emoji-bar");
-emojis.forEach(e=>{let b=document.createElement("button");b.type="button";b.textContent=e;b.onclick=()=>{let box=document.getElementById("chat-text");box.value+=e;box.focus();};emojiBar.appendChild(b);});
-function updateCalc(){["v17","levels"].forEach(p=>{let s=sigData[p];let win=document.getElementById("calc-"+p+"-win"),lose=document.getElementById("calc-"+p+"-lose");let entry=parseFloat(s&&s.entry),tp=parseFloat(s&&(s.tp1||s.tp)),sl=parseFloat(s&&s.sl);if(isNaN(entry)||isNaN(tp)||isNaN(sl)||!entry){win.textContent="--";lose.textContent="--";return;}win.textContent="+"+Math.round(Math.abs(tp-entry)*100)+" نقطة";lose.textContent="-"+Math.round(Math.abs(entry-sl)*100)+" نقطة";});}
-async function rpc(name,body){let r=await fetch(SB_URL+"/rest/v1/rpc/"+name,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});return r.ok?await r.json():null;}
-async function checkCode(code){let d=await rpc("check_code",{p_code:code.trim().toUpperCase()});return Array.isArray(d)&&d.length?d[0]:null;}
-function makeWatermark(name){let wm=document.getElementById("wm");wm.innerHTML="";for(let y=0;y<6;y++)for(let x=0;x<3;x++){let s=document.createElement("span");s.textContent=name+" • NAS";s.style.top=(y*18+4)+"%";s.style.left=(x*38+2)+"%";wm.appendChild(s);}wm.style.display="block";}
-function openApp(user){
-currentUser=user;
-isOwner=user.name.includes("مالك")||user.name.toLowerCase().includes("owner");
-document.getElementById("gate").style.display="none";
-document.getElementById("app").style.display="block";
-document.getElementById("dots").style.display="block";
-showGreeting();
-document.getElementById("welcome").textContent="اهلا "+user.name+"، اشتراكك شغال لحد "+user.expires_at;
-document.getElementById("menu-name").textContent="👤 "+user.name;
-document.getElementById("menu-exp").textContent="الاشتراك شغال لحد "+user.expires_at;
-makeWatermark(user.name);
-if(!isOwner){document.getElementById("welcome-title").textContent="اهلا بيك يا "+user.name+" 👋";document.getElementById("welcome-modal").style.display="flex";}
-if(isOwner){
-document.getElementById("owner-panel").style.display="block";
-let a=document.createElement("a");a.href="#sec-demo";a.textContent="🧪 الحساب التجريبي";
-a.onclick=e=>{e.preventDefault();menu.classList.remove("open");openWindow("sec-demo");};
-menu.insertBefore(a,document.getElementById("logout"));
-loadOwnerList();setInterval(loadOwnerList,10000);
-}
-loadThread();setInterval(loadThread,5000);loadWheel();
-if(!started){started=true;startApp();}
-}
-document.getElementById("welcome-ok").onclick=()=>{
-document.getElementById("welcome-modal").style.display="none";
-if("Notification" in window)Notification.requestPermission();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-beep();
+document.querySelectorAll('#menu a').forEach(a=>{
+  a.onclick=()=>$('menu').classList.remove('open');
+});
+
+$('welcome-ok').onclick=()=>{
+  $('welcome-modal').style.display='none';
+  sessionStorage.setItem('nas_welcome','1');
 };
-document.getElementById("logout").onclick=()=>{localStorage.removeItem("nas_code");location.reload();};
-async function tryEnter(code){let msg=document.getElementById("msg");msg.style.color="#f5c542";msg.textContent="جاري التأكد...";try{let user=await checkCode(code);if(!user){msg.style.color="#f87171";msg.textContent="الكود ده غلط";return;}if(!user.ok){msg.style.color="#f87171";msg.textContent="اشتراكك خلص يوم "+user.expires_at;return;}currentCode=code.trim().toUpperCase();localStorage.setItem("nas_code",currentCode);openApp(user);}catch(e){msg.style.color="#f87171";msg.textContent="حصلت مشكلة في الاتصال";}}
-document.getElementById("enter").onclick=()=>tryEnter(document.getElementById("code").value);
-document.getElementById("code").addEventListener("keydown",e=>{if(e.key==="Enter")tryEnter(e.target.value);});
-let saved=localStorage.getItem("nas_code");
-if(saved){document.getElementById("code").value=saved;tryEnter(saved);}
-let menu=document.getElementById("menu");
-document.getElementById("dots").onclick=e=>{e.stopPropagation();menu.classList.toggle("open");};
-document.addEventListener("click",e=>{if(!menu.contains(e.target))menu.classList.remove("open");});
-menu.querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();menu.classList.remove("open");openWindow(a.getAttribute("href").slice(1));});
-async function loadOwnerList(){let list=await rpc("owner_list",{p_owner:currentCode});let box=document.getElementById("owner-list");if(!Array.isArray(list)||!list.length){box.innerHTML="";return;}box.innerHTML="";list.forEach(c=>{let b=document.createElement("button");b.textContent="👤 "+c.client_name;if(c.code===selectedCode)b.className="active";b.onclick=()=>{selectedCode=c.code;selectedName=c.client_name;loadOwnerList();loadThread();};box.appendChild(b);});}
-async function loadThread(){let code=isOwner?selectedCode:currentCode;let box=document.getElementById("thread");if(!code){box.innerHTML="";return;}let msgs=await rpc("get_thread",{p_code:code});if(!Array.isArray(msgs))return;box.innerHTML="";msgs.forEach(m=>{let mine=isOwner?(m.sender==="owner"):(m.sender!=="owner");let d=document.createElement("div");d.className="bubble "+(mine?"me":"them");if(m.message)d.appendChild(document.createTextNode(m.message));if(m.image_url){let img=document.createElement("img");img.src=m.image_url;d.appendChild(img);}let t=document.createElement("small");t.textContent=new Date(m.created_at).toLocaleString("ar-EG");d.appendChild(t);box.appendChild(d);});box.scrollTop=box.scrollHeight;}
-async function uploadImage(file){let ext=(file.name.split(".").pop()||"jpg").toLowerCase();let path=Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;let r=await fetch(SB_URL+"/storage/v1/object/chat-images/"+path,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":file.type||"image/jpeg"},body:file});if(!r.ok)throw new Error();return SB_URL+"/storage/v1/object/public/chat-images/"+path;}
-let imgInput=document.getElementById("chat-img");
-document.getElementById("chat-img-btn").onclick=()=>imgInput.click();
-imgInput.onchange=()=>{if(imgInput.files.length)document.getElementById("chat-msg").textContent="📷 الصورة جاهزة، دوس ارسال";};
-document.getElementById("chat-send").onclick=async()=>{
-let box=document.getElementById("chat-text"),cm=document.getElementById("chat-msg");
-let text=box.value.trim(),file=imgInput.files[0];
-if(isOwner&&!selectedCode){cm.style.color="#f87171";cm.textContent="اختار عميل الاول";return;}
-if(!text&&!file){cm.style.color="#f87171";cm.textContent="اكتب رسالة او اختار صورة الاول";return;}
-cm.style.color="#f5c542";cm.textContent="جاري الارسال...";
-box.value="";imgInput.value="";
-try{
-let imageUrl=null;
-if(file)imageUrl=await uploadImage(file);
-if(isOwner){let res=await rpc("owner_send",{p_owner:currentCode,p_code:selectedCode,p_message:text,p_image:imageUrl});if(res===null)throw new Error();}
-else{let r=await fetch(SB_URL+"/rest/v1/chat_messages",{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({client_name:currentUser.name,code:currentCode,message:text,image_url:imageUrl,sender:"client"})});if(!r.ok)throw new Error();}
-cm.style.color="#4ade80";cm.textContent="اتبعتت ✅";
-loadThread();
-}catch(e){box.value=text;cm.style.color="#f87171";cm.textContent="حصلت مشكلة، حاول تاني";}
+
+$('logout').onclick=()=>{
+  localStorage.removeItem('nas_code');
+  location.reload();
 };
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["s","p","u"].includes(e.key.toLowerCase()))e.preventDefault();});
-document.addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("copy",e=>e.preventDefault());
-async function load(key,prefix){
-try{
-let r=await fetch(SB_URL+"/rest/v1/site_data?key=eq."+key+"&select=data",{headers:{"apikey":SB_KEY}});
-let rows=await r.json();
-let s=Array.isArray(rows)&&rows.length?rows[0].data:[STRIPPED]
-sigData[prefix]=s;
-if(prefix==="v17")signalAlert(s);
-updateCalc();
-let t=document.getElementById(prefix+"-type");
-if(s.type==="BUY"){t.textContent="🟢 شراء 📈";t.style.color="#4ade80";}
-else if(s.type==="SELL"){t.textContent="🔴 بيع 📉";t.style.color="#f87171";}
-else{t.textContent="لا توجد اشارة الان";t.style.color="#fff";}
-document.getElementById(prefix+"-entry").textContent=fmt(s.entry);
-document.getElementById(prefix+"-sl").textContent=fmt(s.sl);
-if(prefix==="v17"){
-document.getElementById("v17-tp1").textContent=fmt(s.tp1);
-document.getElementById("v17-tp2").textContent=fmt(s.tp2);
-document.getElementById("v17-tp3").textContent=fmt(s.tp3);
-document.getElementById("v17-score").textContent=s.score?s.score+"%":"--";
-let e=parseFloat(s.entry),dir=s.type==="BUY"?1:(s.type==="SELL"?-1:0);
-if(e&&dir){
-document.getElementById("v17-sec1").textContent="عند "+fmt(s.sec1||e+dir*7)+" ← ستوب "+fmt(s.sec1sl||e+dir*1);
-document.getElementById("v17-sec2").textContent="عند "+fmt(s.sec2||e+dir*11)+" ← ستوب "+fmt(s.sec2sl||e+dir*5);
-}else{document.getElementById("v17-sec1").textContent="--";document.getElementById("v17-sec2").textContent="--";}
-}else{
-document.getElementById("levels-tp").textContent=s.no_target?"من غير هدف 🌊":fmt(s.tp1||s.tp);
-document.getElementById("levels-score").textContent=s.score?s.score+"%":"--";
-document.getElementById("levels-status").textContent=statusAr(s.status);
-document.getElementById("levels-points").textContent=(s.current_points>0?"+":"")+(s.current_points||0)+" نقطة";
-}
-document.getElementById(prefix+"-text").textContent=s.text||"";
-}catch(e){}
-}
-async function loadGann(){
-try{
-let r=await fetch(SB_URL+"/rest/v1/site_data?key=eq.gann&select=data",{headers:{"apikey":SB_KEY}});
-let rows=await r.json();
-let s=Array.isArray(rows)&&rows.length?rows[0].data:[STRIPPED]
-document.getElementById("gann-hourly").textContent=s.hourly||"لسه مفيش تحليل ساعة دلوقتي";
-document.getElementById("gann-daily").textContent=s.daily||"لسه مفيش تحليل يومي دلوقتي";
-document.getElementById("daily-news").textContent=s.news||"لسه مفيش خبر النهاردة";
-}catch(e){}
-}
-function fillTrade(p,s){
-let t=document.getElementById(p+"-type");
-if(!s){t.textContent="لا توجد صفقة الان";t.style.color="#fff";return;}
-t.textContent=s.direction==="BUY"?"🟢 شراء 📈":"🔴 بيع 📉";
-t.style.color=s.direction==="BUY"?"#4ade80":"#f87171";
-document.getElementById(p+"-entry").textContent=fmt(s.entry);
-document.getElementById(p+"-sl").textContent=fmt(s.sl);
-document.getElementById(p+"-tp1").textContent=fmt(s.tp1);
-document.getElementById(p+"-tp2").textContent=fmt(s.tp2);
-if(document.getElementById(p+"-tp3"))document.getElementById(p+"-tp3").textContent=fmt(s.tp3);
-document.getElementById(p+"-score").textContent=s.score?s.score+"%":"--";
-if(document.getElementById(p+"-status"))document.getElementById(p+"-status").textContent=statusAr(s.status);
-if(document.getElementById(p+"-points"))document.getElementById(p+"-points").textContent=(s.current_points>0?"+":"")+(s.current_points||0)+" نقطة";
-}
-async function loadTrades(){
-try{
-let r=await fetch(SB_URL+"/rest/v1/public_trades?select=*&order=created_at.desc&limit=50",{headers:{"apikey":SB_KEY}});
-let rows=await r.json();
-if(!Array.isArray(rows))return;
-fillTrade("scalp",rows.find(x=>x.trade_type==="scalping"));
-if(!isOwner)return;
-let open=rows.filter(x=>["open","secured","tp1","tp2"].includes(x.status));
-let profit=0;
-rows.forEach(x=>{profit+=parseFloat(["sl","closed","tp3"].includes(x.status)?(x.result_points||0):(x.current_points||0))||0;});
-document.getElementById("demo-open").textContent=open.length;
-document.getElementById("demo-profit").textContent=(profit>0?"+":"")+(profit/100).toFixed(2)+"$";
-document.getElementById("demo-balance").textContent=(10000+profit/100).toFixed(2)+"$";
-document.getElementById("demo-list").textContent=rows.length?rows.map(x=>(x.trade_type==="scalping"?"⚡ اسكالبنج ":"📈 ")+(x.direction==="BUY"?"شراء":"بيع")+" من "+fmt(x.entry)+" | "+statusAr(x.status)+" | "+((["sl","closed","tp3"].includes(x.status)?x.result_points:x.current_points)||0)+" نقطة").join("\n"):"لسه مفيش صفقات";
-}catch(e){}
-}
-document.getElementById("mine-btn").onclick=async()=>{
-let btn=document.getElementById("mine-btn"),txt=document.getElementById("mine-text");
-btn.disabled=true;btn.textContent="جاري عمل صفقتك...";
-let d=await rpc("client_trade",{p_code:currentCode});
-let s=Array.isArray(d)&&d.length?d[0]:d;
-btn.disabled=false;btn.textContent="اعمل صفقتي 🎯";
-document.getElementById("mine-type").style.display="block";
-txt.style.display="block";
-if(!s||!s.entry){document.getElementById("mine-type").textContent="مفيش صفقة مناسبة دلوقتي";txt.textContent="استنى شوية وجرب تاني.";return;}
-document.getElementById("mine-box").style.display="grid";
-fillTrade("mine",s);
-txt.textContent="التزم بالستوب، وخد هدف 1 وامّن صفقتك.";
+
+$('enter').onclick=()=>{
+  const c=$('code').value.trim().toUpperCase();
+  if(c.length<4){$('msg').textContent='دخل الكود صح الاول';return;}
+  myCode=c;
+  localStorage.setItem('nas_code',c);
+  $('msg').textContent='';
+  showApp();
 };
-function showWheel(d){
-if(!d)return;
-let p=d.points||0;
-document.getElementById("wheel-points").textContent=p+" نقطة";
-document.getElementById("wheel-left").textContent=Math.max(0,500-p)+" نقطة";
-let btn=document.getElementById("wheel-btn");
-btn.disabled=!d.can_spin;
-btn.textContent=d.can_spin?"لف العجلة 🎡":"استنى بكرة 🎡";
+$('code').addEventListener('keydown',e=>{
+  if(e.key==='Enter')$('enter').click();
+});
+
+if(myCode)showApp();
+function renderSignal(p,d){
+  if(!d)return;
+  const t=$(p+'-type');
+  t.textContent=fmt(d.type);
+  t.style.color=(d.type||'').toUpperCase().includes('SELL')||(d.type||'').includes('بيع')?'#f87171':'#4ade80';
+  t.classList.remove('new');void t.offsetWidth;t.classList.add('new');
+  $(p+'-entry').textContent=fmt(d.entry);
+  $(p+'-tp1').textContent=fmt(d.tp1);
+  $(p+'-tp2').textContent=fmt(d.tp2);
+  $(p+'-tp3').textContent=fmt(d.tp3);
+  $(p+'-sl').textContent=fmt(d.sl);
+  $(p+'-time').textContent=fmt(d.time);
+  $(p+'-note').textContent=fmt(d.note);
+  if(p==='ea')$('ea-status').textContent=fmt(d.status);
+  renderCalc(p,d);
 }
-async function loadWheel(){let d=await rpc("wheel_status",{p_code:currentCode});showWheel(Array.isArray(d)?d[0]:d);}
-document.getElementById("wheel-btn").onclick=async()=>{
-let btn=document.getElementById("wheel-btn"),res=document.getElementById("wheel-result");
-btn.disabled=true;res.textContent="العجلة بتلف... 🎡";
-let d=await rpc("wheel_spin",{p_code:currentCode});
-let s=Array.isArray(d)?d[0]:d;
-if(!s){res.textContent="حصلت مشكلة، جرب تاني";btn.disabled=false;return;}
-if(!s.ok){res.textContent=s.message||"محاولتك خلصت النهاردة";showWheel(s);return;}
-wheelDeg+=1800+(360-((s.segment||0)*45+22)-(wheelDeg%360));
-document.getElementById("wheel").style.transform="rotate("+wheelDeg+"deg)";
-setTimeout(()=>{res.textContent=s.prize_label;if(s.won_days)res.textContent+=" 🎉 كسبت 3 ايام مجانا";showWheel(s);beep();},5200);
+
+function renderCalc(p,d){
+  const box=$('calc-'+p);
+  const title=p==='gold'?'الدهب':'الاكسبرت EA';
+  const e=parseFloat(d.entry),tp=parseFloat(d.tp1),sl=parseFloat(d.sl);
+  if(isNaN(e)||isNaN(tp)||isNaN(sl)){
+    box.innerHTML='<b>'+title+'</b>لسه مفيش اشارة';return;
+  }
+  box.innerHTML='<b>'+title+'</b>'+
+    '<span class="win">الهدف الاول: '+Math.abs(tp-e).toFixed(2)+' نقطة</span><br>'+
+    '<span class="lose">وقف الخسارة: '+Math.abs(e-sl).toFixed(2)+' نقطة</span>';
+}
+
+async function loadSignals(){
+  try{
+    const r=await fetch('signals.json?t='+Date.now());
+    if(!r.ok)return;
+    const d=await r.json();
+    renderSignal('gold',d.gold);
+    renderSignal('ea',d.ea);
+  }catch(e){}
+}
+loadSignals();
+setInterval(loadSignals,15000);
+
+$('chart').innerHTML='<iframe src="https://s.tradingview.com/widgetembed/?symbol=OANDA:XAUUSD&interval=15&theme=dark&style=1&locale=ar" style="width:100%;height:100%;border:0"></iframe>';
+const prizes=['خصم 10%','خصم 20%','اسبوع مجانا','حظ اوفر','خصم 30%','شهر مجانا','خصم 15%','حظ اوفر'];
+let wheelDeg=0,wheelBusy=false;
+$('wheel-btn').onclick=()=>{
+  if(wheelBusy)return;
+  wheelBusy=true;
+  $('wheel-btn').disabled=true;
+  $('wheel-result').textContent='بنلف... 🎡';
+  const idx=Math.floor(Math.random()*prizes.length);
+  wheelDeg+=360*6+(360-idx*45-22);
+  $('wheel').style.transform='rotate('+wheelDeg+'deg)';
+  setTimeout(()=>{
+    $('wheel-result').textContent='🎉 نتيجتك: '+prizes[idx];
+    wheelBusy=false;
+    $('wheel-btn').disabled=false;
+  },5200);
 };
-function loadAll(){load("signal","v17");load("levels","levels");loadGann();loadTrades();}
-function startApp(){
-new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"15",theme:"dark",style:"1",locale:"ar",autosize:true,allow_symbol_change:true,details:true,hotlist:true,calendar:false,watchlist:["OANDA:XAUUSD","OANDA:XAGUSD","OANDA:EURUSD","OANDA:GBPUSD","OANDA:USDJPY","OANDA:AUDUSD","OANDA:USDCAD","OANDA:USDCHF","OANDA:NZDUSD","OANDA:EURGBP","OANDA:GBPJPY","OANDA:XTIUSD","OANDA:NAS100USD","OANDA:US30USD","BITSTAMP:BTCUSD"]});
-loadAll();setInterval(loadAll,5000);
+
+document.querySelectorAll('.cmdbar button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.cmdbar button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    $('ea-cmd-status').textContent='تم اختيار: '+b.textContent.trim();
+  };
+});
+
+const emojis=['😀','😂','😍','👍','🙏','🔥','💰','📈','📉','✅','❌','⚠️','🎉','❤️','👏','🤔'];
+emojis.forEach(e=>{
+  const b=document.createElement('button');
+  b.textContent=e;
+  b.onclick=()=>{$('chat-text').value+=e;$('chat-text').focus();};
+  $('emoji-bar').appendChild(b);
+});
+
+function addBubble(text,me,img){
+  const d=document.createElement('div');
+  d.className='bubble '+(me?'me':'them');
+  d.textContent=text||'';
+  if(img){
+    const i=document.createElement('img');
+    i.src=img;d.appendChild(i);
+  }
+  const s=document.createElement('small');
+  s.textContent=new Date().toLocaleTimeString('ar-EG');
+  d.appendChild(s);
+  $('thread').appendChild(d);
+  $('thread').scrollTop=$('thread').scrollHeight;
 }
+
+$('chat-send').onclick=()=>{
+  const t=$('chat-text').value.trim();
+  if(!t)return;
+  addBubble(t,true);
+  $('chat-text').value='';
+  $('chat-msg').textContent='تم ارسال رسالتك ✅';
+};
+
+$('chat-img-btn').onclick=()=>$('chat-img').click();
+$('chat-img').onchange=()=>{
+  const f=$('chat-img').files[0];
+  if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>addBubble('',true,r.result);
+  r.readAsDataURL(f);
+};
 </script>
-<script data-goatcounter="https://nasser66.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
