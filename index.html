@@ -759,5 +759,25 @@ e.textContent="احنا مش بتوع شو وهيصة، بنشتغل بصمت، 
 }
 });
 </script>
+<script>
+let eaSec=document.createElement("div");
+eaSec.className="window";eaSec.id="sec-ea";
+eaSec.innerHTML="<h2>🤖 الاكسبرت</h2><div class='type' id='ea-price'>--</div><div class='text' id='ea-stats'></div><div class='text' id='ea-trades'></div>";
+document.getElementById("app").appendChild(eaSec);
+let eaBtn=document.createElement("button");
+eaBtn.className="quickbtn";eaBtn.textContent="🤖 الاكسبرت";
+eaBtn.onclick=()=>{document.querySelectorAll(".window:not(.chartwin)").forEach(w=>w.classList.remove("open"));eaSec.classList.add("open");eaSec.scrollIntoView({behavior:"smooth"});};
+document.querySelector(".quickbtn").parentElement.appendChild(eaBtn);
+async function eaLoad(){
+try{
+let r=await fetch(SB_URL+"/rest/v1/rpc/ea_board",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:"{}"});
+let d=await r.json(),s=(d.live&&d.live.stats)||{};
+document.getElementById("ea-price").textContent=d.live?d.live.price:"--";
+document.getElementById("ea-stats").textContent="مكسب اليوم: "+(s.day_wins??"-")+" | خسارة اليوم: "+(s.day_losses??"-")+"\nمكسب الاسبوع: "+(s.week_wins??"-")+" | خسارة الاسبوع: "+(s.week_losses??"-")+"\nنقاط الاسبوع: "+(s.week_points??"-");
+document.getElementById("ea-trades").textContent=(d.trades||[]).slice(0,10).map(t=>(t.direction||t.type||"")+" | "+(t.result_points??t.current_points??0)+" نقطة").join("\n");
+}catch(e){}
+}
+eaLoad();setInterval(eaLoad,3000);
+</script>
 </body>
 </html>
