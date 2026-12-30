@@ -778,7 +778,24 @@ document.getElementById("ea-trades").textContent=(d.trades||[]).map(t=>(t.direct
 }catch(e){}
 }
 eaLoad();setInterval(eaLoad,3000);
+async function eaFill(){
+ try{
+  const {data:d}=await sb.rpc("ea_board",{p_limit:50});
+  const tr=(d&&d.trades)||[];
+  const pick=t=>tr.find(x=>x.trade_type===t);
+  const set=(id,v)=>{const e=document.getElementById(id);if(e&&v!=null&&v!=="")e.textContent=v;};
+  const fill=(p,x)=>{if(!x)return;
+   set(p+"-type",(x.direction||"")+" "+(x.symbol||""));
+   set(p+"-entry",x.entry); set(p+"-tp",x.tp1||x.tp);
+   set(p+"-sl",x.sl); set(p+"-status",x.status);
+   set(p+"-points",x.points);};
+  fill("v17",pick("normal")||tr[0]);
+  fill("levels",pick("levels")||pick("trend"));
+  fill("scalp",pick("scalping"));
+  fill("scalping",pick("scalping"));
+ }catch(e){}
+}
+eaFill(); setInterval(eaFill,5000);
 </script>
-
 </body>
 </html>
