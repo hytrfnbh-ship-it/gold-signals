@@ -759,5 +759,30 @@ e.textContent="احنا مش بتوع شو وهيصة، بنشتغل بصمت، 
 }
 });
 </script>
+<div id="ea-box" style="position:fixed;top:10px;left:10px;z-index:9999;background:#111;color:#fff;padding:12px;border-radius:10px;font-family:sans-serif;max-width:320px">
+  <div id="ea-price">جاري التحميل...</div>
+  <div id="ea-stats" style="font-size:12px;opacity:.85"></div>
+  <div id="ea-trades" style="font-size:12px;margin-top:8px"></div>
+</div>
+<script>
+async function eaLoad(){
+  try{
+    const r = await fetch(SB_URL + "/rest/v1/rpc/ea_board", {
+      method:"POST",
+      headers:{apikey:SB_KEY, Authorization:"Bearer "+SB_KEY, "Content-Type":"application/json"},
+      body:"{}"
+    });
+    const d = await r.json();
+    document.getElementById("ea-price").textContent = "السعر: " + (d.live ? d.live.price : "لا يوجد");
+    document.getElementById("ea-stats").textContent = d.live ? JSON.stringify(d.live.stats) : "";
+    document.getElementById("ea-trades").innerHTML = (d.trades||[]).map(t =>
+      "<div>" + JSON.stringify(t) + "</div>").join("");
+  }catch(e){
+    document.getElementById("ea-price").textContent = "خطأ: " + e.message;
+  }
+}
+eaLoad();
+setInterval(eaLoad, 3000);
+</script>
 </body>
 </html>
