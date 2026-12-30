@@ -774,10 +774,11 @@ let r=await fetch(SB_URL+"/rest/v1/rpc/ea_board",{method:"POST",headers:{apikey:
 let d=await r.json(),s=(d.live&&d.live.stats)||{};
 document.getElementById("ea-price").textContent=d.live?d.live.price:"--";
 document.getElementById("ea-stats").textContent="مكسب اليوم: "+(s.day_wins??"-")+" | خسارة اليوم: "+(s.day_losses??"-")+"\nمكسب الاسبوع: "+(s.week_wins??"-")+" | خسارة الاسبوع: "+(s.week_losses??"-")+"\nنقاط الاسبوع: "+(s.week_points??"-");
-document.getElementById("ea-trades").textContent=(d.trades||[]).slice(0,10).map(t=>(t.direction||t.type||"")+" | "+(t.result_points??t.current_points??0)+" نقطة").join("\n");
+document.getElementById("ea-trades").textContent=(d.trades||[]).map(t=>(t.direction==="BUY"?"🟢 شراء":"🔴 بيع")+" | الدخول "+t.entry+" | الستوب "+t.sl+" | هدف1 "+t.tp1+" | هدف2 "+t.tp2+" | هدف3 "+t.tp3+" | "+(t.result_points!=null?"النتيجة "+t.result_points+" نقطة":"النقط الحالية "+(t.current_points??0))).join("\n\n")||"لا توجد صفقات الان";
 }catch(e){}
 }
 eaLoad();setInterval(eaLoad,3000);
 </script>
+
 </body>
 </html>
