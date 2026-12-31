@@ -448,9 +448,14 @@ navigator.serviceWorker.ready.then(r=>r.showNotification("🪙 اشارة دهب
 let emojis=["😀","😂","🥰","😍","🤩","😎","🤑","🤔","😴","🥳","😡","😭","❤️","💔","💯","🔥","⭐","✨","⚡","💰","💵","🪙","📈","📉","🎯","🏆","👑","💎","🚀","🎉","✅","❌","⚠️","🛑","👍","👎","🙏","💪","🤝","👏"];
 let emojiBar=document.getElementById("emoji-bar");
 emojis.forEach(e=>{let b=document.createElement("button");b.type="button";b.textContent=e;b.onclick=()=>{let box=document.getElementById("chat-text");box.value+=e;box.focus();};emojiBar.appendChild(b);});
-document.querySelectorAll(".quickbtn").forEach(b=>{b.onclick=()=>{let box=document.getElementById("chat-text");box.value=b.dataset.q;box.focus();};});
+document.querySelectorAll(".quickbtn[data-q]").forEach(b=>{b.onclick=()=>{let box=document.getElementById("chat-text");box.value=b.dataset.q;box.focus();};});
 function updateCalc(){["v17","levels"].forEach(p=>{let s=sigData[p];let win=document.getElementById("calc-"+p+"-win"),lose=document.getElementById("calc-"+p+"-lose");let entry=parseFloat(s&&s.entry),tp=parseFloat(s&&(s.tp1||s.tp)),sl=parseFloat(s&&s.sl);if(isNaN(entry)||isNaN(tp)||isNaN(sl)||!entry){win.textContent="--";lose.textContent="--";return;}win.textContent="+"+Math.round(Math.abs(tp-entry)*100)+" نقطة";lose.textContent="-"+Math.round(Math.abs(entry-sl)*100)+" نقطة";});}
-async function rpc(name,body){let r=await fetch(SB_URL+"/rest/v1/rpc/"+name,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});return r.ok?await r.json():null;}
+async function rpc(name,body){
+let r=await fetch(SB_URL+"/rest/v1/rpc/"+name,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
+if(!r.ok)return null;
+let txt=await r.text();
+return txt?JSON.parse(txt):true;
+}
 async function checkCode(code){let d=await rpc("check_code",{p_code:code.trim().toUpperCase()});return Array.isArray(d)&&d.length?d[0]:null;}
 function makeWatermark(name){let wm=document.getElementById("wm");wm.innerHTML="";for(let y=0;y<6;y++)for(let x=0;x<3;x++){let s=document.createElement("span");s.textContent=name+" • NAS";s.style.top=(y*18+4)+"%";s.style.left=(x*38+2)+"%";wm.appendChild(s);}wm.style.display="block";}
 function openApp(user){
@@ -774,28 +779,10 @@ let r=await fetch(SB_URL+"/rest/v1/rpc/ea_board",{method:"POST",headers:{apikey:
 let d=await r.json(),s=(d.live&&d.live.stats)||{};
 document.getElementById("ea-price").textContent=d.live?d.live.price:"--";
 document.getElementById("ea-stats").textContent="مكسب اليوم: "+(s.day_wins??"-")+" | خسارة اليوم: "+(s.day_losses??"-")+"\nمكسب الاسبوع: "+(s.week_wins??"-")+" | خسارة الاسبوع: "+(s.week_losses??"-")+"\nنقاط الاسبوع: "+(s.week_points??"-");
-document.getElementById("ea-trades").textContent=(d.trades||[]).map(t=>(t.direction==="BUY"?"🟢 شراء":"🔴 بيع")+" | الدخول "+t.entry+" | الستوب "+t.sl+" | هدف1 "+t.tp1+" | هدف2 "+t.tp2+" | هدف3 "+t.tp3+" | "+(t.result_points!=null?"النتيجة "+t.result_points+" نقطة":"النقط الحالية "+(t.current_points??0))).join("\n\n")||"لا توجد صفقات الان";
+document.getElementById("ea-trades").textContent=(d.trades||[]).map(t=>(t.direction==="BUY"?"🟢 شراء":"🔴 بيع")+" | الدخول "+(t.entry??"--")+" | الستوب "+(t.sl??"--")+" | هدف1 "+(t.tp1??"--")+" | هدف2 "+(t.tp2??"--")+" | هدف3 "+(t.tp3??"--")+" | "+(t.result_points!=null?"النتيجة "+t.result_points+" نقطة":"النقط الحالية "+(t.current_points??0))).join("\n\n")||"لا توجد صفقات الان";
 }catch(e){}
 }
 eaLoad();setInterval(eaLoad,3000);
-async function eaFill(){
- try{
-  const {data:d}=await sb.rpc("ea_board",{p_limit:50});
-  const tr=(d&&d.trades)||[];
-  const pick=t=>tr.find(x=>x.trade_type===t);
-  const set=(id,v)=>{const e=document.getElementById(id);if(e&&v!=null&&v!=="")e.textContent=v;};
-  const fill=(p,x)=>{if(!x)return;
-   set(p+"-type",(x.direction||"")+" "+(x.symbol||""));
-   set(p+"-entry",x.entry); set(p+"-tp",x.tp1||x.tp);
-   set(p+"-sl",x.sl); set(p+"-status",x.status);
-   set(p+"-points",x.points);};
-  fill("v17",pick("normal")||tr[0]);
-  fill("levels",pick("levels")||pick("trend"));
-  fill("scalp",pick("scalping"));
-  fill("scalping",pick("scalping"));
- }catch(e){}
-}
-eaFill(); setInterval(eaFill,5000);
 </script>
 </body>
 </html>
