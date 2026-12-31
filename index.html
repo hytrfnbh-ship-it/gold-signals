@@ -13,19 +13,32 @@ body{margin:0;min-height:100vh;color:#fff;background:linear-gradient(rgba(6,22,3
 #banner .year{font-size:52px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#fff,#ffd54f,#fff,#4fc3f7,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.5s linear infinite,float 2.2s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes shine{to{background-position:200% 0}}
-.actions{display:flex;gap:12px;margin-bottom:14px}
-.actions a{flex:1;text-align:center;color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:20px 6px;border-radius:26px;background:rgba(10,30,45,.45);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.actions a span{display:block;font-size:26px;margin-bottom:8px}
 #login .box{text-align:center;padding:24px 20px;border-radius:28px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 #login h1{margin:0 0 16px;font-size:34px}
 #login input{width:100%;padding:16px;border-radius:18px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:18px;text-align:center;outline:none;margin-bottom:12px}
 #login input::placeholder{color:rgba(255,255,255,.85)}
 #login button,.logout{width:100%;padding:16px;border-radius:18px;border:0;background:#fff;color:#0a2233;font-size:18px;font-weight:900;cursor:pointer}
+#login a{display:block;margin-top:12px;color:#fff;font-weight:800;font-size:17px;text-decoration:none;padding:16px;border-radius:18px;background:rgba(10,30,45,.45);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .page{display:none;padding:14px 14px 120px}
 .page.active{display:block}
 .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:10px;margin-bottom:16px;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 #chart{height:520px;border-radius:18px;overflow:hidden;background:#fff}
 .logout{background:rgba(255,23,68,.25);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.chat{padding:14px}
+.chat h3{margin:0 0 4px}
+.chat small{opacity:.75}
+#msgs{height:320px;overflow:auto;margin:14px 0;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.14);line-height:1.5;word-break:break-word}
+.msg.me{align-self:flex-start;background:#fff;color:#0a2233;font-weight:700}
+.msg img{max-width:100%;border-radius:14px;display:block}
+.mention{color:#ffd54f;font-weight:900}
+.msg.me .mention{color:#0277bd}
+#emojis{display:none;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#emojis button{font-size:24px;background:rgba(255,255,255,.12);border:0;border-radius:14px;padding:6px 10px}
+.chatbar{display:flex;gap:8px;align-items:center}
+.chatbar input[type=text]{flex:1;min-width:0;padding:14px;border-radius:20px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:16px;outline:none}
+.chatbar button{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px}
+.chatbar .send{background:#fff;color:#0a2233;font-weight:900}
 nav{position:fixed;bottom:18px;right:14px;left:14px;height:78px;z-index:10;display:flex;justify-content:space-around;align-items:center;background:rgba(20,40,55,.55);border:1px solid rgba(255,255,255,.18);border-radius:40px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 nav button{background:none;border:0;color:#fff;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 8px;border-radius:28px}
 nav button svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -36,14 +49,12 @@ nav button.active{background:rgba(255,255,255,.16)}
 
 <div id="login">
 <div id="banner"><div class="txt">كل سنة وانتو طيبين</div><div class="year">2027</div></div>
-<div class="actions">
-<a href="https://t.me/NasGoldRadar2026Bot" target="_blank"><span>✈</span>تلجرام البوت</a>
-<a href="https://www.startrader.com/live-account/?affid=MzQ0OTEyMDk=&ibpRebateCode=MzQ0OTEyMDlTVDEwNDc3" target="_blank"><span>✎</span>تسجيل الوكالة</a>
-</div>
 <div class="box">
 <h1>NAS</h1>
 <input id="code" type="text" placeholder="رقم الدخول">
 <button onclick="enter()">تسجيل الدخول</button>
+<a href="https://t.me/NasGoldRadar2026Bot" target="_blank">✈ تلجرام البوت</a>
+<a href="https://www.startrader.com/live-account/?affid=MzQ0OTEyMDk=&ibpRebateCode=MzQ0OTEyMDlTVDEwNDc3" target="_blank">✎ إنشاء حساب</a>
 </div>
 </div>
 
@@ -54,7 +65,22 @@ nav button.active{background:rgba(255,255,255,.16)}
 <section class="page" id="incomplete"><div id="events"></div></section>
 <section class="page" id="page3"></section>
 <section class="page" id="page4"></section>
-<section class="page" id="page5"><div class="card"><button class="logout" onclick="logout()">تسجيل خروج</button></div></section>
+<section class="page" id="page5">
+<div class="card chat">
+<h3>💬 دردشة المالك</h3><small>محادثة خاصة بينك وبين المالك بس</small>
+<div id="msgs"></div>
+<div id="emojis"></div>
+<div class="chatbar">
+<button onclick="toggleEmojis()">😀</button>
+<button onclick="mention()">@</button>
+<button onclick="photo.click()">🖼</button>
+<input type="file" id="photo" accept="image/*" hidden onchange="sendPhoto(this)">
+<input type="text" id="msgText" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter')sendMsg()">
+<button class="send" onclick="sendMsg()">➤</button>
+</div>
+</div>
+<div class="card"><button class="logout" onclick="logout()">تسجيل خروج</button></div>
+</section>
 
 <nav>
 <button class="active" onclick="show('home',this)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>الرئيسية</button>
@@ -72,6 +98,14 @@ function enter(){if(!code.value.trim()){alert('اكتب رقم الدخول');re
 function logout(){localStorage.removeItem('nas_login');location.reload();}
 new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"15",timezone:"Africa/Cairo",theme:"light",style:"1",locale:"ar",autosize:true,allow_symbol_change:true,overrides:{"mainSeriesProperties.candleStyle.upColor":"#00c853","mainSeriesProperties.candleStyle.downColor":"#ff1744","mainSeriesProperties.candleStyle.borderUpColor":"#00c853","mainSeriesProperties.candleStyle.borderDownColor":"#ff1744","mainSeriesProperties.candleStyle.wickUpColor":"#00c853","mainSeriesProperties.candleStyle.wickDownColor":"#ff1744","paneProperties.background":"#ffffff","paneProperties.backgroundType":"solid","scalesProperties.textColor":"#000000","scalesProperties.lineColor":"#000000","paneProperties.vertGridProperties.color":"rgba(0,0,0,.08)","paneProperties.horzGridProperties.color":"rgba(0,0,0,.08)"}});
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+const EMO=['😀','😂','😍','🔥','👍','❤️','🙏','💪','📈','📉','💰','🚀','😎','🤔','👏','🎉'];
+emojis.innerHTML=EMO.map(e=>`<button onclick="msgText.value+='${e}';msgText.focus()">${e}</button>`).join('');
+function toggleEmojis(){emojis.style.display=emojis.style.display==='flex'?'none':'flex';}
+function mention(){msgText.value+=' @المالك ';msgText.focus();}
+function addMsg(html,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function sendMsg(){const t=msgText.value.trim();if(!t)return;addMsg(t.replace(/</g,'&lt;').replace('@المالك','<span class="mention">@المالك</span>'),true);msgText.value='';}
+function sendPhoto(i){if(!i.files[0])return;const r=new FileReader();r.onload=e=>addMsg(`<img src="${e.target.result}">`,true);r.readAsDataURL(i.files[0]);i.value='';}
+addMsg('أهلاً بيك في NAS 👋 اكتب رسالتك هنا والمالك هيرد عليك.',false);
 </script>
 </body>
 </html>
