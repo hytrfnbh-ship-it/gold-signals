@@ -393,5 +393,18 @@ renderProfile();
 setInterval(loadOwnerAvatar, 3000);
 },500);
 </script>
+<script>
+let newsSec=document.getElementById("sec-news");
+if(!newsSec){
+newsSec=document.createElement("div");
+newsSec.className="window";newsSec.id="sec-news";
+newsSec.innerHTML="<h2>📰 الخبر اليوم</h2><div class='text' id='daily-news'>لسه مفيش خبر النهاردة</div>";
+document.getElementById("app").appendChild(newsSec);
+}
+let newsBtn=document.createElement("button");
+newsBtn.className="quickbtn";newsBtn.textContent="📰 الأخبار";
+newsBtn.onclick=()=>{document.querySelectorAll(".window:not(.chartwin)").forEach(w=>w.classList.remove("open"));newsSec.classList.add("open");newsSec.scrollIntoView({behavior:"smooth"});};
+document.querySelector(".quickbtn").parentElement.appendChild(newsBtn);
+</script>
 </body>
 </html>
