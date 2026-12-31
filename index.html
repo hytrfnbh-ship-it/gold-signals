@@ -107,5 +107,18 @@ function sendMsg(){const t=msgText.value.trim();if(!t)return;addMsg(t.replace(/<
 function sendPhoto(i){if(!i.files[0])return;const r=new FileReader();r.onload=e=>addMsg(`<img src="${e.target.result}">`,true);r.readAsDataURL(i.files[0]);i.value='';}
 addMsg('أهلاً بيك في NAS 👋 اكتب رسالتك هنا والمالك هيرد عليك.',false);
 </script>
+const OWNER_CODE='NAS-OWNER';
+const st=document.createElement('style');
+st.textContent=`#ownerBtn{display:none;width:100%;padding:16px;border-radius:18px;border:1px solid rgba(255,213,79,.5);background:rgba(255,213,79,.16);color:#fff;font-size:18px;font-weight:900;margin-bottom:16px}#clients{display:none;padding:14px}.client{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.08);margin-bottom:10px}.dot{width:14px;height:14px;border-radius:50%;background:#9e9e9e;flex:none}.dot.on{background:#00e676;box-shadow:0 0 10px #00e676}.client b{flex:1}.client small{opacity:.75}`;
+document.head.appendChild(st);
+const ob=document.createElement('button');ob.id='ownerBtn';ob.textContent='👑 العملاء';
+const cp=document.createElement('div');cp.className='card';cp.id='clients';cp.innerHTML='<h3>العملاء</h3><div id="clientList"></div>';
+page5.prepend(cp);page5.prepend(ob);
+if(localStorage.getItem('nas_login')===OWNER_CODE)ob.style.display='block';
+const CLIENTS=[];
+ob.onclick=()=>{
+cp.style.display=cp.style.display==='block'?'none':'block';
+clientList.innerHTML=CLIENTS.length?CLIENTS.map(c=>`<div class="client"><span class="dot ${c.online?'on':''}"></span><b>${c.name}</b><small>${c.online?'فاتح دلوقتي':'قافل'}</small></div>`).join(''):'<p>لسه مفيش عملاء، هيظهروا هنا أول ما نربط Firebase.</p>';
+};
 </body>
 </html>
