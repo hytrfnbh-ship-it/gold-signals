@@ -218,30 +218,63 @@ function openClient(c,n){
 }
 // صورة الملف واسم العميل
 const prof=document.createElement('div');
-prof.style.cssText='position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:8px;flex-direction:row-reverse';
-prof.innerHTML='<div id="avatar" style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ffd54f,#ff8f00);color:#0a2233;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.5)">؟</div><b id="profName" style="font-size:15px"></b>';
+prof.style.cssText='position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:8px;flex-direction:row-reverse;z-index:5';
+prof.innerHTML='<div id="avatar" title="غيّر صورتك" style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ffd54f,#ff8f00);background-size:cover;background-position:center;color:#0a2233;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.5);cursor:pointer">؟</div><b id="profName" style="font-size:15px"></b>';
 document.querySelector('.chat').style.position='relative';
 document.querySelector('.chat').appendChild(prof);
 
-let myName='';
+let myName='',myAvatar='',ownerAvatar='',lastThread='';
 async function loadMyName(){
   if(isOwner||!myCode)return;
   try{
-    const rows=await sbGet('clients?code=eq.'+encodeURIComponent(myCode)+'&select=*');
-    if(rows[0]){
-      const c=rows[0];
-      myName=c.name||c.client_name||c.full_name||c.username||c['الاسم']||'';
-      if(!myName)myName=Object.values(c).find(v=>typeof v==='string'&&v!==myCode&&v.length>1&&!v.includes('-'))||'';
-      threadName=myName;
-    }
+    const rows=await sbGet('clients?code=eq.'+encodeURIComponent(myCode)+'&select=name,avatar');
+    if(rows[0]){myName=rows[0].name||'';myAvatar=rows[0].avatar||'';threadName=myName;}
   }catch(e){console.log(e);}
 }
 loadMyName();
 
+async function loadOwnerAvatar(){
+  if(!isOwner||!threadName||threadName===lastThread)return;
+  lastThread=threadName;ownerAvatar='';
+  try{
+    const rows=await sbGet('clients?name=eq.'+encodeURIComponent(threadName)+'&select=avatar');
+    if(rows[0])ownerAvatar=rows[0].avatar||'';
+  }catch(e){console.log(e);}
+}
+
+avatar.onclick=()=>{
+  if(isOwner)return;
+  const inp=document.createElement('input');
+  inp.type='file';inp.accept='image/*';
+  inp.onchange=()=>{
+    const f=inp.files[0];if(!f)return;
+    const img=new Image();
+    img.onload=async()=>{
+      const cv=document.createElement('canvas');cv.width=cv.height=256;
+      const x=cv.getContext('2d');
+      const s=Math.min(img.width,img.height);
+      x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);
+      myAvatar=cv.toDataURL('image/jpeg',.8);
+      try{
+        await fetch(SB_URL+'/rest/v1/clients?code=eq.'+encodeURIComponent(myCode),{
+          method:'PATCH',
+          headers:{...SBH,'Content-Type':'application/json',Prefer:'return=minimal'},
+          body:JSON.stringify({avatar:myAvatar})
+        });
+      }catch(e){console.log(e);}
+    };
+    img.src=URL.createObjectURL(f);
+  };
+  inp.click();
+};
+
 setInterval(()=>{
+  loadOwnerAvatar();
   const n=isOwner?(threadName||'المالك'):(myName||myCode);
+  const pic=isOwner?ownerAvatar:myAvatar;
   profName.textContent=n;
-  avatar.textContent=(n||'؟').trim()[0]||'؟';
+  if(pic){avatar.style.backgroundImage='url('+pic+')';avatar.textContent='';}
+  else{avatar.style.backgroundImage='';avatar.textContent=(n||'؟').trim()[0]||'؟';}
 },500);
 </script>
 </body>
