@@ -112,9 +112,15 @@ let lastCount=-1;
 if(myCode)login.style.display='none';
 if(new Date()>new Date('2027-01-15T23:59:59'))banner.remove();
 
-function enter(){
+async function enter(){
   const v=code.value.trim();
-  if(!v){alert('اكتب رقم الدخول');return;}
+  if(!v){alert('اكتب رقم العميل');return;}
+  if(v!==OWNER_CODE){
+    try{
+      const rows=await sbGet('clients?code=eq.'+encodeURIComponent(v)+'&select=code');
+      if(!rows.length){alert('الكود ده مش موجود');return;}
+    }catch(e){alert('حصلت مشكلة، جرّب تاني');return;}
+  }
   localStorage.setItem('nas_login',v);
   myCode=v;isOwner=v===OWNER_CODE;
   threadCode=isOwner?'':v;lastCount=-1;
