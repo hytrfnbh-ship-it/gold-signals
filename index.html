@@ -239,11 +239,13 @@ async function loadMyName(){
 }
 loadMyName();
 
+let lastAvatarCheck=0;
 async function loadOwnerAvatar(){
-  if(!isOwner||!threadName||threadName===lastThread)return;
-  lastThread=threadName;ownerAvatar='';
+  if(!isOwner||!threadCode)return;
+  if(Date.now()-lastAvatarCheck<5000)return;
+  lastAvatarCheck=Date.now();
   try{
-    const rows=await sbGet('clients?name=eq.'+encodeURIComponent(threadName)+'&select=avatar');
+    const rows=await sbGet('clients?code=eq.'+encodeURIComponent(threadCode)+'&select=avatar');
     if(rows[0])ownerAvatar=rows[0].avatar||'';
   }catch(e){console.log(e);}
 }
