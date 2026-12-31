@@ -43,6 +43,11 @@ nav{position:fixed;bottom:18px;right:14px;left:14px;height:78px;z-index:10;displ
 nav button{background:none;border:0;color:#fff;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 8px;border-radius:28px}
 nav button svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button.active{background:rgba(255,255,255,.16)}
+#ownerBtn{display:none;width:100%;padding:16px;border-radius:18px;border:1px solid rgba(255,213,79,.5);background:rgba(255,213,79,.16);color:#fff;font-size:18px;font-weight:900;margin-bottom:16px}
+#clients{display:none;padding:14px}
+.client{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.08);margin-bottom:10px;cursor:pointer}
+.client b{flex:1}
+.client small{opacity:.75}
 </style>
 </head>
 <body>
@@ -66,8 +71,10 @@ nav button.active{background:rgba(255,255,255,.16)}
 <section class="page" id="page3"></section>
 <section class="page" id="page4"></section>
 <section class="page" id="page5">
+<button id="ownerBtn" onclick="toggleClients()">👑 العملاء</button>
+<div class="card" id="clients"><h3>العملاء</h3><div id="clientList">جاري التحميل...</div></div>
 <div class="card chat">
-<h3>💬 دردشة المالك</h3><small>محادثة خاصة بينك وبين المالك بس</small>
+<h3 id="chatTitle">💬 دردشة المالك</h3><small id="chatSub">محادثة خاصة بينك وبين المالك بس</small>
 <div id="msgs"></div>
 <div id="emojis"></div>
 <div class="chatbar">
@@ -92,33 +99,123 @@ nav button.active{background:rgba(255,255,255,.16)}
 
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-if(localStorage.getItem('nas_login'))login.style.display='none';
+const OWNER_CODE='NAS@666';
+const SB_URL='https://qbkkaycpwxxpwabwvopr.supabase.co';
+const SB_KEY='sb_publishable_-OBVJlHzrP5UEWGQJUZfhA_EF4HjdgZ';
+const SBH={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};
+let myCode=localStorage.getItem('nas_login')||'';
+let isOwner=myCode===OWNER_CODE;
+let threadCode=isOwner?'':myCode;
+let threadName='';
+let lastCount=-1;
+
+if(myCode)login.style.display='none';
 if(new Date()>new Date('2027-01-15T23:59:59'))banner.remove();
-function enter(){if(!code.value.trim()){alert('اكتب رقم الدخول');return;}localStorage.setItem('nas_login',code.value.trim());login.style.display='none';if(code.value.trim()===OWNER_CODE)ob.style.display='block';}
+
+function enter(){
+  const v=code.value.trim();
+  if(!v){alert('اكتب رقم الدخول');return;}
+  localStorage.setItem('nas_login',v);
+  myCode=v;isOwner=v===OWNER_CODE;
+  threadCode=isOwner?'':v;lastCount=-1;
+  login.style.display='none';
+  setupOwner();loadMsgs();
+}
 function logout(){localStorage.removeItem('nas_login');location.reload();}
+function setupOwner(){ownerBtn.style.display=isOwner?'block':'none';}
+setupOwner();
+
 new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"15",timezone:"Africa/Cairo",theme:"light",style:"1",locale:"ar",autosize:true,allow_symbol_change:true,overrides:{"mainSeriesProperties.candleStyle.upColor":"#00c853","mainSeriesProperties.candleStyle.downColor":"#ff1744","mainSeriesProperties.candleStyle.borderUpColor":"#00c853","mainSeriesProperties.candleStyle.borderDownColor":"#ff1744","mainSeriesProperties.candleStyle.wickUpColor":"#00c853","mainSeriesProperties.candleStyle.wickDownColor":"#ff1744","paneProperties.background":"#ffffff","paneProperties.backgroundType":"solid","scalesProperties.textColor":"#000000","scalesProperties.lineColor":"#000000","paneProperties.vertGridProperties.color":"rgba(0,0,0,.08)","paneProperties.horzGridProperties.color":"rgba(0,0,0,.08)"}});
-function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(id==='page5')loadMsgs();}
+
 const EMO=['😀','😂','😍','🔥','👍','❤️','🙏','💪','📈','📉','💰','🚀','😎','🤔','👏','🎉'];
 emojis.innerHTML=EMO.map(e=>`<button onclick="msgText.value+='${e}';msgText.focus()">${e}</button>`).join('');
 function toggleEmojis(){emojis.style.display=emojis.style.display==='flex'?'none':'flex';}
 function mention(){msgText.value+=' @المالك ';msgText.focus();}
-function addMsg(html,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
-function sendMsg(){const t=msgText.value.trim();if(!t)return;addMsg(t.replace(/</g,'&lt;').replace('@المالك','<span class="mention">@المالك</span>'),true);msgText.value='';}
-function sendPhoto(i){if(!i.files[0])return;const r=new FileReader();r.onload=e=>addMsg(`<img src="${e.target.result}">`,true);r.readAsDataURL(i.files[0]);i.value='';}
-addMsg('أهلاً بيك في NAS 👋 اكتب رسالتك هنا والمالك هيرد عليك.',false);
-const OWNER_CODE='NAS@666';
-const st=document.createElement('style');
-st.textContent=`#ownerBtn{display:none;width:100%;padding:16px;border-radius:18px;border:1px solid rgba(255,213,79,.5);background:rgba(255,213,79,.16);color:#fff;font-size:18px;font-weight:900;margin-bottom:16px}#clients{display:none;padding:14px}.client{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.08);margin-bottom:10px}.dot{width:14px;height:14px;border-radius:50%;background:#9e9e9e;flex:none}.dot.on{background:#00e676;box-shadow:0 0 10px #00e676}.client b{flex:1}.client small{opacity:.75}`;
-document.head.appendChild(st);
-const ob=document.createElement('button');ob.id='ownerBtn';ob.textContent='👑 العملاء';
-const cp=document.createElement('div');cp.className='card';cp.id='clients';cp.innerHTML='<h3>العملاء</h3><div id="clientList"></div>';
-page5.prepend(cp);page5.prepend(ob);
-if(localStorage.getItem('nas_login')===OWNER_CODE)ob.style.display='block';
-const CLIENTS=[];
-ob.onclick=()=>{
-cp.style.display=cp.style.display==='block'?'none':'block';
-clientList.innerHTML=CLIENTS.length?CLIENTS.map(c=>`<div class="client"><span class="dot ${c.online?'on':''}"></span><b>${c.name}</b><small>${c.online?'فاتح دلوقتي':'قافل'}</small></div>`).join(''):'<p>لسه مفيش عملاء، هيظهروا هنا أول ما نربط Firebase.</p>';
-};
+function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace('@المالك','<span class="mention">@المالك</span>');}
+
+async function sbGet(q){
+  const r=await fetch(SB_URL+'/rest/v1/'+q,{headers:SBH});
+  if(!r.ok)throw new Error(await r.text());
+  return r.json();
+}
+async function sbInsert(row){
+  const r=await fetch(SB_URL+'/rest/v1/chat_messages',{method:'POST',headers:{...SBH,'Prefer':'return=representation'},body:JSON.stringify(row)});
+  if(!r.ok)throw new Error(await r.text());
+  return r.json();
+}
+
+async function loadMsgs(){
+  if(!myCode)return;
+  if(isOwner&&!threadCode){
+    msgs.innerHTML='<div class="msg">دوس 👑 العملاء واختار عميل عشان تفتح محادثته.</div>';
+    return;
+  }
+  try{
+    const rows=await sbGet('chat_messages?code=eq.'+encodeURIComponent(threadCode)+'&order=created_at.asc');
+    if(rows.length===lastCount)return;
+    lastCount=rows.length;
+    msgs.innerHTML=rows.length?rows.map(m=>{
+      const me=isOwner?m.sender==='owner':m.sender!=='owner';
+      const body=m.image_url?`<img src="${m.image_url}">`+esc(m.message):esc(m.message);
+      return `<div class="msg${me?' me':''}">${body}</div>`;
+    }).join(''):'<div class="msg">أهلاً بيك في NAS 👋 اكتب رسالتك هنا والمالك هيرد عليك.</div>';
+    msgs.scrollTop=msgs.scrollHeight;
+  }catch(e){console.log(e);}
+}
+setInterval(loadMsgs,3000);
+loadMsgs();
+
+async function sendMsg(){
+  const t=msgText.value.trim();
+  if(!t)return;
+  if(isOwner&&!threadCode){alert('اختار عميل الأول من 👑 العملاء');return;}
+  msgText.value='';
+  try{
+    await sbInsert({client_name:isOwner?'المالك':(threadName||myCode),code:threadCode,message:t,sender:isOwner?'owner':'client'});
+    lastCount=-1;loadMsgs();
+  }catch(e){alert('الرسالة ما اتبعتتش، جرّب تاني');msgText.value=t;}
+}
+
+function sendPhoto(i){
+  if(!i.files[0])return;
+  if(isOwner&&!threadCode){alert('اختار عميل الأول من 👑 العملاء');i.value='';return;}
+  const img=new Image();
+  img.onload=async()=>{
+    const s=Math.min(1,800/img.width);
+    const c=document.createElement('canvas');
+    c.width=img.width*s;c.height=img.height*s;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    try{
+      await sbInsert({client_name:isOwner?'المالك':(threadName||myCode),code:threadCode,message:'',image_url:c.toDataURL('image/jpeg',.7),sender:isOwner?'owner':'client'});
+      lastCount=-1;loadMsgs();
+    }catch(e){alert('الصورة ما اتبعتتش');}
+  };
+  img.src=URL.createObjectURL(i.files[0]);
+  i.value='';
+}
+
+async function toggleClients(){
+  clients.style.display=clients.style.display==='block'?'none':'block';
+  if(clients.style.display==='none')return;
+  clientList.innerHTML='جاري التحميل...';
+  try{
+    const rows=await sbGet('chat_messages?select=client_name,code,sender,created_at&order=created_at.desc');
+    const seen={};
+    rows.forEach(m=>{if(m.sender!=='owner'&&m.code&&!seen[m.code])seen[m.code]=m;});
+    const list=Object.values(seen);
+    clientList.innerHTML=list.length?list.map(m=>
+      `<div class="client" onclick="openClient('${m.code.replace(/'/g,"\\'")}','${(m.client_name||'').replace(/'/g,"\\'")}')"><b>${esc(m.client_name||m.code)}</b><small>${esc(m.code)}</small></div>`
+    ).join(''):'<p>لسه مفيش عملاء بعتوا رسايل.</p>';
+  }catch(e){clientList.innerHTML='<p>معرفتش أجيب العملاء، جرّب تاني.</p>';}
+}
+function openClient(c,n){
+  threadCode=c;threadName=n;lastCount=-1;
+  chatTitle.textContent='💬 '+(n||c);
+  chatSub.textContent='محادثتك مع العميل ده بس';
+  clients.style.display='none';
+  loadMsgs();
+}
 </script>
 </body>
 </html>
