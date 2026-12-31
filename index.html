@@ -216,6 +216,33 @@ function openClient(c,n){
   clients.style.display='none';
   loadMsgs();
 }
+// صورة الملف واسم العميل
+const prof=document.createElement('div');
+prof.style.cssText='position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:8px;flex-direction:row-reverse';
+prof.innerHTML='<div id="avatar" style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ffd54f,#ff8f00);color:#0a2233;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.5)">؟</div><b id="profName" style="font-size:15px"></b>';
+document.querySelector('.chat').style.position='relative';
+document.querySelector('.chat').appendChild(prof);
+
+let myName='';
+async function loadMyName(){
+  if(isOwner||!myCode)return;
+  try{
+    const rows=await sbGet('clients?code=eq.'+encodeURIComponent(myCode)+'&select=*');
+    if(rows[0]){
+      const c=rows[0];
+      myName=c.name||c.client_name||c.full_name||c.username||c['الاسم']||'';
+      if(!myName)myName=Object.values(c).find(v=>typeof v==='string'&&v!==myCode&&v.length>1&&!v.includes('-'))||'';
+      threadName=myName;
+    }
+  }catch(e){console.log(e);}
+}
+loadMyName();
+
+setInterval(()=>{
+  const n=isOwner?(threadName||'المالك'):(myName||myCode);
+  profName.textContent=n;
+  avatar.textContent=(n||'؟').trim()[0]||'؟';
+},500);
 </script>
 </body>
 </html>
