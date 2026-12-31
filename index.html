@@ -53,7 +53,7 @@ nav button.active{background:rgba(255,255,255,.16)}
 <h1>NAS</h1>
 <input id="code" type="text" placeholder="رقم الدخول">
 <button onclick="enter()">تسجيل الدخول</button>
-<a href="https://t.me/NasGoldRadar2026Bot" target="_blank">✈ تلجرام </a>
+<a href="https://t.me/NasGoldRadar2026Bot" target="_blank">✈ تلجرام البوت</a>
 <a href="https://www.startrader.com/live-account/?affid=MzQ0OTEyMDk=&ibpRebateCode=MzQ0OTEyMDlTVDEwNDc3" target="_blank">✎ إنشاء حساب</a>
 </div>
 </div>
@@ -94,7 +94,7 @@ nav button.active{background:rgba(255,255,255,.16)}
 <script>
 if(localStorage.getItem('nas_login'))login.style.display='none';
 if(new Date()>new Date('2027-01-15T23:59:59'))banner.remove();
-function enter(){if(!code.value.trim()){alert('اكتب رقم الدخول');return;}localStorage.setItem('nas_login',code.value.trim());login.style.display='none';}
+function enter(){if(!code.value.trim()){alert('اكتب رقم الدخول');return;}localStorage.setItem('nas_login',code.value.trim());login.style.display='none';if(code.value.trim()===OWNER_CODE)ob.style.display='block';}
 function logout(){localStorage.removeItem('nas_login');location.reload();}
 new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"15",timezone:"Africa/Cairo",theme:"light",style:"1",locale:"ar",autosize:true,allow_symbol_change:true,overrides:{"mainSeriesProperties.candleStyle.upColor":"#00c853","mainSeriesProperties.candleStyle.downColor":"#ff1744","mainSeriesProperties.candleStyle.borderUpColor":"#00c853","mainSeriesProperties.candleStyle.borderDownColor":"#ff1744","mainSeriesProperties.candleStyle.wickUpColor":"#00c853","mainSeriesProperties.candleStyle.wickDownColor":"#ff1744","paneProperties.background":"#ffffff","paneProperties.backgroundType":"solid","scalesProperties.textColor":"#000000","scalesProperties.lineColor":"#000000","paneProperties.vertGridProperties.color":"rgba(0,0,0,.08)","paneProperties.horzGridProperties.color":"rgba(0,0,0,.08)"}});
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
@@ -106,8 +106,7 @@ function addMsg(html,me){const d=document.createElement('div');d.className='msg'
 function sendMsg(){const t=msgText.value.trim();if(!t)return;addMsg(t.replace(/</g,'&lt;').replace('@المالك','<span class="mention">@المالك</span>'),true);msgText.value='';}
 function sendPhoto(i){if(!i.files[0])return;const r=new FileReader();r.onload=e=>addMsg(`<img src="${e.target.result}">`,true);r.readAsDataURL(i.files[0]);i.value='';}
 addMsg('أهلاً بيك في NAS 👋 اكتب رسالتك هنا والمالك هيرد عليك.',false);
-</script>
-const OWNER_CODE='NAS-OWNER';
+const OWNER_CODE='NAS@666';
 const st=document.createElement('style');
 st.textContent=`#ownerBtn{display:none;width:100%;padding:16px;border-radius:18px;border:1px solid rgba(255,213,79,.5);background:rgba(255,213,79,.16);color:#fff;font-size:18px;font-weight:900;margin-bottom:16px}#clients{display:none;padding:14px}.client{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.08);margin-bottom:10px}.dot{width:14px;height:14px;border-radius:50%;background:#9e9e9e;flex:none}.dot.on{background:#00e676;box-shadow:0 0 10px #00e676}.client b{flex:1}.client small{opacity:.75}`;
 document.head.appendChild(st);
@@ -120,5 +119,6 @@ ob.onclick=()=>{
 cp.style.display=cp.style.display==='block'?'none':'block';
 clientList.innerHTML=CLIENTS.length?CLIENTS.map(c=>`<div class="client"><span class="dot ${c.online?'on':''}"></span><b>${c.name}</b><small>${c.online?'فاتح دلوقتي':'قافل'}</small></div>`).join(''):'<p>لسه مفيش عملاء، هيظهروا هنا أول ما نربط Firebase.</p>';
 };
+</script>
 </body>
 </html>
