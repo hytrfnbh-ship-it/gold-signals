@@ -445,6 +445,22 @@ async function saveNewTrader(){
   }catch(e){alert('ما اتحفظتش: '+e.message);}
 }
 loadNewTrader();
+// تحذير الاستوب في المكتب
+const warnBox=document.createElement('div');
+warnBox.className='card';
+warnBox.style.padding='20px';
+warnBox.innerHTML=`
+<h2 style="text-align:center;margin:0 0 12px;color:#ffd54f">⚠️ تحذير مهم</h2>
+<div style="white-space:pre-wrap;line-height:2;font-size:18px;font-weight:700">عدم الالتزام بالاستوب هو أسرع طريق لخسارة حسابك.
+
+الاستوب مش اختيار، الاستوب حماية.
+لو حرّكت الاستوب عشان الصفقة خسرانة، انت كده بتزوّد الخسارة بإيدك.
+ولو دخلت من غير استوب، حركة واحدة قوية ممكن تطلّعك بره السوق.
+
+خسارة صغيرة وانت ملتزم، أحسن من خسارة كبيرة وانت بتكابر.
+اللي بيحترم الاستوب بيكمّل، واللي بيكسّره السوق بيكسّره.</div>
+`;
+document.getElementById('page3').appendChild(warnBox);
 </script>
 </body>
 </html>
