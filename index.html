@@ -122,7 +122,42 @@ window.addEventListener('load', ()=>{
 <button onclick="show('page5',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg>الملف</button>
 </nav>
 
-<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+window.addEventListener('load', ()=>{
+  document.querySelectorAll('iframe').forEach(f=>{
+    if(f.src.includes('tradingview')) f.parentElement.style.display='none';
+  });
+  const box=document.createElement('div');
+  box.innerHTML=`<div style="text-align:center;padding:20px;background:#010801">
+    <div style="width:270px;height:270px;margin:auto;border:5px solid #7CFC00;border-radius:50%;box-shadow:0 0 40px #7CFC00,inset 0 0 40px rgba(124,252,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#0a2a05,#010801)">
+      <div style="color:#b6ff7a;font-size:13px;letter-spacing:2px">XAUUSD • GOLD</div>
+      <div id="goldPrice" style="color:#8dff1a;font-size:50px;font-weight:bold;text-shadow:0 0 20px #7CFC00">----.--</div>
+      <div style="color:#dfffc4;font-size:15px">سعر الدهب مباشر</div>
+      <div id="goldTime" style="color:#b6ff7a;font-size:13px;margin-top:6px"></div>
+    </div></div>`;
+  const sig=document.getElementById('signals');
+  sig.parentNode.insertBefore(box,sig);
+
+  function findPrice(x){
+    if(typeof x==='number') return x;
+    if(x && typeof x==='object'){
+      if(x.price) return parseFloat(x.price);
+      for(const k in x){const v=findPrice(x[k]); if(v>1000) return v;}
+    }
+    return null;
+  }
+  async function loadGold(){
+    const rows=await sbGet('ea_live?select=*');
+    if(!rows) return;
+    const row=rows.find(r=>JSON.stringify(r).includes('price'))||rows[0];
+    const p=findPrice(row.data??row.value??row);
+    if(p) document.getElementById('goldPrice').textContent=p.toFixed(2);
+    document.getElementById('goldTime').textContent=new Date().toLocaleTimeString('ar-EG');
+  }
+  loadGold();
+  setInterval(loadGold,2000);
+});
+</script>
 <script>
 const OWNER_CODE='NAS@666';
 const SB_URL='https://qbkkaycpwxxpwabwvopr.supabase.co';
