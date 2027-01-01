@@ -124,25 +124,76 @@ window.addEventListener('load', ()=>{
 
 <script>
 window.addEventListener('load', ()=>{
-  document.querySelectorAll('iframe').forEach(f=>{
-    if(f.src.includes('tradingview')) f.parentElement.style.display='none';
+  document.querySelectorAll('iframe,[id*="chart"],[id*="tv"],[class*="chart"],[class*="tradingview"]').forEach(el=>{
+    let p=el;
+    for(let i=0;i<3 && p.parentElement;i++){
+      if(p.parentElement.querySelector('#signals')) break;
+      p=p.parentElement;
+    }
+    p.style.display='none';
   });
+
+  let ticks='';
+  for(let i=0;i<60;i++){
+    const a=i*6*Math.PI/180, big=i%5===0;
+    const r1=big?128:134, r2=142;
+    ticks+=`<line x1="${150+r1*Math.cos(a)}" y1="${150+r1*Math.sin(a)}" x2="${150+r2*Math.cos(a)}" y2="${150+r2*Math.sin(a)}" stroke="#7CFC00" stroke-width="${big?3:1}" opacity=".8"/>`;
+  }
+
   const box=document.createElement('div');
-  box.innerHTML=`<div style="text-align:center;padding:20px;background:#010801">
-    <div style="width:270px;height:270px;margin:auto;border:5px solid #7CFC00;border-radius:50%;box-shadow:0 0 40px #7CFC00,inset 0 0 40px rgba(124,252,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#0a2a05,#010801)">
-      <div style="color:#b6ff7a;font-size:13px;letter-spacing:2px">XAUUSD • GOLD</div>
-      <div id="goldPrice" style="color:#8dff1a;font-size:50px;font-weight:bold;text-shadow:0 0 20px #7CFC00">----.--</div>
-      <div style="color:#dfffc4;font-size:15px">سعر الدهب مباشر</div>
-      <div id="goldTime" style="color:#b6ff7a;font-size:13px;margin-top:6px"></div>
-    </div></div>`;
+  box.innerHTML=`
+  <div style="text-align:center;padding:10px;background:transparent">
+    <div style="position:relative;width:300px;height:300px;margin:auto;background:transparent">
+      <svg width="300" height="300" style="position:absolute;inset:0">${ticks}
+        <circle cx="150" cy="150" r="122" fill="none" stroke="#7CFC00" stroke-width="7" style="filter:drop-shadow(0 0 14px #7CFC00)"/>
+        <circle cx="150" cy="150" r="112" fill="none" stroke="#7CFC00" stroke-width="1" opacity=".45"/>
+      </svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:transparent">
+        <div style="color:#b6ff7a;font-size:12px;letter-spacing:3px">UTC+2 CAIRO</div>
+        <div style="color:#dfffc4;font-size:13px">XAUUSD • GOLD</div>
+        <div id="goldPrice" style="color:#2196ff;font-size:52px;font-weight:bold;line-height:1.1;text-shadow:0 0 22px #2196ff">----.--</div>
+        <div style="color:#8dff1a;font-size:15px">● سعر الدهب مباشر</div>
+        <div id="goldTime" style="color:#b6ff7a;font-size:13px;margin-top:5px"></div>
+      </div>
+    </div>
+
+    <div style="margin:14px auto 4px;display:flex;gap:8px;justify-content:center;direction:rtl">
+      <span style="border:1px solid #7CFC00;color:#0a1a03;background:#7CFC00;border-radius:20px;padding:4px 16px;font-weight:bold">مباشر</span>
+      <span style="border:1px solid #3a5a1a;color:#b6ff7a;border-radius:20px;padding:4px 16px">ساعة</span>
+      <span style="border:1px solid #3a5a1a;color:#b6ff7a;border-radius:20px;padding:4px 16px">يوم</span>
+      <span style="border:1px solid #3a5a1a;color:#b6ff7a;border-radius:20px;padding:4px 16px">أسبوع</span>
+    </div>
+    <canvas id="goldChart" width="640" height="180" style="width:100%;max-width:640px;background:transparent"></canvas>
+  </div>`;
+
   const sig=document.getElementById('signals');
   sig.parentNode.insertBefore(box,sig);
 
-  function findPrice(x){
-    if(typeof x==='number') return x;
-    if(x && typeof x==='object'){
-      if(x.price) return parseFloat(x.price);
-      for(const k in x){const v=findPrice(x[k]); if(v>1000) return v;}
+  const hist=[];
+  function draw(){
+    const c=document.getElementById('goldChart'), x=c.getContext('2d');
+    x.clearRect(0,0,640,180);
+    if(hist.length<2) return;
+    const min=Math.min(...hist), max=Math.max(...hist), rg=(max-min)||1;
+    x.beginPath();
+    hist.forEach((p,i)=>{
+      const px=20+i*(600/(hist.length-1));
+      const py=155-((p-min)/rg)*120;
+      i?x.lineTo(px,py):x.moveTo(px,py);
+    });
+    x.strokeStyle='#8dff1a'; x.lineWidth=3;
+    x.shadowColor='#7CFC00'; x.shadowBlur=12; x.stroke();
+    x.lineTo(620,175); x.lineTo(20,175); x.closePath();
+    x.shadowBlur=0; x.fillStyle='rgba(124,252,0,.18)'; x.fill();
+    x.fillStyle='#dfffc4'; x.font='bold 15px Arial'; x.textAlign='center';
+    x.fillText(hist[hist.length-1].toFixed(2),320,22);
+  }
+
+  function findPrice(v){
+    if(typeof v==='number') return v;
+    if(v && typeof v==='object'){
+      if(v.price) return parseFloat(v.price);
+      for(const k in v){const n=findPrice(v[k]); if(n>1000) return n;}
     }
     return null;
   }
@@ -151,12 +202,18 @@ window.addEventListener('load', ()=>{
     if(!rows) return;
     const row=rows.find(r=>JSON.stringify(r).includes('price'))||rows[0];
     const p=findPrice(row.data??row.value??row);
-    if(p) document.getElementById('goldPrice').textContent=p.toFixed(2);
-    document.getElementById('goldTime').textContent=new Date().toLocaleTimeString('ar-EG');
+    if(p){
+      document.getElementById('goldPrice').textContent=p.toFixed(2);
+      hist.push(p); if(hist.length>60) hist.shift();
+      draw();
+    }
+    document.getElementById('goldTime').textContent=
+      new Date().toLocaleString('ar-EG',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',second:'2-digit'});
   }
   loadGold();
   setInterval(loadGold,2000);
 });
+</script>
 </script>
 <script>
 const OWNER_CODE='NAS@666';
