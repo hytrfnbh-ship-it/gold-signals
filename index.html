@@ -381,7 +381,7 @@ avatarEl.onclick=()=>{
         }
         renderProfile();
         alert('اتغيّرت صورتك ✅');
-      }catch(e){console.error(e);alert('الصورة ما اترفعتش');}
+      }catch(e){console.error(e);alert('الصورة ما اترفعتش: '+e.message);}
     });
   };
   inp.click();
