@@ -240,9 +240,9 @@ const pts=(target-t.entry)*(t.direction==='BUY'?1:-1)*100;
       count++;if(pts>=0){win++;winPts+=pts;}else{loss++;lossPts+=pts;}
     });
     const net=winPts+lossPts;
-    weekBox.innerHTML=`حصيلة الأسبوع<br>الصفقات المقفولة: <b>${count}</b><br>
-      مكسب: <b style="color:#64b5f6">${win} صفقة | +${Math.round(winPts)} نقطة</b><br>
-      خسارة: <b style="color:#ef5350">${loss} صفقة | ${Math.round(lossPts)} نقطة</b><br>
+   weekBox.innerHTML=`حصيلة الأسبوع<br>
+مكسب: <b style="color:#64b5f6">+${Math.round(winPts)} نقطة</b><br>
+خسارة: <b style="color:#ef5350">${Math.round(lossPts)} نقطة</b><br>
       الصافي: <b style="color:${net>=0?'#64b5f6':'#ef5350'};font-size:24px">${net>=0?'+':''}${Math.round(net)} نقطة</b>`;
   };
   const hist=[],times=[];let phase=0;
