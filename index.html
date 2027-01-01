@@ -529,7 +529,7 @@ setInterval(loadClientAvatar,3000);
 /* ===== نهاية الملف والدردشة ===== */
 </script>
 
-  <!-- ===== بداية الصفقات ومتابعة المالك والملصقات المتحركة ===== -->
+  <!-- ===== بداية الصفقات زي تلجرام ومتابعتها ===== -->
 <script>
 (function(){
   const old=document.getElementById('signals');
@@ -542,12 +542,19 @@ setInterval(loadClientAvatar,3000);
     <div id="tradesList">جاري تحميل الصفقات...</div>
     <div class="card" style="margin-top:14px">
       <h3 style="margin:0 0 10px">📢 متابعة المالك</h3>
-      <div id="followMsgs" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto"></div>
-      <div id="followBar" style="display:none;gap:8px;margin-top:12px">
-        <input type="text" id="followText" placeholder="اكتب للمتابعين..." style="flex:1;min-width:0;padding:14px;border-radius:20px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:16px;outline:none">
-        <button id="followSend" style="width:52px;height:52px;flex:none;border-radius:50%;border:0;background:#2196ff;color:#fff;font-size:20px;font-weight:900">➤</button>
+      <div id="followMsgs" style="display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto"></div>
+      <div id="followBar" style="display:none;gap:8px;margin-top:12px;align-items:center;background:#fff;border-radius:28px;padding:6px">
+        <button id="emojiBtn" style="width:44px;height:44px;flex:none;border-radius:50%;border:0;background:transparent;font-size:24px;cursor:pointer">😀</button>
+        <input type="text" id="followText" placeholder="المنشور" style="flex:1;min-width:0;padding:10px;border:0;background:transparent;color:#000;font-size:17px;outline:none">
+        <button id="attachBtn" style="width:44px;height:44px;flex:none;border-radius:50%;border:0;background:transparent;font-size:22px;cursor:pointer">📎</button>
+        <button id="followSend" style="width:48px;height:48px;flex:none;border-radius:50%;border:0;background:#2196ff;color:#fff;font-size:20px;font-weight:900;cursor:pointer">➤</button>
       </div>
-      <div id="followPicker" style="display:none;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:240px;overflow:auto"></div>
+      <div id="followTabs" style="display:none;gap:6px;margin-top:10px">
+        <button data-tab="stickers" style="flex:1;padding:10px;border:0;border-radius:16px;background:#2196ff;color:#fff;font-weight:900;cursor:pointer">الملصقات</button>
+        <button data-tab="gifs" style="flex:1;padding:10px;border:0;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;font-weight:900;cursor:pointer">صور متحركة</button>
+        <button data-tab="emojis" style="flex:1;padding:10px;border:0;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;font-weight:900;cursor:pointer">الرموز التعبيرية</button>
+      </div>
+      <div id="followPicker" style="display:none;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:260px;overflow:auto"></div>
     </div>
   </div>`;
   old.parentNode.insertBefore(box,old);
@@ -556,56 +563,92 @@ setInterval(loadClientAvatar,3000);
     tradesPanel.style.display=tradesPanel.style.display==='none'?'block':'none';
   };
 
-  function statusAr(st){
-    st=(st||'').toLowerCase();
-    if(st==='open')return['🟡 مفتوحة','#ffd54f'];
-    if(st==='tp1')return['🎯 وصلت هدف 1','#64b5f6'];
-    if(st==='tp2')return['🎯 وصلت هدف 2','#64b5f6'];
-    if(st==='tp3')return['🏆 وصلت هدف 3','#64b5f6'];
-    if(st==='sl')return['🛑 ضربت استوب','#ef5350'];
-    if(st==='closed')return['⚪ مقفولة','#b0bec5'];
-    return[st||'','#fff'];
+  const fmt=v=>Number(v).toFixed(2);
+  const pts=(from,to,buy)=>Math.round(Math.abs(to-from)*100);
+  const footer=`<div style="margin-top:10px">ربنا يوفق الجميع 🤲<br>✨ قناة NAS ✨</div>`;
+  function bubble(title,body,color){
+    return `<div style="background:#fff;color:#111;border-radius:18px;padding:16px;margin:0 0 12px;font-size:19px;line-height:1.9;box-shadow:0 2px 8px rgba(0,0,0,.25)">
+      <div style="color:#7e57c2;font-weight:900;font-size:16px">NSA For gold trading</div>
+      <div style="border-right:4px solid ${color||'#ef5350'};background:rgba(239,83,80,.08);border-radius:8px;padding:4px 10px;margin:6px 0;font-weight:900">${title}</div>
+      ${body}${footer}
+    </div>`;
+  }
+
+  function tradeMessages(r){
+    const t=r.data,buy=t.direction==='BUY';
+    const dir=buy?'شراء':'بيع',dot=buy?'🟢':'🔴';
+    const st=(t.status||'open').toLowerCase();
+    let html=bubble(
+      `إشارة ${dir} ${dot} XAUUSD+`,
+      `📍 نقطة الدخول: ${fmt(t.entry)}<br>
+       🛑 الاستوب: ${fmt(t.sl)} (${pts(t.entry,t.sl,buy)} نقطة)<br>
+       ${t.tp1?`🎯 الهدف 1: ${fmt(t.tp1)} (${pts(t.entry,t.tp1,buy)} نقطة)<br>`:''}
+       ${t.tp2?`🎯 الهدف 2: ${fmt(t.tp2)} (${pts(t.entry,t.tp2,buy)} نقطة)<br>`:''}
+       ${t.tp3?`🎯 الهدف 3: ${fmt(t.tp3)} (${pts(t.entry,t.tp3,buy)} نقطة)`:''}`,
+      buy?'#2ecc71':'#ef5350'
+    );
+    const hit=(n,tp)=>{
+      html+=bubble(
+        `✅ تحقق الهدف ${n} — ${dir} XAUUSD+`,
+        `📍 نقطة الدخول: ${fmt(t.entry)}<br>
+         💰 السعر وصل: ${fmt(tp)}<br>
+         📈 النتيجة: +${pts(t.entry,tp,buy)} نقطة<br>
+         💰 احجز الربح`,
+        '#2ecc71'
+      );
+    };
+    if(['tp1','tp2','tp3'].includes(st)&&t.tp1){
+      hit(1,t.tp1);
+      const secure=buy?t.entry+1:t.entry-1;
+      html+=bubble(
+        `🛡️ تأمين — ${dir} XAUUSD+`,
+        `📍 نقطة الدخول: ${fmt(t.entry)}<br>
+         🔒 تأمين على +100 نقطة<br>
+         🛑 الاستوب الجديد: ${fmt(secure)}`,
+        '#2196ff'
+      );
+    }
+    if(['tp2','tp3'].includes(st)&&t.tp2)hit(2,t.tp2);
+    if(st==='tp3'&&t.tp3)hit(3,t.tp3);
+    if(st==='sl'){
+      html+=bubble(
+        `🛑 ضرب الاستوب — ${dir} XAUUSD+`,
+        `📍 نقطة الدخول: ${fmt(t.entry)}<br>
+         💰 السعر وصل: ${fmt(t.sl)}<br>
+         📉 النتيجة: -${pts(t.entry,t.sl,buy)} نقطة`,
+        '#ef5350'
+      );
+    }
+    if(st==='open'){
+      html+=bubble(
+        `⏳ الصفقة شغالة — ${dir} XAUUSD+`,
+        `📍 نقطة الدخول: ${fmt(t.entry)}<br>لسه مستنيين الهدف أو الاستوب`,
+        '#ffd54f'
+      );
+    }
+    return html;
   }
 
   async function loadTrades(){
     try{
-      const rows=await sbGet('ea_trades?select=data,created_at&order=created_at.desc&limit=20');
-      const openRows=(rows||[]).filter(r=>(r.data.status||'').toLowerCase()==='open');
-      if(!openRows.length){
-        tradesList.innerHTML='<div class="card" style="text-align:center;font-size:20px">مفيش صفقات شغالة دلوقتي</div>';
-        return;
-      }
-      tradesList.innerHTML=openRows.map(r=>{
-        const t=r.data,buy=t.direction==='BUY';
-        const [stTxt,stColor]=statusAr(t.status);
-        const line=(label,val,color)=>val?`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)">
-          <span style="opacity:.85">${label}</span><b style="color:${color||'#fff'};font-size:24px">${Number(val).toFixed(2)}</b></div>`:'';
-        return `<div class="card" style="font-size:20px;line-height:1.7">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <b style="color:${buy?'#2ecc71':'#e74c3c'};font-size:25px">${buy?'🟢 شراء':'🔴 بيع'} XAUUSD</b>
-            <b style="color:${stColor};font-size:19px">${stTxt}</b>
-          </div>
-          ${line('سعر الدخول',t.entry)}
-          ${line('الاستوب',t.sl,'#ef5350')}
-          ${line('هدف 1',t.tp1,'#64b5f6')}
-          ${line('هدف 2',t.tp2,'#64b5f6')}
-          ${line('هدف 3',t.tp3,'#64b5f6')}
-        </div>`;
-      }).join('');
+      const rows=await sbGet('ea_trades?select=data,created_at&order=created_at.desc&limit=10');
+      tradesList.innerHTML=(rows&&rows.length)
+        ? rows.map(tradeMessages).join('')
+        : '<div class="card" style="text-align:center;font-size:20px">لسه مفيش صفقات</div>';
     }catch(e){}
   }
-  loadTrades();setInterval(loadTrades,2000);
+  loadTrades();setInterval(loadTrades,3000);
 
   async function loadFollow(){
     try{
       const rows=await sbGet('chat_messages?code=eq.ALL&order=created_at.desc&limit=20');
       followMsgs.innerHTML=rows.length?rows.map(m=>{
         const big=/^[\p{Emoji}\s]+$/u.test(m.message||'')&&(m.message||'').length<=12;
-        return `<div class="msg" style="align-self:stretch;max-width:100%">
-          <b style="color:#ffd54f">المالك:</b>
+        return `<div style="background:#fff;color:#111;border-radius:18px;padding:14px;font-size:18px;line-height:1.8">
+          <div style="color:#7e57c2;font-weight:900;font-size:15px">NSA For gold trading</div>
           ${m.image_url?`<img src="${m.image_url}" style="max-width:220px;border-radius:14px;display:block;margin:6px 0">`:''}
           <span style="${big?'font-size:38px':''}">${esc(m.message)}</span>
-          <br><small style="opacity:.7">${new Date(m.created_at).toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'})}</small>
+          <br><small style="opacity:.6">${new Date(m.created_at).toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'})}</small>
         </div>`;
       }).join(''):'<div class="msg">لسه مفيش متابعة من المالك</div>';
     }catch(e){}
@@ -619,14 +662,6 @@ setInterval(loadClientAvatar,3000);
 
   if(isOwner){
     followBar.style.display='flex';
-
-    const btnStyle='width:52px;height:52px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer';
-    const emojiBtn=document.createElement('button');
-    emojiBtn.textContent='😀';emojiBtn.style.cssText=btnStyle;
-    const attachBtn=document.createElement('button');
-    attachBtn.textContent='📎';attachBtn.style.cssText=btnStyle;
-    followBar.insertBefore(attachBtn,followBar.firstChild);
-    followBar.insertBefore(emojiBtn,followBar.firstChild);
 
     const fileInp=document.createElement('input');
     fileInp.type='file';fileInp.accept='image/*,.gif';fileInp.hidden=true;
@@ -651,17 +686,30 @@ setInterval(loadClientAvatar,3000);
       '1f634','2b50','1f4a5','1f514','1f6a8','1f631','1f973','1f911'
     ];
     const gifUrl=c=>'https://fonts.gstatic.com/s/e/notoemoji/latest/'+c+'/512.gif';
-    const EMOJIS=['😂','😍','❤️','🔥','👍','👏','🎉','🚀','💰','📈','📉','😎','💪','🙏','🤔','🎯','🛑','⚠️','✅','❌','⏳','👀','💎','🏆'];
+    const EMOJIS=['😂','😘','❤️','👍','😭','💋','😒','😱','🙄','🙈','😐','🧄','😀','😍','🔥','👏','🎉','🚀','💰','📈','📉','😎','💪','🙏','🤔','🎯','🛑','⚠️','✅','❌','⏳','👀','💎','🏆','👑','🤑','🥳','😴','🤝','👌'];
 
-    followPicker.innerHTML=
-      '<div style="width:100%;opacity:.85">ملصقات متحركة، دوس عليها تتبعت على طول:</div>'+
-      codes.map(c=>`<img src="${gifUrl(c)}" data-gif="${gifUrl(c)}" loading="lazy"
-        style="width:64px;height:64px;cursor:pointer;background:rgba(255,255,255,.08);border-radius:16px;padding:6px">`).join('')+
-      '<div style="width:100%;opacity:.85;margin-top:8px">إيموجي للكتابة:</div>'+
-      EMOJIS.map(e=>`<button data-emoji="${e}" style="font-size:30px;background:rgba(255,255,255,.10);border:0;border-radius:14px;padding:6px 10px;cursor:pointer">${e}</button>`).join('');
-
+    function showTab(tab){
+      document.querySelectorAll('#followTabs button').forEach(b=>{
+        b.style.background=b.dataset.tab===tab?'#2196ff':'rgba(255,255,255,.14)';
+      });
+      if(tab==='emojis'){
+        followPicker.innerHTML=EMOJIS.map(e=>
+          `<button data-emoji="${e}" style="font-size:32px;background:rgba(255,255,255,.10);border:0;border-radius:14px;padding:6px 10px;cursor:pointer">${e}</button>`).join('');
+      }else{
+        const size=tab==='stickers'?'86px':'64px';
+        followPicker.innerHTML=codes.map(c=>
+          `<img src="${gifUrl(c)}" data-gif="${gifUrl(c)}" loading="lazy"
+            style="width:${size};height:${size};cursor:pointer;background:rgba(255,255,255,.08);border-radius:16px;padding:6px">`).join('');
+      }
+    }
     emojiBtn.onclick=()=>{
-      followPicker.style.display=followPicker.style.display==='flex'?'none':'flex';
+      const open=followPicker.style.display!=='flex';
+      followPicker.style.display=open?'flex':'none';
+      followTabs.style.display=open?'flex':'none';
+      if(open)showTab('stickers');
+    };
+    followTabs.onclick=e=>{
+      if(e.target.dataset.tab)showTab(e.target.dataset.tab);
     };
     followPicker.onclick=async e=>{
       if(e.target.dataset.gif){
@@ -685,6 +733,7 @@ setInterval(loadClientAvatar,3000);
   }
 })();
 </script>
+<!-- ===== نهاية الصفقات زي تلجرام ومتابعتها ===== -->
 <!-- ===== نهاية الصفقات ومتابعة المالك والملصقات المتحركة ===== -->
 </body>
 </html>
