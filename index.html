@@ -427,9 +427,10 @@ function paint(el,name,pic){
   else{el.style.backgroundImage='';el.textContent=(name||'؟').trim()[0]||'؟';}
 }
 function renderProfile(){
-  const myLabel=isOwner?'المالك':(myName||myCode||'أنا');
-  const otherLabel=isOwner?(threadName||threadCode||'العميل'):'المالك';
-  profName.textContent=myLabel+' (صورتك)';otherName.textContent=otherLabel;
+  const myLabel=isOwner?'NAS':(myName||myCode||'انت');
+const otherLabel=isOwner?(threadName||threadCode||'العميل'):'NAS';
+const nasTag='<img src="astronaut.png" style="width:1em;height:1em;object-fit:cover;object-position:85% 85%;border-radius:50%;vertical-align:-0.15em"> NAS';
+profName.innerHTML=(isOwner?nasTag:myLabel)+' (انت)';otherName.innerHTML=isOwner?otherLabel:nasTag;
   paint(avatar,myLabel,isOwner?ownerAvatar:myAvatar);
   paint(otherAvatar,otherLabel,isOwner?clientAvatar:ownerAvatar);
 }
