@@ -69,6 +69,26 @@ nav button.active{background:rgba(255,255,255,.16)}
 <section class="page active" id="home">
 <div class="card"><div id="chart"></div></div>
 <div id="signals"></div>
+<script>
+async function loadEaSignals(){
+  const rows = await sbGet('ea_trades?select=data,created_at&order=created_at.desc&limit=20');
+  if(!rows || !rows.length) return;
+  document.getElementById('signals').innerHTML = rows.map(r=>{
+    const t = r.data;
+    const buy = t.direction === 'BUY';
+    return `<div style="border:1px solid #333;border-radius:10px;padding:12px;margin:8px 0">
+      <b style="color:${buy?'#2ecc71':'#e74c3c'}">${buy?'🟢 شراء':'🔴 بيع'} XAUUSD</b>
+      <span style="float:left;opacity:.7">${t.status||''}</span><br>
+      الدخول: <b>${t.entry}</b> | الستوب: <b>${t.sl}</b><br>
+      هدف 1: ${t.tp1} | هدف 2: ${t.tp2} | هدف 3: ${t.tp3}
+    </div>`;
+  }).join('');
+}
+window.addEventListener('load', ()=>{
+  loadEaSignals();
+  setInterval(loadEaSignals, 2000);
+});
+</script>
 </section>
 <section class="page" id="incomplete"><div id="events"></div></section>
 <section class="page" id="page3">
