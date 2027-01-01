@@ -24,7 +24,7 @@ body{margin:0;min-height:100vh;color:#fff;background:linear-gradient(rgba(6,22,3
 .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:10px;margin-bottom:16px;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 #chart{height:520px;border-radius:18px;overflow:hidden;background:#fff}
 .logout{background:rgba(255,23,68,.25);color:#fff;border:1px solid rgba(255,255,255,.25)}
-.chat{padding:14px}
+.chat{padding:14px;position:relative}
 .chat h3{margin:0 0 4px}
 .chat small{opacity:.75}
 #msgs{height:320px;overflow:auto;margin:14px 0;display:flex;flex-direction:column;gap:8px}
@@ -48,6 +48,9 @@ nav button.active{background:rgba(255,255,255,.16)}
 .client{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.08);margin-bottom:10px;cursor:pointer}
 .client b{flex:1}
 .client small{opacity:.75}
+.news{padding:20px}
+.news h2{margin:0 0 14px;text-align:center}
+#daily-news{white-space:pre-wrap;line-height:2;font-size:19px;font-weight:700}
 </style>
 </head>
 <body>
@@ -68,7 +71,9 @@ nav button.active{background:rgba(255,255,255,.16)}
 <div id="signals"></div>
 </section>
 <section class="page" id="incomplete"><div id="events"></div></section>
-<section class="page" id="page3"></section>
+<section class="page" id="page3">
+<div class="card news"><h2>📰 الخبر اليوم</h2><div id="daily-news">جاري تحميل الخبر...</div></div>
+</section>
 <section class="page" id="page4"></section>
 <section class="page" id="page5">
 <button id="ownerBtn" onclick="toggleClients()">👑 العملاء</button>
@@ -125,14 +130,14 @@ async function enter(){
   myCode=v;isOwner=v===OWNER_CODE;
   threadCode=isOwner?'':v;lastCount=-1;
   login.style.display='none';
-  setupOwner();loadMsgs();
+  setupOwner();loadMsgs();loadMyName();renderProfile();
 }
 function logout(){localStorage.removeItem('nas_login');location.reload();}
 function setupOwner(){ownerBtn.style.display=isOwner?'block':'none';}
 setupOwner();
 
 new TradingView.widget({container_id:"chart",symbol:"OANDA:XAUUSD",interval:"15",timezone:"Africa/Cairo",theme:"light",style:"1",locale:"ar",autosize:true,allow_symbol_change:true,overrides:{"mainSeriesProperties.candleStyle.upColor":"#00c853","mainSeriesProperties.candleStyle.downColor":"#ff1744","mainSeriesProperties.candleStyle.borderUpColor":"#00c853","mainSeriesProperties.candleStyle.borderDownColor":"#ff1744","mainSeriesProperties.candleStyle.wickUpColor":"#00c853","mainSeriesProperties.candleStyle.wickDownColor":"#ff1744","paneProperties.background":"#ffffff","paneProperties.backgroundType":"solid","scalesProperties.textColor":"#000000","scalesProperties.lineColor":"#000000","paneProperties.vertGridProperties.color":"rgba(0,0,0,.08)","paneProperties.horzGridProperties.color":"rgba(0,0,0,.08)"}});
-function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(id==='page5')loadMsgs();}
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(id==='page5')loadMsgs();if(id==='page3')loadNews();}
 
 const EMO=['😀','😂','😍','🔥','👍','❤️','🙏','💪','📈','📉','💰','🚀','😎','🤔','👏','🎉'];
 emojis.innerHTML=EMO.map(e=>`<button onclick="msgText.value+='${e}';msgText.focus()">${e}</button>`).join('');
@@ -150,6 +155,15 @@ async function sbInsert(row){
   if(!r.ok)throw new Error(await r.text());
   return r.json();
 }
+
+async function loadNews(){
+  try{
+    const rows=await sbGet('site_data?key=eq.gann&select=data');
+    const s=rows.length?rows[0].data:{};
+    document.getElementById('daily-news').textContent=s.news||'لسه مفيش خبر النهاردة';
+  }catch(e){document.getElementById('daily-news').textContent='لسه مفيش خبر النهاردة';}
+}
+loadNews();setInterval(loadNews,30000);
 
 async function loadMsgs(){
   if(!myCode)return;
@@ -216,184 +230,166 @@ async function toggleClients(){
   }catch(e){clientList.innerHTML='<p>معرفتش أجيب العملاء، جرّب تاني.</p>';}
 }
 function openClient(c,n){
-  threadCode=c;threadName=n;lastCount=-1;
+  threadCode=c;threadName=n;lastCount=-1;lastThread='';
   chatTitle.textContent='💬 '+(n||c);
   chatSub.textContent='محادثتك مع العميل ده بس';
   clients.style.display='none';
-  loadMsgs();
+  loadMsgs();loadClientAvatar();renderProfile();
 }
-// إضافة واجهة صورة الملف الشخصي واسم العميل
-const prof = document.createElement('div');
-prof.style.cssText = 'position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:8px;flex-direction:row-reverse;z-index:5';
-prof.innerHTML = `
-  <div id="avatar" style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ffd54f,#ff8f00);background-size:cover;background-position:center;color:#0a2233;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.5);cursor:pointer">؟</div>
-  <b id="profName" style="font-size:15px"></b>
+
+// صورة الملف الشخصي: صورتك انت على الشمال وتدوس عليها تغيّرها، وصورة الطرف التاني جنبها
+const prof=document.createElement('div');
+prof.style.cssText='display:flex;align-items:center;gap:10px;margin:10px 0 4px';
+prof.innerHTML=`
+  <div style="text-align:center">
+    <div id="avatar" title="اضغط لتغيير صورتك" style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#ffd54f,#ff8f00);background-size:cover;background-position:center;color:#0a2233;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.6);cursor:pointer">؟</div>
+    <small id="profName" style="display:block;margin-top:4px;font-weight:800"></small>
+  </div>
+  <div style="text-align:center">
+    <div id="otherAvatar" style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#4fc3f7,#0277bd);background-size:cover;background-position:center;color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.6)">؟</div>
+    <small id="otherName" style="display:block;margin-top:4px;font-weight:800"></small>
+  </div>
 `;
-const chatEl = document.querySelector('#sec-chat');
-chatEl.style.position = 'relative';
-chatEl.appendChild(prof);
+const chatEl=document.querySelector('.chat');
+chatEl.insertBefore(prof,document.getElementById('msgs'));
+const avatarEl=prof.querySelector('#avatar');
+const otherAvatarEl=prof.querySelector('#otherAvatar');
+const profNameEl=prof.querySelector('#profName');
+const otherNameEl=prof.querySelector('#otherName');
+const BUCKET_NAME='صور الدردشة';
+const OWNER_AVATAR_URL=SB_URL+'/storage/v1/object/public/'+encodeURIComponent(BUCKET_NAME)+'/avatar-owner.jpg';
+let myName='',myAvatar='',clientAvatar='',ownerAvatar='',lastThread='';
 
-const avatarEl = prof.querySelector('#avatar');
-const profNameEl = prof.querySelector('#profName');
-
-const BUCKET_NAME = 'صور الدردشة';
-let myName = '', myAvatar = '', ownerAvatar = '', lastThread = '';
-
-function withCacheBust(url) {
-  if (!url) return '';
-  const sep = url.includes('?') ? '&' : '?';
-  return url + sep + 't=' + Date.now();
+function bust(url){return url?url+(url.includes('?')?'&':'?')+'t='+Date.now():'';}
+function paint(el,name,pic){
+  if(pic){el.style.backgroundImage='url("'+bust(pic)+'")';el.textContent='';}
+  else{el.style.backgroundImage='';el.textContent=(name||'؟').trim()[0]||'؟';}
 }
-
-function renderProfile() {
-  const n = isOwner ? (threadName || 'المالك') : (myName || myCode);
-  const pic = isOwner ? ownerAvatar : myAvatar;
-  profNameEl.textContent = n;
-  avatarEl.style.cursor = isOwner ? 'default' : 'pointer';
-  avatarEl.title = isOwner ? '' : 'اضغط لتغيير صورتك';
-  if (pic) {
-    avatarEl.style.backgroundImage = `url("${withCacheBust(pic)}")`;
-    avatarEl.textContent = '';
-  } else {
-    avatarEl.style.backgroundImage = '';
-    avatarEl.textContent = (n || '؟').trim()[0] || '؟';
-  }
+function renderProfile(){
+  const myLabel=isOwner?'المالك':(myName||myCode||'أنا');
+  const otherLabel=isOwner?(threadName||threadCode||'العميل'):'المالك';
+  profNameEl.textContent=myLabel+' (صورتك)';
+  otherNameEl.textContent=otherLabel;
+  paint(avatarEl,myLabel,isOwner?ownerAvatar:myAvatar);
+  paint(otherAvatarEl,otherLabel,isOwner?clientAvatar:ownerAvatar);
 }
-
-async function loadMyName() {
-  if (isOwner || !myCode) return;
-  try {
-    const rows = await sbGet('clients?code=eq.' + encodeURIComponent(myCode) + '&select=name,avatar');
-    if (rows[0]) {
-      myName = rows[0].name || '';
-      myAvatar = rows[0].avatar || '';
-      threadName = myName;
-      renderProfile();
-    }
-  } catch (e) { console.error(e); }
+function loadOwnerAvatar(){
+  const img=new Image();
+  img.onload=()=>{ownerAvatar=OWNER_AVATAR_URL;renderProfile();};
+  img.onerror=()=>{ownerAvatar='';renderProfile();};
+  img.src=bust(OWNER_AVATAR_URL);
 }
-
-async function loadOwnerAvatar() {
-  if (!isOwner || !threadName || threadName === lastThread) return;
-  lastThread = threadName;
-  ownerAvatar = '';
-  try {
-    const rows = await sbGet('clients?name=eq.' + encodeURIComponent(threadName) + '&select=avatar');
-    if (rows[0]) ownerAvatar = rows[0].avatar || '';
-    renderProfile();
-  } catch (e) { console.error(e); }
+async function loadMyName(){
+  if(isOwner||!myCode)return;
+  try{
+    const rows=await sbGet('clients?code=eq.'+encodeURIComponent(myCode)+'&select=name,avatar');
+    if(rows[0]){myName=rows[0].name||'';myAvatar=rows[0].avatar||'';threadName=myName;}
+  }catch(e){console.error(e);}
+  renderProfile();
 }
-
-function openCropModal(file, onSaveCanvas) {
-  const url = URL.createObjectURL(file);
-  const img = new Image();
-  img.onload = () => {
-    const overlay = document.createElement('div');
-    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:9999;font-family:sans-serif;direction:rtl';
-    overlay.innerHTML = `
-      <div style="background:#102a3c;color:#fff;padding:18px;border-radius:14px;width:300px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)">
+async function loadClientAvatar(){
+  if(!isOwner||!threadCode||threadCode===lastThread)return;
+  lastThread=threadCode;clientAvatar='';
+  try{
+    const rows=await sbGet('clients?code=eq.'+encodeURIComponent(threadCode)+'&select=name,avatar');
+    if(rows[0]){clientAvatar=rows[0].avatar||'';if(rows[0].name)threadName=rows[0].name;}
+  }catch(e){console.error(e);}
+  renderProfile();
+}
+function openCropModal(file,onSaveCanvas){
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{
+    const overlay=document.createElement('div');
+    overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:9999;direction:rtl';
+    overlay.innerHTML=`
+      <div style="background:#102a3c;color:#fff;padding:18px;border-radius:14px;width:300px;text-align:center">
         <div style="font-weight:bold;margin-bottom:10px">حرّك الصورة وكبّرها براحتك</div>
-        <div id="cropBox" style="position:relative;width:240px;height:240px;margin:0 auto;overflow:hidden;border-radius:50%;border:3px solid #ffd54f;background:#000;touch-action:none;cursor:grab">
+        <div id="cropBox" style="width:240px;height:240px;margin:0 auto;overflow:hidden;border-radius:50%;border:3px solid #ffd54f;background:#000;touch-action:none;cursor:grab">
           <canvas id="cropCanvas" width="240" height="240"></canvas>
         </div>
         <input id="zoomRange" type="range" min="1" max="3" step="0.02" value="1" style="width:100%;margin:14px 0 8px">
-        <div style="display:flex;gap:8px;justify-content:center">
-          <button id="saveCrop" style="flex:1;padding:8px;border:0;border-radius:8px;background:#ffd54f;color:#0a2233;font-weight:bold;cursor:pointer">حفظ الصورة</button>
-          <button id="cancelCrop" style="flex:1;padding:8px;border:0;border-radius:8px;background:#26465d;color:#fff;cursor:pointer">إلغاء</button>
+        <div style="display:flex;gap:8px">
+          <button id="saveCrop" style="flex:1;padding:8px;border:0;border-radius:8px;background:#ffd54f;color:#0a2233;font-weight:bold">حفظ الصورة</button>
+          <button id="cancelCrop" style="flex:1;padding:8px;border:0;border-radius:8px;background:#26465d;color:#fff">إلغاء</button>
         </div>
-      </div>
-    `;
+      </div>`;
     document.body.appendChild(overlay);
-    const canvas = overlay.querySelector('#cropCanvas');
-    const ctx = canvas.getContext('2d');
-    const zoomInput = overlay.querySelector('#zoomRange');
-    const box = overlay.querySelector('#cropBox');
-    const baseScale = Math.max(240 / img.width, 240 / img.height);
-    let zoom = 1, offsetX = 0, offsetY = 0;
-    let dragging = false, startX = 0, startY = 0;
-    function clamp() {
-      const w = img.width * baseScale * zoom;
-      const h = img.height * baseScale * zoom;
-      const maxX = Math.max(0, (w - 240) / 2);
-      const maxY = Math.max(0, (h - 240) / 2);
-      offsetX = Math.max(-maxX, Math.min(maxX, offsetX));
-      offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
-    }
-    function draw() {
-      clamp();
-      ctx.clearRect(0, 0, 240, 240);
-      const w = img.width * baseScale * zoom;
-      const h = img.height * baseScale * zoom;
-      ctx.drawImage(img, (240 - w) / 2 + offsetX, (240 - h) / 2 + offsetY, w, h);
+    const canvas=overlay.querySelector('#cropCanvas');
+    const ctx=canvas.getContext('2d');
+    const zoomInput=overlay.querySelector('#zoomRange');
+    const box=overlay.querySelector('#cropBox');
+    const baseScale=Math.max(240/img.width,240/img.height);
+    let zoom=1,offsetX=0,offsetY=0,dragging=false,startX=0,startY=0;
+    function draw(){
+      const w=img.width*baseScale*zoom,h=img.height*baseScale*zoom;
+      const maxX=Math.max(0,(w-240)/2),maxY=Math.max(0,(h-240)/2);
+      offsetX=Math.max(-maxX,Math.min(maxX,offsetX));
+      offsetY=Math.max(-maxY,Math.min(maxY,offsetY));
+      ctx.clearRect(0,0,240,240);
+      ctx.drawImage(img,(240-w)/2+offsetX,(240-h)/2+offsetY,w,h);
     }
     draw();
-    zoomInput.oninput = () => { zoom = parseFloat(zoomInput.value); draw(); };
-    const onStart = (x, y) => { dragging = true; startX = x - offsetX; startY = y - offsetY; box.style.cursor = 'grabbing'; };
-    const onMove = (x, y) => { if (!dragging) return; offsetX = x - startX; offsetY = y - startY; draw(); };
-    const onEnd = () => { dragging = false; box.style.cursor = 'grab'; };
-    box.addEventListener('pointerdown', e => { box.setPointerCapture(e.pointerId); onStart(e.clientX, e.clientY); });
-    box.addEventListener('pointermove', e => onMove(e.clientX, e.clientY));
-    box.addEventListener('pointerup', onEnd);
-    box.addEventListener('pointercancel', onEnd);
-    const cleanup = () => { URL.revokeObjectURL(url); overlay.remove(); };
-    overlay.querySelector('#cancelCrop').onclick = cleanup;
-    overlay.querySelector('#saveCrop').onclick = () => {
-      const out = document.createElement('canvas');
-      out.width = out.height = 256;
-      out.getContext('2d').drawImage(canvas, 0, 0, 256, 256);
-      cleanup();
-      onSaveCanvas(out);
+    zoomInput.oninput=()=>{zoom=parseFloat(zoomInput.value);draw();};
+    box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId);dragging=true;startX=e.clientX-offsetX;startY=e.clientY-offsetY;});
+    box.addEventListener('pointermove',e=>{if(!dragging)return;offsetX=e.clientX-startX;offsetY=e.clientY-startY;draw();});
+    box.addEventListener('pointerup',()=>dragging=false);
+    box.addEventListener('pointercancel',()=>dragging=false);
+    const cleanup=()=>{URL.revokeObjectURL(url);overlay.remove();};
+    overlay.querySelector('#cancelCrop').onclick=cleanup;
+    overlay.querySelector('#saveCrop').onclick=()=>{
+      const out=document.createElement('canvas');
+      out.width=out.height=256;
+      out.getContext('2d').drawImage(canvas,0,0,256,256);
+      cleanup();onSaveCanvas(out);
     };
   };
-  img.onerror = () => { URL.revokeObjectURL(url); alert('الملف مش صورة صالحة'); };
-  img.src = url;
+  img.onerror=()=>{URL.revokeObjectURL(url);alert('الملف مش صورة صالحة');};
+  img.src=url;
 }
-
-avatarEl.onclick = () => {
-  if (isOwner || !myCode) return;
-  const inp = document.createElement('input');
-  inp.type = 'file';
-  inp.accept = 'image/png,image/jpeg,image/webp';
-  inp.onchange = () => {
-    const f = inp.files[0];
-    if (!f) return;
-    if (!f.type.startsWith('image/')) { alert('اختار صورة فقط'); return; }
-    if (f.size > 5 * 1024 * 1024) { alert('حجم الصورة كبير، الحد الأقصى 5 ميجا'); return; }
-    openCropModal(f, async (cv) => {
-      try {
-        const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.8));
-        if (!blob) throw new Error('فشل تجهيز الصورة');
-        const path = 'avatar-' + myCode.replace(/[^a-zA-Z0-9]/g, '') + '.jpg';
-        const up = await fetch(SB_URL + '/storage/v1/object/' + encodeURIComponent(BUCKET_NAME) + '/' + path, {
-          method: 'POST',
-          headers: { ...SBH, 'Content-Type': 'image/jpeg', 'x-upsert': 'true' },
-          body: blob
+avatarEl.onclick=()=>{
+  if(!myCode)return;
+  const inp=document.createElement('input');
+  inp.type='file';
+  inp.accept='image/png,image/jpeg,image/webp';
+  inp.onchange=()=>{
+    const f=inp.files[0];
+    if(!f)return;
+    if(f.size>5*1024*1024){alert('حجم الصورة كبير، الحد الأقصى 5 ميجا');return;}
+    openCropModal(f,async(cv)=>{
+      try{
+        const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.8));
+        if(!blob)throw new Error('فشل تجهيز الصورة');
+        const path=isOwner?'avatar-owner.jpg':'avatar-'+myCode.replace(/[^a-zA-Z0-9]/g,'')+'.jpg';
+        const up=await fetch(SB_URL+'/storage/v1/object/'+encodeURIComponent(BUCKET_NAME)+'/'+path,{
+          method:'POST',
+          headers:{...SBH,'Content-Type':'image/jpeg','x-upsert':'true'},
+          body:blob
         });
-        if (!up.ok) throw new Error(await up.text());
-        const publicUrl = SB_URL + '/storage/v1/object/public/' + encodeURIComponent(BUCKET_NAME) + '/' + path;
-        const patchRes = await fetch(SB_URL + '/rest/v1/clients?code=eq.' + encodeURIComponent(myCode), {
-          method: 'PATCH',
-          headers: { ...SBH, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({ avatar: publicUrl })
-        });
-        if (!patchRes.ok) throw new Error(await patchRes.text());
-        myAvatar = publicUrl;
+        if(!up.ok)throw new Error(await up.text());
+        const publicUrl=SB_URL+'/storage/v1/object/public/'+encodeURIComponent(BUCKET_NAME)+'/'+path;
+        if(isOwner){
+          ownerAvatar=publicUrl;
+        }else{
+          const patchRes=await fetch(SB_URL+'/rest/v1/clients?code=eq.'+encodeURIComponent(myCode),{
+            method:'PATCH',
+            headers:{...SBH,'Prefer':'return=minimal'},
+            body:JSON.stringify({avatar:publicUrl})
+          });
+          if(!patchRes.ok)throw new Error(await patchRes.text());
+          myAvatar=publicUrl;
+        }
         renderProfile();
-      } catch (e) {
-        console.error(e);
-        alert('الصورة ما اترفعتش');
-      }
+        alert('اتغيّرت صورتك ✅');
+      }catch(e){console.error(e);alert('الصورة ما اترفعتش');}
     });
   };
   inp.click();
 };
-
+loadOwnerAvatar();
 loadMyName();
 renderProfile();
-setInterval(loadOwnerAvatar, 3000);
-},500);
-</script>
-<script>
+setInterval(loadClientAvatar,3000);
 </script>
 </body>
 </html>
