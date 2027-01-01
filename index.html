@@ -528,5 +528,95 @@ loadOwnerAvatar();loadMyName();renderProfile();
 setInterval(loadClientAvatar,3000);
 /* ===== نهاية الملف والدردشة ===== */
 </script>
+<!-- ===== بداية الرئيسية: أيقونة الصفقات ومتابعة المالك ===== -->
+<script>
+(function(){
+  const old=document.getElementById('signals');
+  old.style.display='none';
+
+  const box=document.createElement('div');
+  box.innerHTML=`
+  <button id="tradesBtn" style="width:100%;padding:16px;border-radius:20px;border:1px solid rgba(33,150,255,.5);background:rgba(33,150,255,.18);color:#fff;font-size:20px;font-weight:900;cursor:pointer">📊 الصفقات</button>
+  <div id="tradesPanel" style="margin-top:12px">
+    <div id="tradesList">جاري تحميل الصفقات...</div>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 10px">📢 متابعة المالك</h3>
+      <div id="followMsgs" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto"></div>
+      <div id="followBar" style="display:none;gap:8px;margin-top:12px">
+        <input type="text" id="followText" placeholder="اكتب للمتابعين..." style="flex:1;min-width:0;padding:14px;border-radius:20px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:16px;outline:none">
+        <button id="followSend" style="width:52px;height:52px;flex:none;border-radius:50%;border:0;background:#2196ff;color:#fff;font-size:20px;font-weight:900">➤</button>
+      </div>
+    </div>
+  </div>`;
+  old.parentNode.insertBefore(box,old);
+
+  document.getElementById('tradesBtn').onclick=()=>{
+    const p=document.getElementById('tradesPanel');
+    p.style.display=p.style.display==='none'?'block':'none';
+  };
+
+  function statusAr(st){
+    st=(st||'').toLowerCase();
+    if(st==='open')return['🟡 مفتوحة','#ffd54f'];
+    if(st==='tp1')return['🎯 وصلت هدف 1','#64b5f6'];
+    if(st==='tp2')return['🎯 وصلت هدف 2','#64b5f6'];
+    if(st==='tp3')return['🏆 وصلت هدف 3','#64b5f6'];
+    if(st==='sl')return['🛑 ضربت استوب','#ef5350'];
+    if(st==='closed')return['⚪ مقفولة','#b0bec5'];
+    return[st||'','#fff'];
+  }
+
+  async function loadTrades(){
+    try{
+      const rows=await sbGet('ea_trades?select=data,created_at&order=created_at.desc&limit=20');
+      if(!rows||!rows.length){tradesList.innerHTML='<div class="card">لسه مفيش صفقات</div>';return;}
+      tradesList.innerHTML=rows.map(r=>{
+        const t=r.data,buy=t.direction==='BUY';
+        const [stTxt,stColor]=statusAr(t.status);
+        const line=(label,val,color)=>val?`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)">
+          <span style="opacity:.85">${label}</span><b style="color:${color||'#fff'};font-size:24px">${Number(val).toFixed(2)}</b></div>`:'';
+        return `<div class="card" style="font-size:20px;line-height:1.7">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <b style="color:${buy?'#2ecc71':'#e74c3c'};font-size:25px">${buy?'🟢 شراء':'🔴 بيع'} XAUUSD</b>
+            <b style="color:${stColor};font-size:19px">${stTxt}</b>
+          </div>
+          ${line('سعر الدخول',t.entry)}
+          ${line('الاستوب',t.sl,'#ef5350')}
+          ${line('هدف 1',t.tp1,'#64b5f6')}
+          ${line('هدف 2',t.tp2,'#64b5f6')}
+          ${line('هدف 3',t.tp3,'#64b5f6')}
+        </div>`;
+      }).join('');
+    }catch(e){}
+  }
+  loadTrades();setInterval(loadTrades,2000);
+
+  async function loadFollow(){
+    try{
+      const rows=await sbGet('chat_messages?code=eq.ALL&order=created_at.desc&limit=20');
+      followMsgs.innerHTML=rows.length?rows.map(m=>
+        `<div class="msg" style="align-self:stretch;max-width:100%"><b style="color:#ffd54f">المالك:</b> ${esc(m.message)}
+        <br><small style="opacity:.7">${new Date(m.created_at).toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'})}</small></div>`
+      ).join(''):'<div class="msg">لسه مفيش متابعة من المالك</div>';
+    }catch(e){}
+  }
+  loadFollow();setInterval(loadFollow,3000);
+
+  if(isOwner){
+    followBar.style.display='flex';
+    async function sendFollow(){
+      const t=followText.value.trim();if(!t)return;
+      followText.value='';
+      try{
+        await sbInsert({client_name:'المالك',code:'ALL',message:t,sender:'owner',is_read:true});
+        loadFollow();
+      }catch(e){alert('الرسالة ما اتبعتتش');followText.value=t;}
+    }
+    followSend.onclick=sendFollow;
+    followText.onkeydown=e=>{if(e.key==='Enter')sendFollow();};
+  }
+})();
+</script>
+<!-- ===== نهاية الرئيسية: أيقونة الصفقات ومتابعة المالك ===== -->
 </body>
 </html>
