@@ -418,8 +418,7 @@ riskBox.innerHTML=`
 <button onclick="calcRisk()" style="width:100%;padding:16px;border:0;border-radius:16px;background:#fff;color:#0a2233;font-size:18px;font-weight:900">احسب اللوت</button>
 <div id="rResult" style="text-align:center;font-size:20px;font-weight:900;line-height:1.9;margin-top:14px"></div>
 `;
-document.getElementById('page3').appendChild(riskBox);
-
+document.getElementById('incomplete').appendChild(riskBox);
 function calcRisk(){
   const b=parseFloat(rBalance.value),s=parseFloat(rStop.value),p=parseFloat(rPercent.value);
   if(!b||!s||!p){rResult.textContent='اكتب الرصيد والاستوب والنسبة الأول';return;}
