@@ -130,7 +130,7 @@ async function enter(){
   myCode=v;isOwner=v===OWNER_CODE;
   threadCode=isOwner?'':v;lastCount=-1;
   login.style.display='none';
-  setupOwner();loadMsgs();loadMyName();renderProfile();
+  setupOwner();loadMsgs();loadMyName();renderProfile();loadNewTrader();
 }
 function logout(){localStorage.removeItem('nas_login');location.reload();}
 function setupOwner(){ownerBtn.style.display=isOwner?'block':'none';}
@@ -237,7 +237,7 @@ function openClient(c,n){
   loadMsgs();loadClientAvatar();renderProfile();
 }
 
-// صورة الملف الشخصي: صورتك انت على الشمال وتدوس عليها تغيّرها، وصورة الطرف التاني جنبها
+// صورة الملف الشخصي
 const prof=document.createElement('div');
 prof.style.cssText='display:flex;align-items:center;gap:10px;margin:10px 0 4px';
 prof.innerHTML=`
@@ -381,7 +381,7 @@ avatarEl.onclick=()=>{
         }
         renderProfile();
         alert('اتغيّرت صورتك ✅');
-      }catch(e){console.error(e);alert('الصورة ما اترفعتش جديد: '+e.message);}
+      }catch(e){console.error(e);alert('الصورة ما اترفعتش: '+e.message);}
     });
   };
   inp.click();
@@ -390,21 +390,19 @@ loadOwnerAvatar();
 loadMyName();
 renderProfile();
 setInterval(loadClientAvatar,3000);
-</script>
+
 // إدارة المخاطر + كلمة المتداول الجديد
 const riskBox=document.createElement('div');
 riskBox.className='card';
 riskBox.style.padding='20px';
 riskBox.innerHTML=`
 <h2 style="text-align:center;margin:0 0 12px">🌱 كلمة للمتداول الجديد</h2>
-<div id="newTraderTxt" style="white-space:pre-wrap;line-height:2;font-size:18px;font-weight:700">
-أهلاً بيك في عالم التداول 👋
+<div id="newTraderTxt" style="white-space:pre-wrap;line-height:2;font-size:18px;font-weight:700">أهلاً بيك في عالم التداول 👋
 افتكر دايماً: السوق مش بيكافئ الأسرع، بيكافئ الملتزم.
 الاستوب مش عدوك، الاستوب هو اللي بيحمي حسابك وبيخليك تكمل.
 متدخلش صفقة من غير استوب، ومتحرّكش الاستوب عشان خايف، ومتزوّدش اللوت عشان تعوّض خسارة.
 خسارة صغيرة محسوبة أحسن من خسارة كبيرة تطلّعك بره السوق.
-حافظ على رأس مالك الأول، والربح هييجي مع الالتزام.
-</div>
+حافظ على رأس مالك الأول، والربح هييجي مع الالتزام.</div>
 <div id="ownerEdit" style="display:none;margin-top:14px">
 <textarea id="newTraderEdit" rows="6" style="width:100%;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:16px"></textarea>
 <button onclick="saveNewTrader()" style="width:100%;padding:14px;margin-top:8px;border:0;border-radius:16px;background:#ffd54f;color:#0a2233;font-size:17px;font-weight:900">حفظ الكلمة</button>
@@ -429,7 +427,6 @@ function calcRisk(){
   const lot=riskMoney/(s*100);
   rResult.innerHTML='هتخاطر بـ '+riskMoney.toFixed(2)+' دولار<br>اللوت المناسب: <span style="color:#ffd54f;font-size:28px">'+lot.toFixed(2)+'</span>';
 }
-
 async function loadNewTrader(){
   try{
     const rows=await sbGet('site_data?key=eq.new_trader&select=data');
@@ -448,5 +445,6 @@ async function saveNewTrader(){
   }catch(e){alert('ما اتحفظتش: '+e.message);}
 }
 loadNewTrader();
+</script>
 </body>
 </html>
