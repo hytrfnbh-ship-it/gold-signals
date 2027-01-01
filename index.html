@@ -233,8 +233,10 @@ setupOwner();
     (rows||[]).forEach(r=>{
       if(new Date(r.created_at).getTime()<weekAgo)return;
       const t=r.data,st=(t.status||'').toLowerCase();
-      if(!st.includes('tp')&&!st.includes('sl'))return;
-      const pts=((st.includes('tp')?t.tp1:t.sl)-t.entry)*(t.direction==='BUY'?1:-1)*100;
+     const lvl=Math.max(st.includes('tp3')?3:st.includes('tp2')?2:st.includes('tp1')?1:0,Number(t.reached_tp||t.max_tp||t.best_tp||0));
+if(!lvl&&!st.includes('sl'))return;
+const target=lvl===3?t.tp3:lvl===2?t.tp2:lvl===1?t.tp1:t.sl;
+const pts=(target-t.entry)*(t.direction==='BUY'?1:-1)*100;
       count++;if(pts>=0){win++;winPts+=pts;}else{loss++;lossPts+=pts;}
     });
     const net=winPts+lossPts;
