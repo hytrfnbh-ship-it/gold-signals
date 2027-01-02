@@ -737,5 +737,29 @@ setInterval(loadClientAvatar,3000);
 })();
 </script>
 <!-- ===== نهاية الصفقات زي تلجرام ومتابعتها ===== -->
+<div style="position:fixed;bottom:10px;right:10px;z-index:9999;display:flex;gap:6px;flex-wrap:wrap">
+  <button onclick="sendEa('refresh')">Refresh</button>
+  <button onclick="sendEa('gann')">Gann</button>
+  <button onclick="sendEa('pause')">Pause</button>
+  <button onclick="sendEa('resume')">Resume</button>
+  <button onclick="sendEa('close_all')">Close All</button>
+</div>
+<script>
+async function sendEa(cmd){
+  let secret=null;
+  if(!['refresh','gann'].includes(cmd)){
+    secret=sessionStorage.getItem('ea_secret')||prompt('كلمة سر الأوامر');
+    if(!secret) return;
+    sessionStorage.setItem('ea_secret',secret);
+  }
+  const r=await fetch(SB_URL+'/rest/v1/rpc/ea_send_command',{
+    method:'POST',
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({p_command:cmd,p_trade_id:null,p_secret:secret})
+  });
+  alert(r.ok?'اتبعت: '+cmd:'اترفض: '+await r.text());
+  if(!r.ok) sessionStorage.removeItem('ea_secret');
+}
+</script>
 </body>
 </html>
