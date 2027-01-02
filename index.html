@@ -768,7 +768,7 @@ async function sendEa(cmd){
     const g=await fetch(SB_URL+'/rest/v1/rpc/ea_command_result',{
       method:'POST',
       headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({p_id:id})
+            body:JSON.stringify({p_id:id,p_secret:secret})
     });
     if(!g.ok) continue;
     let j=await g.json();
