@@ -767,16 +767,12 @@ async function sendEa(cmd){
     const q=id?('id=eq.'+id):('command=eq.'+cmd+'&order=id.desc&limit=1');
     const g=await fetch(SB_URL+'/rest/v1/ea_commands?select=status,result&'+q,{
       headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
+       if(!id){ alert('الأمر اتبعت بس مرجعش رقم'); return; }
+    const g=await fetch(SB_URL+'/rest/v1/rpc/ea_command_result',{
+      method:'POST',
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({p_id:id})
     });
-    if(!g.ok){ alert('مش قادر أقرأ الرد: '+await g.text()); return; }
-    const rows=await g.json();
-    if(rows.length && rows[0].status!=='pending'){
-      alert(cmd+': '+(rows[0].result||rows[0].status));
-      return;
-    }
-  }
-  alert('لسه مفيش رد، شوف الـ EA شغال ولا لا');
-}
 </script>
 
 </body>
