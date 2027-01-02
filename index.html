@@ -761,18 +761,25 @@ async function sendEa(cmd){
   const txt=await r.text();
   let id=null;
   try{ const j=JSON.parse(txt); id=(typeof j==='number')?j:(j.id||null); }catch(e){}
+  if(!id){ alert('الأمر اتبعت بس مرجعش رقم'); return; }
   alert('اتبعت: '+cmd+'\nاستنى الرد...');
   for(let i=0;i<30;i++){
     await new Promise(res=>setTimeout(res,1000));
-    const q=id?('id=eq.'+id):('command=eq.'+cmd+'&order=id.desc&limit=1');
-    const g=await fetch(SB_URL+'/rest/v1/ea_commands?select=status,result&'+q,{
-      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
-       if(!id){ alert('الأمر اتبعت بس مرجعش رقم'); return; }
     const g=await fetch(SB_URL+'/rest/v1/rpc/ea_command_result',{
       method:'POST',
       headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},
       body:JSON.stringify({p_id:id})
     });
+    if(!g.ok) continue;
+    let j=await g.json();
+    if(Array.isArray(j)) j=j[0];
+    if(j && j.status==='done'){
+      alert(j.result || 'تم');
+      return;
+    }
+  }
+  alert('مفيش رد لحد دلوقتي، جرب تاني');
+}
 </script>
 
 </body>
